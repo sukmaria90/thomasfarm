@@ -703,8 +703,8 @@ def build_home():
           <figcaption><strong>교육·상담 공간</strong><span>프로그램을 준비하고 이야기를 나누는 자리</span></figcaption>
         </figure>
         <figure class="photo-card photo-card--wide">
-          <img src="assets/education.jpg" width="1600" height="900" alt="토마스농장 교육장에서 진행되는 수업 — 화면을 가리키는 강사와 곤충 표본 포스터" loading="lazy" decoding="async">
-          <figcaption><strong>교육이 이루어지는 현장</strong><span>곤충 표본과 교구가 있는 교육장에서 수업이 진행됩니다.</span></figcaption>
+          <img src="assets/farm-strip.jpg" width="1800" height="1012" alt="논 사이로 난 농로와 토마스농장의 비닐하우스 — 위에서 본 농장 주변 풍경" loading="lazy" decoding="async">
+          <figcaption><strong>농로를 따라 걷는 농장</strong><span>논과 밭 사이, 초록 지붕을 따라 걸어 들어옵니다.</span></figcaption>
         </figure>
       </div>
     </div>
