@@ -661,15 +661,17 @@ FAQ_CONTACT = FAQ_HOME + [
 CTA = f"""<section class="section section--tight">
   <div class="wrap">
     <div class="cta-band">
-      <div>
+      <div class="cta-copy">
         <p class="eyebrow">VISIT &amp; RESERVE</p>
         <h2>체험과 치유, 함께 계획해 보세요</h2>
         <p>날짜와 인원, 대상만 알려 주시면 토마스농장이 맞춤으로 안내해 드립니다. 학교·기관 단체 상담도 환영합니다.</p>
       </div>
-      <div class="cta-actions">
-        <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 예약</a>
-        <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
-        <small>{HOURS} · 사전 예약제 · 5명 이상 단체 예약</small>
+      <div class="cta-side">
+        <div class="cta-actions">
+          <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 예약</a>
+          <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        </div>
+        <p class="cta-note">{HOURS} · 사전 예약제 · 5명 이상 단체 예약</p>
       </div>
     </div>
   </div>
@@ -999,7 +1001,7 @@ def build_about():
   </section>
 
   <figure class="photo-band">
-    <img src="../assets/fields.jpg" width="1500" height="1125" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경" loading="lazy" decoding="async">
+    <img src="../assets/band-fields.jpg" width="1920" height="640" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경" loading="lazy" decoding="async">
     <figcaption>경남 사천시 용현면 — 논과 밭 사이, 초록 지붕 아래 토마스농장이 있습니다.</figcaption>
   </figure>
 
@@ -1231,7 +1233,7 @@ def build_programs():
 ])}
 
   <figure class="photo-band">
-    <img src="../assets/greenhouse.jpg" width="1400" height="1050" alt="허브 화분과 곤충·교육치유농장 표지판이 있는 토마스농장 온실" loading="lazy" decoding="async">
+    <img src="../assets/band-greenhouse.jpg" width="1920" height="640" alt="허브 화분과 곤충·교육치유농장 표지판이 있는 토마스농장 온실" loading="lazy" decoding="async">
     <figcaption>허브 화분과 곤충을 만나는 온실 체험 공간입니다.</figcaption>
   </figure>
 
