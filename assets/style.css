@@ -3227,3 +3227,16 @@ table.spec a {
     width: 100%;
   }
 }
+
+/* 사진 띠: 원본 비율 유지(간판이 잘리지 않도록) */
+.photo-band img {
+  height: auto;
+  object-position: center;
+}
+
+@media (max-width: 720px) {
+  .photo-band img {
+    height: 220px;
+    object-fit: cover;
+  }
+}
