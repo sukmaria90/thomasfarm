@@ -3198,3 +3198,32 @@ table.spec a {
     grid-template-columns: 1fr;
   }
 }
+
+/* CTA 2단 정렬 (v3 보정 2) */
+.cta-copy {
+  max-width: 36rem;
+}
+
+.cta-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.cta-note {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(243, 234, 217, 0.72) !important;
+}
+
+.photo-band img {
+  height: clamp(220px, 24vw, 360px);
+  object-position: center 60%;
+}
+
+@media (max-width: 980px) {
+  .cta-side {
+    width: 100%;
+  }
+}
