@@ -16,6 +16,8 @@ SITE = "https://thomasfarm.pages.dev"  # 도메인 연결 시 이 값만 바꾸�
 NAME = "토마스농장"
 TEL = "010-4234-5145"
 TEL_LINK = "tel:01042345145"
+TEL2 = "010-3465-5145"
+TEL2_LINK = "tel:01034655145"
 EMAIL = "sukmaria@naver.com"
 EMAIL2 = "sukmaria@hanmail.net"
 ADDR = "경상남도 사천시 용현면 통양1길 221-67"
@@ -120,11 +122,11 @@ PROGRAMS = [
         "cat": "만들기",
         "title": "장수풍뎅이·넓적사슴벌레 사육상자 만들기",
         "img": "store-eco1.jpg",
-        "alt": "아이들이 흙과 먹이를 채워 곤충 사육상자를 만드는 토마스농장 만들기 체험",
-        "answer": "흙과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.",
+        "alt": "아이들이 참나무발효톱밥과 먹이를 채워 곤충 사육상자를 만드는 토마스농장 만들기 체험",
+        "answer": "참나무발효톱밥과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.",
         "points": [
             "유충 사육상자(20,000원) 또는 성충 사육상자(40,000원)",
-            "흙과 먹이를 채우고 집을 꾸미기",
+            "참나무발효톱밥과 먹이를 채우고 집을 꾸미기",
             "집에서 곤충을 키우며 생명 돌봄 익히기",
         ],
         "time": "2시간",
@@ -140,7 +142,7 @@ PROGRAMS = [
         "title": "굼벵이 분변토를 활용한 허브화분 만들기",
         "img": "store-eco2.jpg",
         "alt": "굼벵이 분변토를 활용해 만든 반려화분을 든 토마스농장 원예체험",
-        "answer": "굼벵이 분변토로 장미·허브 화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.",
+        "answer": "굼벵이 분변토로 반려화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.",
         "points": [
             "식용곤충 굼벵이의 분변토로 화분 만들기",
             "곤충의 부산물이 식물의 흙으로 다시 살아나는 과정 체험",
@@ -160,7 +162,7 @@ PROGRAMS = [
         "title": "생태틀밭·생태텃밭·생태정원 체험",
         "img": "fields.jpg",
         "alt": "논과 밭 사이에 자리한 토마스농장의 생태틀밭과 생태텃밭 전경",
-        "answer": "흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성 이야기를 자연 속에서 나눕니다.",
+        "answer": "흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성을 자연 속에서 나누고 생태감수성이 자연스럽게 키워가는 “생태전환교육”입니다.",
         "points": [
             "생태틀밭·생태텃밭·생태정원 걷기",
             "흙과 씨앗, 계절의 변화 관찰",
@@ -178,11 +180,11 @@ PROGRAMS = [
         "cat": "치유·힐링",
         "title": "들이좋아 치유힐링 프로그램",
         "img": "store-healing.jpg",
-        "alt": "들이좋아 치유힐링 프로그램에서 사용하는 싱잉볼 테라피 도구",
-        "answer": "들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.",
+        "alt": "들이좋아 치유힐링 프로그램에서 사용하는 싱잉볼테라피 도구",
+        "answer": "들멍·논멍·싱잉볼테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.",
         "points": [
             "들멍·논멍으로 들과 논을 천천히 걷기",
-            "싱잉볼 테라피와 어싱",
+            "싱잉볼테라피와 어싱",
             "곤충치유·원예치유, 1회부터 다회차 연간 프로그램까지",
         ],
         "time": "2시간 · 다회차",
@@ -393,7 +395,7 @@ def footer(prefix):
           <span class="brand-mark" aria-hidden="true">{ico('sprout')}</span>
           <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">Thomas Farm · Sacheon</span></span>
         </a>
-        <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사와 곤충산업전문가가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
+        <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
         <a class="btn btn-gold btn-sm footer-store" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
       </div>
       <nav class="footer-links" aria-label="바로가기">
@@ -410,7 +412,7 @@ def footer(prefix):
       </nav>
     </div>
     <div class="biz">
-      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
+      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
     </div>
     <p class="copy">© 2026 토마스농장. All rights reserved.</p>
   </div>
@@ -484,9 +486,9 @@ ORG = {
     "@id": SITE + "/#organization",
     "name": "토마스농장",
     "alternateName": "Thomas Farm",
-    "description": "경남 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장. 복지원예사·곤충산업전문가인 석영미 대표가 직접 운영합니다.",
+    "description": "경남 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 직접 운영합니다.",
     "url": SITE + "/",
-    "telephone": "+82-10-4234-5145",
+    "telephone": ["+82-10-4234-5145", "+82-10-3465-5145"],
     "email": "sukmaria@naver.com",
     "image": [SITE + "/assets/og-image.jpg", SITE + "/assets/hero-farm.jpg"],
     "logo": SITE + "/assets/og-image.jpg",
@@ -511,12 +513,15 @@ ORG = {
             "closes": "18:00",
         }
     ],
-    "founder": {
-        "@type": "Person",
-        "name": "석영미",
-        "jobTitle": "대표",
-        "description": "복지원예사, 곤충산업전문가. 한국산업곤충사업단 영농조합법인 운영이사, 사천미래교육지구 마을강사, 사천시농업기술센터 귀농닥터.",
-    },
+    "founder": [
+        {
+            "@type": "Person",
+            "name": "석영미",
+            "jobTitle": "대표",
+            "description": "복지원예사, 곤충산업전문가. 한국산업곤충사업단 영농조합법인 운영이사, 사천미래교육지구 마을강사, 사천시농업기술센터 귀농닥터.",
+        },
+        {"@type": "Person", "name": "송광희", "jobTitle": "공동대표"},
+    ],
     "award": [
         "2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상 (굼벵이 분변토 활용 장미·허브 화분 만들기)",
         "2025년 경상남도 농촌자원사업 종합평가회 치유농업 활성화 유공 경상남도지사 표창",
@@ -577,11 +582,11 @@ def faq_ld(items):
 FAQ_HOME = [
     (
         "경남 사천에서 곤충·원예 체험은 어디서 할 수 있나요?",
-        "토마스농장(경상남도 사천시 용현면 통양1길 221-67)에서 곤충체험, 사육상자·허브화분 만들기, 생태텃밭 체험, 들이좋아 치유힐링을 운영합니다. 복지원예사·곤충산업전문가인 석영미 대표가 직접 진행하며, 매일 09:00~18:00 사전 예약제로 운영합니다.",
+        "토마스농장(경상남도 사천시 용현면 통양1길 221-67)에서 곤충체험, 사육상자·허브화분 만들기, 생태텃밭 체험, 들이좋아 치유힐링을 운영합니다. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 직접 진행하며, 매일 09:00~18:00 사전 예약제로 운영합니다.",
     ),
     (
         "체험은 어떻게 예약하나요?",
-        "네이버 스마트스토어(smartstore.naver.com/kthomas)에서 체험 상품을 예약하거나 전화 010-4234-5145, 네이버 톡톡으로 문의하시면 됩니다. 날짜와 인원, 대상(학교·기관·가족 등)을 알려 주세요.",
+        "네이버 스마트스토어(smartstore.naver.com/kthomas)에서 체험 상품을 예약하거나 전화 010-4234-5145·010-3465-5145, 네이버 톡톡으로 문의하시면 됩니다. 날짜와 인원, 대상(학교·기관·가족 등)을 알려 주세요.",
     ),
     (
         "체험 가격은 얼마인가요?",
@@ -594,6 +599,10 @@ FAQ_HOME = [
     (
         "굼벵이 제품은 어디서 살 수 있나요?",
         "네이버 스마트스토어 토마스농장(kthomas)에서 굼벵이환 선물세트 120,000원, 굼벵이환 1통 50,000원, 굼벵이 건조 100g 50,000원 등을 판매합니다. 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.",
+    ),
+    (
+        "발달장애인 등 기관 대상 프로그램도 있나요?",
+        "네. 발달장애인 등 기관대상자를 위한 참여자 맞춤 다회기 치유농업 프로그램을 운영하고 있습니다. (운영기간과 프로그램 내용, 비용은 기관맞춤으로 기획 가능합니다) 방문 날짜와 인원, 대상만 알려 주시면 상담해 드립니다.",
     ),
 ]
 
@@ -616,7 +625,11 @@ FAQ_PROGRAMS = [
     ),
     (
         "프로그램 내용이 바뀔 수 있나요?",
-        "네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145)로 확인해 주세요.",
+        "네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145·010-3465-5145)로 확인해 주세요.",
+    ),
+    (
+        "발달장애인 등 기관 대상 프로그램도 운영하나요?",
+        "네. 발달장애인 등 기관대상자를 위한 참여자 맞춤 다회기 치유농업 프로그램을 운영하고 있습니다. (운영기간과 프로그램 내용, 비용은 기관맞춤으로 기획 가능합니다) 기관명과 인원, 희망 시기를 알려 주시면 상담해 드립니다.",
     ),
 ]
 
@@ -670,6 +683,7 @@ CTA = f"""<section class="section section--tight">
         <div class="cta-actions">
           <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 예약</a>
           <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+          <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
         </div>
         <p class="cta-note">{HOURS} · 사전 예약제 · 5명 이상 단체 예약</p>
       </div>
@@ -677,6 +691,29 @@ CTA = f"""<section class="section section--tight">
   </div>
 </section>
 """
+
+
+INSTITUTION_TEXT = "발달장애인 등 기관대상자를 위한 참여자 맞춤 다회기 치유농업 프로그램을 운영하고 있습니다."
+INSTITUTION_NOTE = "운영기간과 프로그램 내용, 비용은 기관맞춤으로 기획 가능합니다"
+
+INSTITUTION_BAND = f"""<section class="section" id="institution">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FOR ORGANIZATIONS</p>
+      <h2>발달장애인 등 기관 대상 맞춤 다회기 프로그램</h2>
+      <p>{INSTITUTION_TEXT}</p>
+    </div>
+    <div class="note">
+      {ico('info')}
+      <span>{INSTITUTION_NOTE}</span>
+    </div>
+    <div class="btn-row" style="margin-top:26px;">
+      <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}기관 맞춤 상담 톡톡</a>
+      <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+      <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
+    </div>
+  </div>
+</section>"""
 
 
 def quickbar(rows):
@@ -774,7 +811,7 @@ def program_card(p, prefix=""):
 # ================================================================ HOME
 def build_home():
     title = "사천 곤충·원예 체험농장 토마스농장 | 체험 예약·굼벵이 제품"
-    desc = "경남 사천시 용현면 토마스농장. 복지원예사·곤충산업전문가가 운영하는 곤충·원예 교육·치유농장입니다. 곤충체험·사육상자·허브화분·생태텃밭·들이좋아 치유힐링을 2시간 프로그램으로 운영하며, 네이버 스마트스토어에서 예약과 굼벵이 제품 구매가 가능합니다."
+    desc = "경남 사천시 용현면 토마스농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 운영하는 곤충·원예 교육·치유농장입니다. 곤충체험·사육상자·허브화분·생태텃밭·들이좋아 치유힐링을 2시간 프로그램으로 운영하며, 네이버 스마트스토어에서 예약과 굼벵이 제품 구매가 가능합니다."
     path = "/"
 
     programs = "\n".join(program_card(p) for p in PROGRAMS)
@@ -795,7 +832,7 @@ def build_home():
       <div class="hero-copy">
         <p class="hero-kicker">경남 사천 · 곤충·원예 교육·치유농장</p>
         <h1>사천에서 곤충을 만나고,<br><span class="accent">마음 쉬어 가는 하루</span></h1>
-        <p class="hero-lead">토마스농장은 복지원예사·곤충산업전문가인 석영미 대표가 운영하는 교육·치유농장입니다. 살아 있는 곤충을 만지고, 굼벵이 분변토로 화분을 만들고, 들과 논에서 쉬어 가는 2시간 프로그램을 사전 예약제로 운영합니다.</p>
+        <p class="hero-lead">토마스농장은 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장입니다. 살아 있는 곤충을 만지고, 굼벵이 분변토로 화분을 만들고, 들과 논에서 쉬어 가는 2시간 프로그램을 사전 예약제로 운영합니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
           <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
@@ -803,7 +840,7 @@ def build_home():
         <ul class="hero-facts">
           <li>{ico('pin')}경남 사천시 용현면 통양1길 221-67</li>
           <li>{ico('clock')}{HOURS} · 사전 예약제</li>
-          <li>{ico('phone')}<a href="{TEL_LINK}">{TEL}</a></li>
+          <li>{ico('phone')}<a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></li>
         </ul>
       </div>
       <div class="hero-art">
@@ -817,7 +854,7 @@ def build_home():
 
 {quickbar([
     ("pin", "위치", "경남 사천시 용현면 통양1길 221-67"),
-    ("calendar", "예약", "네이버 스마트스토어 · 010-4234-5145"),
+    ("calendar", "예약", "네이버 스마트스토어 · 010-4234-5145 · 010-3465-5145"),
     ("clock", "운영", "매일 09:00~18:00 · 사전 예약제"),
     ("bug", "프로그램", "곤충·원예·생태전환교육·치유힐링 5가지"),
 ])}
@@ -838,7 +875,7 @@ def build_home():
       </div>
       <div class="trust-item">
         <strong>복지원예사 · 곤충산업전문가</strong>
-        <span>대표 석영미가 직접 운영합니다</span>
+        <span>석영미·송광희 대표부부가 직접 운영합니다</span>
       </div>
     </div>
   </section>
@@ -913,7 +950,7 @@ def build_home():
         <h2>굼벵이가 흙이 되고,<br>흙이 화분이 되는 농장</h2>
         <p>토마스농장은 식용곤충 굼벵이를 기르고, 그 분변토로 장미·허브 화분을 만듭니다. 곤충의 부산물이 식물의 흙으로 다시 살아나는 과정을 아이들이 직접 손으로 경험합니다.</p>
         <p>이 프로그램은 2023년 농촌진흥청 ‘농촌교육농장 교육프로그램 중앙경진대회’에서 최우수상을 받았습니다. 2025년에는 치유농업 활성화 유공으로 경상남도지사 표창을 받았습니다.</p>
-        <p>복지원예사이자 곤충산업전문가인 석영미 대표가 농장을 가꾸고 프로그램을 기획하며, 학교·기관·장애인 단체와 함께해 왔습니다.</p>
+        <p>복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 농장을 가꾸고 프로그램을 기획하며, 학교·기관·장애인 단체와 함께해 왔습니다.</p>
         <div class="btn-row">
           <a class="btn btn-ghost" href="about/index.html">농장과 대표 이야기 {ico('arrow')}</a>
         </div>
@@ -924,6 +961,8 @@ def build_home():
       </figure>
     </div>
   </section>
+
+{INSTITUTION_BAND}
 
   <section class="section section--cream">
     <div class="wrap">
@@ -972,8 +1011,8 @@ def build_home():
 
 # ================================================================ ABOUT
 def build_about():
-    title = "토마스농장 소개 | 복지원예사 석영미 · 2023 농촌진흥청 최우수상"
-    desc = "경남 사천 토마스농장은 복지원예사·곤충산업전문가 석영미 대표가 운영하는 교육·치유농장입니다. 2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상, 2025년 경상남도지사 표창. 곤충과 원예로 사람을 돌보는 농장의 이야기입니다."
+    title = "토마스농장 소개 | 석영미·송광희 대표부부 · 2023 농촌진흥청 최우수상"
+    desc = "경남 사천 토마스농장은 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 운영하는 교육·치유농장입니다. 2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상, 2025년 경상남도지사 표창. 곤충과 원예로 사람을 돌보는 농장의 이야기입니다."
     path = "/about/"
 
     creds = [
@@ -991,7 +1030,7 @@ def build_about():
 {breadcrumb('농장소개')}
       <p class="eyebrow">ABOUT THOMAS FARM</p>
       <h1>흙과 곤충, 사람을 잇는 농장</h1>
-      <p class="lead">사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미 대표가 직접 운영하는 교육·치유농장 토마스농장입니다.</p>
+      <p class="lead">사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.</p>
       <div class="page-hero-meta">
         <span class="pill">{ico('award')}2023 농촌진흥청 최우수상</span>
         <span class="pill">{ico('medal')}2025 경상남도지사 표창</span>
@@ -1006,7 +1045,7 @@ def build_about():
   </figure>
 
 {quickbar([
-    ("sprout", "대표", "석영미 · 복지원예사·곤충산업전문가"),
+    ("sprout", "대표", "석영미·송광희 대표부부 · 복지원예사·곤충산업전문가"),
     ("bug", "하는 일", "곤충·원예 교육, 생태전환교육, 치유농업"),
     ("award", "수상", "2023 농촌진흥청 최우수상 · 2025 경상남도지사 표창"),
     ("pin", "위치", "경남 사천시 용현면 통양1길 221-67"),
@@ -1016,8 +1055,9 @@ def build_about():
     <div class="wrap profile-grid">
       <aside class="profile-card">
         <div class="profile-avatar" aria-hidden="true">석</div>
-        <h2>석영미</h2>
-        <p class="role">토마스농장 대표</p>
+        <h2>석영미 · 송광희</h2>
+        <p class="role">토마스농장 대표부부</p>
+        <p class="role">석영미 — 복지원예사 · 곤충산업전문가, 송광희 — 공동대표</p>
         <ul class="credential-list">
 {cred_html}
         </ul>
@@ -1028,7 +1068,7 @@ def build_about():
       <div class="prose">
         <p class="eyebrow">OUR STORY</p>
         <h2>곤충과 원예로 사람을 돌보는 일</h2>
-        <p>토마스농장은 경상남도 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장입니다. 복지원예사이자 곤충산업전문가인 석영미 대표가 농장을 가꾸고, 프로그램을 기획하고, 현장에서 직접 사람들을 만납니다.</p>
+        <p>토마스농장은 경상남도 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장입니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 농장을 가꾸고, 프로그램을 기획하고, 현장에서 직접 사람들을 만납니다.</p>
         <p>곤충은 아이들에게 가장 가까운 자연입니다. 살아 있는 곤충을 눈으로 보고 손으로 만지고, 직접 사육상자와 화분을 만드는 과정에서 자연을 이해하는 힘과 생명을 돌보는 마음이 자랍니다. 어른들에게는 들과 논, 정원을 걸으며 잠시 멈추어 쉬어 가는 시간이 됩니다.</p>
         <p>지속가능한 지구 삶을 위한 기후생태·생물다양성·생태전환 교육을 체험 속에 담습니다. 놀이처럼 시작한 체험이 오래 남는 배움이 되도록 대상과 계절에 맞추어 프로그램을 운영합니다.</p>
 
@@ -1152,6 +1192,14 @@ def build_about():
             "worksFor": {"@id": SITE + "/#organization"},
             "knowsAbout": ["복지원예", "곤충산업", "치유농업", "생태전환교육"],
         },
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "@id": SITE + "/about/#songgwanghui",
+            "name": "송광희",
+            "jobTitle": "토마스농장 공동대표",
+            "worksFor": {"@id": SITE + "/#organization"},
+        },
         breadcrumb_ld("농장소개", path),
     ]
     return title, desc, path, ld, head(title, desc, path, ld, "assets/og-image.jpg", 1), header("../", "about"), body
@@ -1265,7 +1313,7 @@ def build_programs():
 {prog_html}
       <div class="note" style="margin-top:32px;">
         {ico('info')}
-        <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화(010-4234-5145)나 네이버 톡톡으로 확인해 주세요.</span>
+        <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화(010-4234-5145·010-3465-5145)나 네이버 톡톡으로 확인해 주세요.</span>
       </div>
     </div>
   </section>
@@ -1295,6 +1343,7 @@ def build_programs():
         <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 체험 상품</a>
         <a class="btn btn-ghost btn-on-dark" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
         <a class="btn btn-ghost btn-on-dark" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <a class="btn btn-ghost btn-on-dark" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
       </div>
     </div>
   </section>
@@ -1327,6 +1376,15 @@ def build_programs():
           <h3>어르신·쉼이 필요한 분</h3>
           <p>들이좋아 치유힐링 2시간·다회차</p>
         </div>
+      </div>
+      <div class="note" style="margin-top:26px;">
+        {ico('info')}
+        <span>{INSTITUTION_TEXT} ({INSTITUTION_NOTE}) 기관명과 인원, 희망 시기를 알려 주시면 상담해 드립니다.</span>
+      </div>
+      <div class="btn-row" style="margin-top:22px;">
+        <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}기관 맞춤 상담 톡톡</a>
+        <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
       </div>
     </div>
   </section>
@@ -1484,7 +1542,7 @@ def build_store():
       </div>
       <div class="note" style="margin-top:24px;">
         {ico('info')}
-        <span>가격·재고·배송비는 판매자가 조정할 수 있습니다. 결제 전 스마트스토어 상품 페이지의 최종 금액을 확인해 주세요. 체험 상품의 세부 내용은 전화(010-4234-5145)로 문의해 주세요.</span>
+        <span>가격·재고·배송비는 판매자가 조정할 수 있습니다. 결제 전 스마트스토어 상품 페이지의 최종 금액을 확인해 주세요. 체험 상품의 세부 내용은 전화(010-4234-5145·010-3465-5145)로 문의해 주세요.</span>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 전체 상품 보기</a>
@@ -1571,7 +1629,7 @@ def build_store():
 # ================================================================ CONTACT
 def build_contact():
     title = "토마스농장 오시는 길·예약 문의 | 사천 용현 통양1길 221-67"
-    desc = "토마스농장 오시는 길과 예약 문의. 주소 경상남도 사천시 용현면 통양1길 221-67, 운영시간 매일 09:00~18:00(사전 예약제), 전화 010-4234-5145, 이메일 sukmaria@naver.com. 네이버지도·카카오맵 길찾기와 자주 묻는 질문."
+    desc = "토마스농장 오시는 길과 예약 문의. 주소 경상남도 사천시 용현면 통양1길 221-67, 운영시간 매일 09:00~18:00(사전 예약제), 전화 010-4234-5145·010-3465-5145, 이메일 sukmaria@naver.com. 네이버지도·카카오맵 길찾기와 자주 묻는 질문."
     path = "/contact/"
 
     body = f"""<main id="main">
@@ -1583,7 +1641,7 @@ def build_contact():
       <p class="lead">경상남도 사천시 용현면 통양1길 221-67. 체험과 치유 프로그램은 사전 예약제로 운영되니, 방문 전에 날짜와 인원을 알려 주세요.</p>
       <div class="page-hero-meta">
         <span class="pill">{ico('clock')}{HOURS}</span>
-        <span class="pill">{ico('phone')}{TEL}</span>
+        <span class="pill">{ico('phone')}{TEL} · {TEL2}</span>
         <span class="pill">{ico('pin')}경남 사천시 용현면</span>
       </div>
     </div>
@@ -1592,7 +1650,7 @@ def build_contact():
 {quickbar([
     ("pin", "주소", "경남 사천시 용현면 통양1길 221-67"),
     ("clock", "운영", "매일 09:00~18:00 · 사전 예약제"),
-    ("phone", "전화", "010-4234-5145"),
+    ("phone", "전화", "010-4234-5145 · 010-3465-5145"),
     ("calendar", "예약", "스마트스토어 결제 후 날짜·인원 협의"),
 ])}
 
@@ -1619,7 +1677,7 @@ def build_contact():
             <span class="ico" aria-hidden="true">{ico('phone')}</span>
             <div>
               <span class="dt">전화</span>
-              <span class="dd"><a href="{TEL_LINK}">{TEL}</a><span class="sub">예약·프로그램 문의</span></span>
+              <span class="dd"><a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a><span class="sub">예약·프로그램 문의</span></span>
             </div>
           </li>
           <li>
@@ -1686,9 +1744,14 @@ def build_contact():
           <p>곤충체험, 사육상자·허브화분 만들기, 생태텃밭, 들이좋아 치유힐링 중에서 고르시면 됩니다.</p>
         </div>
       </div>
+      <div class="note" style="margin-top:26px;">
+        {ico('info')}
+        <span>{INSTITUTION_TEXT} ({INSTITUTION_NOTE})</span>
+      </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡으로 단체 문의</a>
         <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
         <a class="btn btn-ghost" href="../programs/index.html">프로그램·가격 보기 {ico('arrow')}</a>
       </div>
     </div>
