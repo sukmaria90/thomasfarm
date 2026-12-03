@@ -3240,3 +3240,11 @@ table.spec a {
     object-fit: cover;
   }
 }
+
+/* 사진 띠 최종 높이 */
+.photo-band img {
+  height: clamp(240px, 26vw, 420px);
+  object-fit: cover;
+  object-position: center 55%;
+  width: 100%;
+}
