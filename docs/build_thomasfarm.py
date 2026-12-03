@@ -110,7 +110,7 @@ PROGRAMS = [
         ],
         "time": "2시간",
         "target": "유아·초등·가족",
-        "price": "생태전환교육1·3에 포함",
+        "price": "20,000원 (교육1)",
         "product": "12712232730",
         "cta": "곤충체험 포함 상품 보기",
     },
@@ -667,7 +667,7 @@ CTA = f"""<section class="section section--tight">
         <p>날짜와 인원, 대상만 알려 주시면 토마스농장이 맞춤으로 안내해 드립니다. 학교·기관 단체 상담도 환영합니다.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-gold" href="{HEALING}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 예약</a>
+        <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 예약</a>
         <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
         <small>{HOURS} · 사전 예약제 · 5명 이상 단체 예약</small>
       </div>
@@ -707,7 +707,7 @@ def product_card(p, prefix="", compact=False):
             f'<span>리뷰 {p["reviews"]}</span></p>'
         )
     else:
-        rating_html = '<p class="product-rating product-rating--none">리뷰 없음</p>'
+        rating_html = '<p class="product-rating product-rating--none" aria-hidden="true">&nbsp;</p>'
 
     if p.get("was"):
         price_html = (
@@ -746,9 +746,11 @@ def program_card(p, prefix=""):
     if p.get("product"):
         link = PRODUCT_BASE + p["product"]
         cta = p["cta"] + " " + "↗"
+        link_attr = ' target="_blank" rel="noopener"'
     else:
         link = TEL_LINK
         cta = p["cta"]
+        link_attr = ""
     return f"""        <article class="pcard" id="{p['id']}">
           <a class="pcard-media" href="{prefix}programs/index.html#{p['id']}" aria-label="{p['title']} 자세히 보기">
             <img src="{prefix}assets/{p['img']}" width="640" height="480" alt="{p['alt']}" loading="lazy" decoding="async">
@@ -761,7 +763,7 @@ def program_card(p, prefix=""):
             {award}
             <div class="pcard-foot">
               <span class="pcard-num">{p['num']}</span>
-              <a class="pcard-link" href="{link}" target="_blank" rel="noopener">{cta}</a>
+              <a class="pcard-link" href="{link}"{link_attr}>{cta}</a>
             </div>
           </div>
         </article>"""
@@ -793,7 +795,7 @@ def build_home():
         <h1>사천에서 곤충을 만나고,<br><span class="accent">마음 쉬어 가는 하루</span></h1>
         <p class="hero-lead">토마스농장은 복지원예사·곤충산업전문가인 석영미 대표가 운영하는 교육·치유농장입니다. 살아 있는 곤충을 만지고, 굼벵이 분변토로 화분을 만들고, 들과 논에서 쉬어 가는 2시간 프로그램을 사전 예약제로 운영합니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="{HEALING}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
+          <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
           <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
         </div>
         <ul class="hero-facts">
@@ -1137,7 +1139,7 @@ def build_about():
 
     ld = [
         ORG,
-        webpage(path, title, desc, "assets/farmhouse.jpg"),
+        webpage(path, title, desc, "assets/og-image.jpg"),
         {
             "@context": "https://schema.org",
             "@type": "Person",
@@ -1150,7 +1152,7 @@ def build_about():
         },
         breadcrumb_ld("농장소개", path),
     ]
-    return title, desc, path, ld, head(title, desc, path, ld, "assets/farmhouse.jpg", 1), header("../", "about"), body
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/og-image.jpg", 1), header("../", "about"), body
 
 
 # ================================================================ PROGRAMS
@@ -1227,6 +1229,11 @@ def build_programs():
     ("won", "판매가", "1인 20,000원 · 40,000원"),
     ("store", "예약", "네이버 스마트스토어 kthomas"),
 ])}
+
+  <figure class="photo-band">
+    <img src="../assets/greenhouse.jpg" width="1400" height="1050" alt="허브 화분과 곤충·교육치유농장 표지판이 있는 토마스농장 온실" loading="lazy" decoding="async">
+    <figcaption>허브 화분과 곤충을 만나는 온실 체험 공간입니다.</figcaption>
+  </figure>
 
   <section class="section">
     <div class="wrap">
@@ -1554,7 +1561,7 @@ def build_store():
 
     ld = [
         ORG,
-        webpage(path, title, desc, "assets/store-hwante.jpg"),
+        webpage(path, title, desc, "assets/og-image.jpg"),
         *product_ld,
         itemlist,
         faq_ld(FAQ_STORE),
@@ -1636,6 +1643,10 @@ def build_contact():
 
       <div>
         <div class="map-panel">
+          <div class="map-head">
+            <strong>토마스농장</strong>
+            <span>경남 사천시 용현면 통양1길 221-67</span>
+          </div>
           <iframe class="map-embed" src="{OSM_EMBED}" title="토마스농장 위치 지도 (OpenStreetMap)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="map-actions">
             <a class="btn btn-primary" href="{NAVER_MAP}" target="_blank" rel="noopener">{ico('pin')}네이버지도 길찾기</a>
@@ -1701,11 +1712,11 @@ def build_contact():
 
     ld = [
         ORG,
-        webpage(path, title, desc, "assets/farmhouse.jpg"),
+        webpage(path, title, desc, "assets/og-image.jpg"),
         faq_ld(FAQ_CONTACT),
         breadcrumb_ld("오시는 길", path),
     ]
-    return title, desc, path, ld, head(title, desc, path, ld, "assets/farmhouse.jpg", 1), header("../", "contact"), body
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/og-image.jpg", 1), header("../", "contact"), body
 
 
 # ================================================================ write
