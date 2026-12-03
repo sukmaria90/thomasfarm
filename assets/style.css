@@ -2447,9 +2447,19 @@ ol {
 /* 프로그램 카드 */
 .pcard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
   margin-top: 34px;
+}
+
+.pcard-grid > .pcard {
+  grid-column: span 2;
+}
+
+/* 5개 카드: 마지막 두 장은 넓게 펼쳐 빈 칸을 남기지 않음 */
+.pcard-grid > .pcard:nth-child(4),
+.pcard-grid > .pcard:nth-child(5) {
+  grid-column: span 3;
 }
 
 .pcard {
@@ -3090,9 +3100,14 @@ table.spec a {
     font-size: 0.86rem;
   }
 
-  .service-grid,
   .pcard-grid {
     grid-template-columns: 1fr;
+  }
+
+  .pcard-grid > .pcard,
+  .pcard-grid > .pcard:nth-child(4),
+  .pcard-grid > .pcard:nth-child(5) {
+    grid-column: auto;
   }
 
   .trust-grid {
@@ -3112,4 +3127,74 @@ table.spec a {
 
 .prog-body {
   min-width: 0;
+}
+
+/* ---- v3 보정 ---- */
+.faq {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.cta-band {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.cta-band > div:first-child {
+  max-width: 34rem;
+}
+
+.product-cat {
+  min-height: 2.5em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.map-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 14px 18px;
+  background: var(--green);
+  color: rgba(243, 234, 217, 0.8);
+}
+
+.map-head strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fdf8ee;
+}
+
+.map-head span {
+  font-size: 0.8rem;
+}
+
+[id] {
+  scroll-margin-top: 92px;
+}
+
+@media (max-width: 1024px) {
+  .pcard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pcard-grid > .pcard,
+  .pcard-grid > .pcard:nth-child(4),
+  .pcard-grid > .pcard:nth-child(5) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .cta-band {
+    display: flex;
+  }
+
+  .pcard-grid {
+    grid-template-columns: 1fr;
+  }
 }
