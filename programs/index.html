@@ -37,9 +37,12 @@
     "@id": "https://thomasfarm.pages.dev/#organization",
     "name": "토마스농장",
     "alternateName": "Thomas Farm",
-    "description": "경남 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장. 복지원예사·곤충산업전문가인 석영미 대표가 직접 운영합니다.",
+    "description": "경남 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 직접 운영합니다.",
     "url": "https://thomasfarm.pages.dev/",
-    "telephone": "+82-10-4234-5145",
+    "telephone": [
+      "+82-10-4234-5145",
+      "+82-10-3465-5145"
+    ],
     "email": "sukmaria@naver.com",
     "image": [
       "https://thomasfarm.pages.dev/assets/og-image.jpg",
@@ -85,12 +88,19 @@
         "closes": "18:00"
       }
     ],
-    "founder": {
-      "@type": "Person",
-      "name": "석영미",
-      "jobTitle": "대표",
-      "description": "복지원예사, 곤충산업전문가. 한국산업곤충사업단 영농조합법인 운영이사, 사천미래교육지구 마을강사, 사천시농업기술센터 귀농닥터."
-    },
+    "founder": [
+      {
+        "@type": "Person",
+        "name": "석영미",
+        "jobTitle": "대표",
+        "description": "복지원예사, 곤충산업전문가. 한국산업곤충사업단 영농조합법인 운영이사, 사천미래교육지구 마을강사, 사천시농업기술센터 귀농닥터."
+      },
+      {
+        "@type": "Person",
+        "name": "송광희",
+        "jobTitle": "공동대표"
+      }
+    ],
     "award": [
       "2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상 (굼벵이 분변토 활용 장미·허브 화분 만들기)",
       "2025년 경상남도 농촌자원사업 종합평가회 치유농업 활성화 유공 경상남도지사 표창"
@@ -163,7 +173,7 @@
 {
     "@type": "Service",
     "name": "장수풍뎅이·넓적사슴벌레 사육상자 만들기",
-    "description": "흙과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.",
+    "description": "참나무발효톱밥과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.",
     "serviceType": "농촌체험·치유 프로그램",
     "provider": {
       "@id": "https://thomasfarm.pages.dev/#organization"
@@ -186,7 +196,7 @@
 {
     "@type": "Service",
     "name": "굼벵이 분변토를 활용한 허브화분 만들기",
-    "description": "굼벵이 분변토로 장미·허브 화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.",
+    "description": "굼벵이 분변토로 반려화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.",
     "serviceType": "농촌체험·치유 프로그램",
     "provider": {
       "@id": "https://thomasfarm.pages.dev/#organization"
@@ -209,7 +219,7 @@
 {
     "@type": "Service",
     "name": "생태틀밭·생태텃밭·생태정원 체험",
-    "description": "흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성 이야기를 자연 속에서 나눕니다.",
+    "description": "흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성을 자연 속에서 나누고 생태감수성이 자연스럽게 키워가는 “생태전환교육”입니다.",
     "serviceType": "농촌체험·치유 프로그램",
     "provider": {
       "@id": "https://thomasfarm.pages.dev/#organization"
@@ -225,7 +235,7 @@
 {
     "@type": "Service",
     "name": "들이좋아 치유힐링 프로그램",
-    "description": "들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.",
+    "description": "들멍·논멍·싱잉볼테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.",
     "serviceType": "농촌체험·치유 프로그램",
     "provider": {
       "@id": "https://thomasfarm.pages.dev/#organization"
@@ -286,7 +296,15 @@
         "name": "프로그램 내용이 바뀔 수 있나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145)로 확인해 주세요."
+          "text": "네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145·010-3465-5145)로 확인해 주세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "발달장애인 등 기관 대상 프로그램도 운영하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 발달장애인 등 기관대상자를 위한 참여자 맞춤 다회기 치유농업 프로그램을 운영하고 있습니다. (운영기간과 프로그램 내용, 비용은 기관맞춤으로 기획 가능합니다) 기관명과 인원, 희망 시기를 알려 주시면 상담해 드립니다."
         }
       }
     ]
@@ -454,14 +472,14 @@
       </article>
       <article class="prog prog--alt" id="p2">
         <figure class="prog-media">
-          <img src="../assets/store-eco1.jpg" width="640" height="480" alt="아이들이 흙과 먹이를 채워 곤충 사육상자를 만드는 토마스농장 만들기 체험" loading="lazy" decoding="async">
+          <img src="../assets/store-eco1.jpg" width="640" height="480" alt="아이들이 참나무발효톱밥과 먹이를 채워 곤충 사육상자를 만드는 토마스농장 만들기 체험" loading="lazy" decoding="async">
         </figure>
         <div class="prog-body">
           <p class="prog-kicker"><span>02</span>만들기</p>
           <h2>장수풍뎅이·넓적사슴벌레 사육상자 만들기</h2>
-          <p class="prog-answer">흙과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.</p>
+          <p class="prog-answer">참나무발효톱밥과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.</p>
           <ul class="checklist">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>유충 사육상자(20,000원) 또는 성충 사육상자(40,000원)</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>흙과 먹이를 채우고 집을 꾸미기</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>집에서 곤충을 키우며 생명 돌봄 익히기</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>유충 사육상자(20,000원) 또는 성충 사육상자(40,000원)</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>참나무발효톱밥과 먹이를 채우고 집을 꾸미기</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>집에서 곤충을 키우며 생명 돌봄 익히기</li>
           </ul>
 
           <dl class="prog-meta">
@@ -479,7 +497,7 @@
         <div class="prog-body">
           <p class="prog-kicker"><span>03</span>원예·만들기</p>
           <h2>굼벵이 분변토를 활용한 허브화분 만들기</h2>
-          <p class="prog-answer">굼벵이 분변토로 장미·허브 화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.</p>
+          <p class="prog-answer">굼벵이 분변토로 반려화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.</p>
           <ul class="checklist">
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>식용곤충 굼벵이의 분변토로 화분 만들기</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>곤충의 부산물이 식물의 흙으로 다시 살아나는 과정 체험</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>식물은 계절에 따라 달라집니다</li>
           </ul>
@@ -499,7 +517,7 @@
         <div class="prog-body">
           <p class="prog-kicker"><span>04</span>생태교육</p>
           <h2>생태틀밭·생태텃밭·생태정원 체험</h2>
-          <p class="prog-answer">흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성 이야기를 자연 속에서 나눕니다.</p>
+          <p class="prog-answer">흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성을 자연 속에서 나누고 생태감수성이 자연스럽게 키워가는 “생태전환교육”입니다.</p>
           <ul class="checklist">
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>생태틀밭·생태텃밭·생태정원 걷기</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>흙과 씨앗, 계절의 변화 관찰</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>기후생태·생물다양성·생태전환 이야기</li>
           </ul>
@@ -514,14 +532,14 @@
       </article>
       <article class="prog" id="p5">
         <figure class="prog-media">
-          <img src="../assets/store-healing.jpg" width="640" height="480" alt="들이좋아 치유힐링 프로그램에서 사용하는 싱잉볼 테라피 도구" loading="lazy" decoding="async">
+          <img src="../assets/store-healing.jpg" width="640" height="480" alt="들이좋아 치유힐링 프로그램에서 사용하는 싱잉볼테라피 도구" loading="lazy" decoding="async">
         </figure>
         <div class="prog-body">
           <p class="prog-kicker"><span>05</span>치유·힐링</p>
           <h2>들이좋아 치유힐링 프로그램</h2>
-          <p class="prog-answer">들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.</p>
+          <p class="prog-answer">들멍·논멍·싱잉볼테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.</p>
           <ul class="checklist">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>들멍·논멍으로 들과 논을 천천히 걷기</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>싱잉볼 테라피와 어싱</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>곤충치유·원예치유, 1회부터 다회차 연간 프로그램까지</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>들멍·논멍으로 들과 논을 천천히 걷기</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>싱잉볼테라피와 어싱</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>곤충치유·원예치유, 1회부터 다회차 연간 프로그램까지</li>
           </ul>
 
           <dl class="prog-meta">
@@ -534,7 +552,7 @@
       </article>
       <div class="note" style="margin-top:32px;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
-        <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화(010-4234-5145)나 네이버 톡톡으로 확인해 주세요.</span>
+        <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화(010-4234-5145·010-3465-5145)나 네이버 톡톡으로 확인해 주세요.</span>
       </div>
     </div>
   </section>
@@ -564,6 +582,7 @@
         <a class="btn btn-gold" href="https://smartstore.naver.com/kthomas" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h16l-1-5H5L4 9z"/><path d="M5 9v11h14V9"/><path d="M9.5 20v-6h5v6"/></svg>스마트스토어 체험 상품</a>
         <a class="btn btn-ghost btn-on-dark" href="https://talk.naver.com/WC0I7A" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a7.5 7.5 0 0 1-11 6.7L4 20l1.3-4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>네이버 톡톡 문의</a>
         <a class="btn btn-ghost btn-on-dark" href="tel:01042345145"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/></svg>010-4234-5145</a>
+        <a class="btn btn-ghost btn-on-dark" href="tel:01034655145"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/></svg>010-3465-5145</a>
       </div>
     </div>
   </section>
@@ -597,6 +616,15 @@
           <p>들이좋아 치유힐링 2시간·다회차</p>
         </div>
       </div>
+      <div class="note" style="margin-top:26px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>
+        <span>발달장애인 등 기관대상자를 위한 참여자 맞춤 다회기 치유농업 프로그램을 운영하고 있습니다. (운영기간과 프로그램 내용, 비용은 기관맞춤으로 기획 가능합니다) 기관명과 인원, 희망 시기를 알려 주시면 상담해 드립니다.</span>
+      </div>
+      <div class="btn-row" style="margin-top:22px;">
+        <a class="btn btn-primary" href="https://talk.naver.com/WC0I7A" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a7.5 7.5 0 0 1-11 6.7L4 20l1.3-4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>기관 맞춤 상담 톡톡</a>
+        <a class="btn btn-ghost" href="tel:01042345145"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/></svg>010-4234-5145</a>
+        <a class="btn btn-ghost" href="tel:01034655145"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/></svg>010-3465-5145</a>
+      </div>
     </div>
   </section>
 
@@ -626,7 +654,11 @@
       </details>
       <details>
         <summary><span><span class="q-mark">Q.</span>프로그램 내용이 바뀔 수 있나요?</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <div class="answer"><p>네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145)로 확인해 주세요.</p></div>
+        <div class="answer"><p>네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145·010-3465-5145)로 확인해 주세요.</p></div>
+      </details>
+      <details>
+        <summary><span><span class="q-mark">Q.</span>발달장애인 등 기관 대상 프로그램도 운영하나요?</span><span class="chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="answer"><p>네. 발달장애인 등 기관대상자를 위한 참여자 맞춤 다회기 치유농업 프로그램을 운영하고 있습니다. (운영기간과 프로그램 내용, 비용은 기관맞춤으로 기획 가능합니다) 기관명과 인원, 희망 시기를 알려 주시면 상담해 드립니다.</p></div>
       </details>
     </div>
     </div>
@@ -645,6 +677,7 @@
         <div class="cta-actions">
           <a class="btn btn-gold" href="https://smartstore.naver.com/kthomas" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h16l-1-5H5L4 9z"/><path d="M5 9v11h14V9"/><path d="M9.5 20v-6h5v6"/></svg>스마트스토어에서 예약</a>
           <a class="btn btn-ghost" href="tel:01042345145"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/></svg>010-4234-5145</a>
+          <a class="btn btn-ghost" href="tel:01034655145"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/></svg>010-3465-5145</a>
         </div>
         <p class="cta-note">매일 09:00 ~ 18:00 · 사전 예약제 · 5명 이상 단체 예약</p>
       </div>
@@ -659,7 +692,7 @@
           <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-8"/><path d="M12 13C12 8 8 6 4 6c0 5 4 7 8 7z"/><path d="M12 15c0-5 4-7 8-7 0 5-4 7-8 7z"/></svg></span>
           <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">Thomas Farm · Sacheon</span></span>
         </a>
-        <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사와 곤충산업전문가가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
+        <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
         <a class="btn btn-gold btn-sm footer-store" href="https://smartstore.naver.com/kthomas" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h16l-1-5H5L4 9z"/><path d="M5 9v11h14V9"/><path d="M9.5 20v-6h5v6"/></svg>스마트스토어 바로가기</a>
       </div>
       <nav class="footer-links" aria-label="바로가기">
@@ -676,7 +709,7 @@
       </nav>
     </div>
     <div class="biz">
-      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미</span><span class="sep">·</span><span>경상남도 사천시 용현면 통양1길 221-67</span><span class="sep">·</span><span>전화 <a href="tel:01042345145">010-4234-5145</a></span><span class="sep">·</span><span>매일 09:00 ~ 18:00 · 사전 예약제</span><span class="sep">·</span><span><a href="mailto:sukmaria@naver.com">sukmaria@naver.com</a></span>
+      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>경상남도 사천시 용현면 통양1길 221-67</span><span class="sep">·</span><span>전화 <a href="tel:01042345145">010-4234-5145</a> · <a href="tel:01034655145">010-3465-5145</a></span><span class="sep">·</span><span>매일 09:00 ~ 18:00 · 사전 예약제</span><span class="sep">·</span><span><a href="mailto:sukmaria@naver.com">sukmaria@naver.com</a></span>
     </div>
     <p class="copy">© 2026 토마스농장. All rights reserved.</p>
   </div>
