@@ -1,0 +1,39 @@
+[토마스농장 멀티페이지 홈페이지 제작 인수인계서]
+
+1. 프로젝트 개요
+- 대상: 토마스농장 (경남 사천시 용현면 통양1길 221-67 / 대표 석영미)
+- 목적: 기존 모두(modoo!) 종료에 따른 공식 멀티페이지 홈페이지 구축 및 검색·AI 노출(SEO·AEO·GEO) 대응
+- 전달 파일:
+  1) thomasfarm-netlify.zip (Netlify 즉시 배포용 정적 파일 묶음)
+  2) build_thomasfarm.py (전체 페이지·sitemap·robots·ZIP 일괄 재생성 스크립트)
+  3) 본 인수인계서 (토마스농장_홈페이지_인수인계서.txt)
+
+2. 제작 방식 및 폴더 구조
+- 제작 언어: 순수 HTML, CSS, JavaScript (별도 서버·DB·유료 빌더 불필요)
+- 메뉴별 독립 페이지(멀티페이지) 구조:
+  1) / (index.html) : 홈 (농장 소개, 수상 배지, 핵심 안내, FAQ)
+  2) /about/ (about/index.html) : 농장소개 (석영미 대표 이력, 철학, 2023·2025 수상 연혁)
+  3) /programs/ (programs/index.html) : 체험·치유 (5대 프로그램, 예약 절차)
+  4) /store/ (store/index.html) : 스토어·채널 (스마트스토어, 들이좋아 치유힐링 예약, 공식 SNS)
+  5) /contact/ (contact/index.html) : 오시는 길·문의 (주소, 네이버·카카오 지도 링크, 전화·이메일·네이버톡톡, FAQ)
+- 공통 파일: assets/style.css, assets/favicon.svg, assets/og-image.png, sitemap.xml, robots.txt
+
+3. SEO · AEO · GEO 적용 내역
+- 모든 페이지마다 고유한 title, meta description, Open Graph(og:*), canonical 적용
+- 페이지별 JSON-LD 구조화 데이터 삽입 완료 (LocalBusiness, EducationalOrganization, Person, Service, FAQPage, BreadcrumbList 및 공식 블로그·인스타·유튜브·스마트스토어·리틀리 sameAs 연결)
+- 내부 메뉴 이동은 상대경로로 구성되어 도메인이 바뀌어도 링크가 깨지지 않음
+
+4. 대표님 피클에게 바로 지시하실 다음 작업 순서
+1단계. Netlify 배포
+- thomasfarm-netlify.zip을 Netlify에 업로드해 배포 (직접 배포 또는 GitHub 저장소 연결 후 자동 배포 설정 권장)
+
+2단계. 고유 도메인 연결 및 기준 주소 일괄 변경
+- 사용할 도메인을 Netlify 커스텀 도메인에 연결 (DNS 레코드 설정 및 무료 SSL 적용)
+- 도메인이 확정되면 build_thomasfarm.py 상단의 기준 도메인(SITE 값)을 실제 도메인으로 바꾼 뒤 실행하면 5개 페이지의 canonical, og:url, JSON-LD URL과 sitemap.xml, robots.txt가 한 번에 갱신됨
+
+3단계. 검색엔진 등록
+- 도메인 연결 완료 후 구글 서치콘솔(Google Search Console)과 네이버 서치어드바이저에 사이트 소유 확인 및 sitemap.xml 제출
+
+4단계. 콘텐츠 보완 및 수정
+- 현재 모든 텍스트와 이미지는 공식 확인 정보(수상 내역, 스마트스토어, SNS 링크 등)만 반영되어 있으며 임의의 가격·후기는 비워 둔 상태임
+- 실제 농장 현장 사진이나 체험비, 추가 공지사항을 넣을 때는 build_thomasfarm.py를 수정해 재빌드하거나 해당 HTML·assets 파일을 직접 수정해 재배포하면 됨
