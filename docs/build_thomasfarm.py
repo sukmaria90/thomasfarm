@@ -337,7 +337,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{prefix}assets/og-image.jpg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="{prefix}assets/style.css">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=3">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -817,7 +817,7 @@ def build_home():
 
 {quickbar([
     ("pin", "위치", "경남 사천시 용현면 통양1길 221-67"),
-    ("calendar", "예약", "네이버 스마트스토어 · 전화 010-4234-5145"),
+    ("calendar", "예약", "네이버 스마트스토어 · 010-4234-5145"),
     ("clock", "운영", "매일 09:00~18:00 · 사전 예약제"),
     ("bug", "프로그램", "곤충·원예·생태전환교육·치유힐링 5가지"),
 ])}
@@ -1232,10 +1232,6 @@ def build_programs():
     ("store", "예약", "네이버 스마트스토어 kthomas"),
 ])}
 
-  <figure class="photo-band">
-    <img src="../assets/band-greenhouse.jpg" width="1920" height="640" alt="허브 화분과 곤충·교육치유농장 표지판이 있는 토마스농장 온실" loading="lazy" decoding="async">
-    <figcaption>허브 화분과 곤충을 만나는 온실 체험 공간입니다.</figcaption>
-  </figure>
 
   <section class="section">
     <div class="wrap">
