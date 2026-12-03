@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""토마스농장 멀티페이지 홈페이지 빌더
-   실행: python3 websites/build_thomasfarm.py
-   산출: websites/thomasfarm/ 아래 5개 페이지 + sitemap.xml + robots.txt + favicon
+"""토마스농장 홈페이지 빌더 (v3)
+
+  실행: python3 docs/build_thomasfarm.py
+  산출: 저장소 루트의 5개 페이지 + sitemap.xml + robots.txt + favicon
+  원칙: 확인된 사실만 표기(Naver 스마트스토어 2026-12-03 확인값), SEO·AEO·GEO 구조화 데이터 포함
 """
 import json
 import os
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "thomasfarm")
-SITE = "https://thomasfarm.pages.dev"  # Cloudflare Pages 배포 주소 (고유 도메인 연결 시 이 값만 바꾸면 전체 반영)
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)  # 저장소 루트
+SITE = "https://thomasfarm.pages.dev"  # 도메인 연결 시 이 값만 바꾸면 전체 반영
 
 NAME = "토마스농장"
 TEL = "010-4234-5145"
@@ -17,27 +20,37 @@ EMAIL = "sukmaria@naver.com"
 EMAIL2 = "sukmaria@hanmail.net"
 ADDR = "경상남도 사천시 용현면 통양1길 221-67"
 HOURS = "매일 09:00 ~ 18:00"
+LAT = 35.036923
+LNG = 128.061509
 TALK = "https://talk.naver.com/WC0I7A"
 STORE = "https://smartstore.naver.com/kthomas"
-HEALING = "https://smartstore.naver.com/kthomas/products/12714622201"
+PRODUCT_BASE = STORE + "/products/"
+HEALING = PRODUCT_BASE + "12714622201"
 BLOG = "https://blog.naver.com/sukmaria"
 IG = "https://www.instagram.com/kthomas_anne"
 YT = "https://www.youtube.com/@kthomas4000"
 FB = "https://www.facebook.com/kthomasfarm"
 LITTLY = "https://litt.ly/thomasfarm"
+NAVER_MAP = "https://map.naver.com/p/search/" + "%ED%86%A0%EB%A7%88%EC%8A%A4%EB%86%8D%EC%9E%A5"
+KAKAO_MAP = "https://map.kakao.com/link/search/" + "%ED%86%A0%EB%A7%88%EC%8A%A4%EB%86%8D%EC%9E%A5"
+GOOGLE_MAP = "https://www.google.com/maps/search/?api=1&query=35.036923,128.061509"
+OSM_EMBED = (
+    "https://www.openstreetmap.org/export/embed.html"
+    "?bbox=128.0555%2C35.0324%2C128.0675%2C35.0414&layer=mapnik&marker=35.036923%2C128.061509"
+)
 
 NAV = [
     ("홈", "index.html", "home"),
     ("농장소개", "about/index.html", "about"),
-    ("체험·치유", "programs/index.html", "programs"),
-    ("스토어·채널", "store/index.html", "store"),
-    ("오시는 길·문의", "contact/index.html", "contact"),
+    ("체험·프로그램", "programs/index.html", "programs"),
+    ("스토어·상품", "store/index.html", "store"),
+    ("오시는 길", "contact/index.html", "contact"),
 ]
 
 # ---------------------------------------------------------------- icons
 I = {
     "leaf": '<path d="M4 20c0-8 6-14 16-15-1 10-6 15-16 15z"/><path d="M4 20c3-5 7-8 12-10"/>',
-    "bug": '<ellipse cx="12" cy="13" rx="5.5" ry="6.5"/><path d="M12 6.5V3M8.5 5 6.5 2.8M15.5 5l2-2.2M6.8 11H3.2M20.8 11h-3.6M6.8 15.5H3.4M20.6 15.5h-3.4M12 6.5a2 2 0 0 1 0 0"/>',
+    "bug": '<ellipse cx="12" cy="13" rx="5.5" ry="6.5"/><path d="M12 6.5V3M8.5 5 6.5 2.8M15.5 5l2-2.2M6.8 11H3.2M20.8 11h-3.6M6.8 15.5H3.4M20.6 15.5h-3.4"/>',
     "sprout": '<path d="M12 21v-8"/><path d="M12 13C12 8 8 6 4 6c0 5 4 7 8 7z"/><path d="M12 15c0-5 4-7 8-7 0 5-4 7-8 7z"/>',
     "flower": '<circle cx="12" cy="9" r="2.4"/><path d="M12 6.6c0-2.2 1-3.6 2.4-3.6 1.3 0 2 1 1.6 2.4-.4 1.4-2 2.4-4 1.2zM12 6.6c0-2.2-1-3.6-2.4-3.6-1.3 0-2 1-1.6 2.4.4 1.4 2 2.4 4 1.2zM14.4 9c2.2 0 3.6 1 3.6 2.4 0 1.3-1 2-2.4 1.6-1.4-.4-2.4-2-1.2-4zM9.6 9c-2.2 0-3.6 1-3.6 2.4 0 1.3 1 2 2.4 1.6 1.4-.4 2.4-2 1.2-4z"/><path d="M12 21v-7"/>',
     "field": '<path d="M3 20h18M5 20v-6M10 20v-9M15 20v-6M20 20v-10"/><path d="M3 12c3-1 4.5-3 5-5M12 8c2-1 3-2 3.5-4M18 7c2 0 3-1 3-3"/>',
@@ -47,7 +60,6 @@ I = {
     "users": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2A3.2 3.2 0 0 1 16 11M17.5 14.8c2 .8 3.5 2.6 3.5 5.2"/>',
     "school": '<path d="M3 10 12 5l9 5-9 5-9-5z"/><path d="M6 12.5V18h12v-5.5M12 10h.01M20 11v5"/>',
     "family": '<circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3 20c0-2.9 2.2-4.8 5-4.8s5 1.9 5 4.8M14 20c0-2.9 1.6-4.8 4-4.8"/>',
-    "elder": '<circle cx="12" cy="7" r="3"/><path d="M6 21c0-4 2.7-6.5 6-6.5S18 17 18 21M12 14v3"/>',
     "store": '<path d="M4 9h16l-1-5H5L4 9z"/><path d="M5 9v11h14V9"/><path d="M9.5 20v-6h5v6"/>',
     "chat": '<path d="M20 12a7.5 7.5 0 0 1-11 6.7L4 20l1.3-4A7.5 7.5 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
     "phone": '<path d="M6.5 3h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3c0 1-.8 1.8-1.8 1.7C10 17.7 6.3 14 5.3 5.8 5.2 4.8 5.5 3 6.5 3z"/>',
@@ -65,10 +77,10 @@ I = {
     "blog": '<path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
     "link": '<path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
-    "target": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
     "globe": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.8 5.3 3.8 8.5S14.5 18.2 12 20.5c-2.5-2.3-3.8-5.3-3.8-8.5S9.5 5.8 12 3.5z"/>',
     "home": '<path d="M4 11 12 4l8 7v9H4z"/><path d="M9.5 20v-5.5h5V20"/>',
-    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "truck": '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+    "won": '<circle cx="12" cy="12" r="8.5"/><path d="M7.5 9.5 10 16l2-4.5 2 4.5 2.5-6.5M7 12h10"/>',
 }
 
 
@@ -81,13 +93,235 @@ def ico(name, cls=""):
     )
 
 
+# ---------------------------------------------------------------- data
+PROGRAMS = [
+    {
+        "id": "p1",
+        "num": "01",
+        "cat": "곤충체험",
+        "title": "오감으로 만나는 곤충체험",
+        "img": "store-eco3.jpg",
+        "alt": "사육통 안에서 장수풍뎅이와 넓적사슴벌레를 관찰하는 토마스농장 곤충체험",
+        "answer": "살아 있는 곤충을 보고 만지며 곤충의 몸 구조와 한살이를 익히는 2시간 체험입니다.",
+        "points": [
+            "살아 있는 곤충을 눈으로 보고 손으로 만지기",
+            "곤충의 몸 구조와 한살이를 놀이처럼 익히기",
+            "작은 생명을 소중히 여기는 마음 기르기",
+        ],
+        "time": "2시간",
+        "target": "유아·초등·가족",
+        "price": "생태전환교육1·3에 포함",
+        "product": "12712232730",
+        "cta": "곤충체험 포함 상품 보기",
+    },
+    {
+        "id": "p2",
+        "num": "02",
+        "cat": "만들기",
+        "title": "장수풍뎅이·넓적사슴벌레 사육상자 만들기",
+        "img": "store-eco1.jpg",
+        "alt": "아이들이 흙과 먹이를 채워 곤충 사육상자를 만드는 토마스농장 만들기 체험",
+        "answer": "흙과 먹이를 채운 사육상자를 직접 만들고, 집으로 가져가 곤충을 키우는 체험입니다.",
+        "points": [
+            "유충 사육상자(20,000원) 또는 성충 사육상자(40,000원)",
+            "흙과 먹이를 채우고 집을 꾸미기",
+            "집에서 곤충을 키우며 생명 돌봄 익히기",
+        ],
+        "time": "2시간",
+        "target": "유아·초등·가족",
+        "price": "20,000원 · 40,000원",
+        "product": "12714239439",
+        "cta": "사육상자 상품 보기",
+    },
+    {
+        "id": "p3",
+        "num": "03",
+        "cat": "원예·만들기",
+        "title": "굼벵이 분변토를 활용한 허브화분 만들기",
+        "img": "store-eco2.jpg",
+        "alt": "굼벵이 분변토를 활용해 만든 반려화분을 든 토마스농장 원예체험",
+        "answer": "굼벵이 분변토로 장미·허브 화분을 만드는 토마스농장의 대표 프로그램입니다. 2023년 농촌진흥청 최우수상을 받았습니다.",
+        "points": [
+            "식용곤충 굼벵이의 분변토로 화분 만들기",
+            "곤충의 부산물이 식물의 흙으로 다시 살아나는 과정 체험",
+            "식물은 계절에 따라 달라집니다",
+        ],
+        "time": "2시간",
+        "target": "유아·초등·가족·어르신",
+        "price": "20,000원",
+        "product": "12712381293",
+        "cta": "허브화분 상품 보기",
+        "award": True,
+    },
+    {
+        "id": "p4",
+        "num": "04",
+        "cat": "생태교육",
+        "title": "생태틀밭·생태텃밭·생태정원 체험",
+        "img": "fields.jpg",
+        "alt": "논과 밭 사이에 자리한 토마스농장의 생태틀밭과 생태텃밭 전경",
+        "answer": "흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험입니다. 기후생태·생물다양성 이야기를 자연 속에서 나눕니다.",
+        "points": [
+            "생태틀밭·생태텃밭·생태정원 걷기",
+            "흙과 씨앗, 계절의 변화 관찰",
+            "기후생태·생물다양성·생태전환 이야기",
+        ],
+        "time": "협의",
+        "target": "학교·기관·가족",
+        "price": "문의",
+        "product": None,
+        "cta": "전화로 문의하기",
+    },
+    {
+        "id": "p5",
+        "num": "05",
+        "cat": "치유·힐링",
+        "title": "들이좋아 치유힐링 프로그램",
+        "img": "store-healing.jpg",
+        "alt": "들이좋아 치유힐링 프로그램에서 사용하는 싱잉볼 테라피 도구",
+        "answer": "들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 구성된 2시간 힐링 프로그램입니다.",
+        "points": [
+            "들멍·논멍으로 들과 논을 천천히 걷기",
+            "싱잉볼 테라피와 어싱",
+            "곤충치유·원예치유, 1회부터 다회차 연간 프로그램까지",
+        ],
+        "time": "2시간 · 다회차",
+        "target": "성인·어르신·단체",
+        "price": "40,000원",
+        "product": "12714622201",
+        "cta": "치유힐링 예약하기",
+    },
+]
+
+PRODUCTS = [
+    {
+        "id": "12714622201", "group": "program", "img": "store-healing.jpg",
+        "name": "들이좋아 치유힐링 2시간",
+        "spec": "싱잉볼테라피 · 곤충치유 · 원예체험 · 생태농장누리기",
+        "desc": "대상자에 맞춰 1회부터 다회기 연간 프로그램까지 기획하는 맞춤형 치유힐링입니다.",
+        "price": 40000, "rating": None, "reviews": None,
+        "meta": "2시간 · 5명 이상 단체 예약 · 날짜와 프로그램은 전화 문의",
+        "badge": "체험 예약", "sold": False, "cta": "스마트스토어에서 예약하기",
+        "official": "들이좋아 치유힐링 프로그램(싱잉볼테라피, 곤충치유, 원예체험, 생태농장누리기 등)2시간",
+    },
+    {
+        "id": "12712232730", "group": "program", "img": "store-eco1.jpg",
+        "name": "생태전환교육 1 · 유충 사육상자",
+        "spec": "곤충 유충 사육상자 만들기 + 곤충체험 + 생태농장 탐방",
+        "desc": "장수풍뎅이·넓적사슴벌레 유충 사육상자를 만들고 곤충을 만지고 생태농장을 둘러봅니다.",
+        "price": 20000, "rating": "5", "reviews": "1",
+        "meta": "2시간 · 1인 20,000원 · 5명 이상 단체 예약",
+        "badge": None, "sold": False, "cta": "스마트스토어에서 예약하기",
+        "official": "생태전환교육1(곤충유충사육상자만들기+곤충체험+생태농장 탐방)2시간",
+    },
+    {
+        "id": "12712381293", "group": "program", "img": "store-eco2.jpg",
+        "name": "생태전환교육 2 · 원예체험(반려화분)",
+        "spec": "굼벵이 분변토 반려화분 만들기 + 곤충체험 + 생태농장 탐방",
+        "desc": "굼벵이 분변토로 나만의 반려화분을 만들고, 곤충체험과 생태농장 탐방을 함께 합니다.",
+        "price": 20000, "rating": None, "reviews": None,
+        "meta": "2시간 · 1인 20,000원 · 5명 이상 단체 예약",
+        "badge": None, "sold": False, "cta": "스마트스토어에서 예약하기",
+        "official": "생태전환교육2(원예체험+곤충체험+생태농장 탐방)2시간",
+    },
+    {
+        "id": "12714239439", "group": "program", "img": "store-eco3.jpg",
+        "name": "생태전환교육 3 · 성충 사육상자",
+        "spec": "곤충 성충 사육상자 만들기 + 곤충체험 + 생태농장 탐방",
+        "desc": "곤충 성충 사육상자를 만들고 곤충체험과 생태농장 탐방을 함께 합니다.",
+        "price": 40000, "rating": None, "reviews": None,
+        "meta": "2시간 · 5명 이상 단체 예약 · 날짜와 프로그램은 전화 문의",
+        "badge": None, "sold": False, "cta": "스마트스토어에서 예약하기",
+        "official": "생태전환교육3(곤충성충 사육상자만들기+곤충체험+생태농장 탐방)2시간",
+    },
+    {
+        "id": "7055104290", "group": "food", "img": "store-hwante.jpg",
+        "name": "굼벵이환 선물세트 (2g×30포×3통)",
+        "spec": "국산 꽃벵이 · 무첨가 청정건조 · 3통 선물세트",
+        "desc": "국산 꽃벵이로 만든 고단백 건강환 선물세트입니다. 무첨가 청정건조 공법으로 만들었습니다.",
+        "price": 120000, "was": 150000, "disc": "20", "rating": "4.93", "reviews": "14",
+        "meta": "2g × 30포 × 3통 선물세트",
+        "badge": "선물세트", "sold": False, "cta": "스마트스토어에서 구매하기",
+        "official": "굼벵이환 선물세트(2gx30포 3통) 국산 꽃벵이환 고단백 건강환 깐깐한농부",
+    },
+    {
+        "id": "7056069726", "group": "food", "img": "store-hwan1.jpg",
+        "name": "굼벵이환 1통 (2g×30포)",
+        "spec": "국산 꽃벵이 · 무첨가 청정건조",
+        "desc": "국산 꽃벵이로 만든 프리미엄 건강환입니다. 활력과 면역을 채우는 자연단백질환입니다.",
+        "price": 50000, "rating": None, "reviews": None,
+        "meta": "2g × 30포 1통",
+        "badge": None, "sold": False, "cta": "스마트스토어에서 구매하기",
+        "official": "굼벵이환 고단백 자연단백질 국산 꽃벵이환 2gx30포 1통 건강환 깐깐한농부",
+    },
+    {
+        "id": "5008943132", "group": "food", "img": "store-gunjaengi.jpg",
+        "name": "굼벵이 건조 100g (33g×3통)",
+        "spec": "국산 굼벵이 100% · 저온 순환 건조 · 무료배송 안내",
+        "desc": "굼벵이 100% 원물만 사용해 저온 순환 건조했습니다. 환·파우더로 모두 활용할 수 있습니다.",
+        "price": 50000, "rating": "5", "reviews": "11",
+        "meta": "33g × 3통(100g) · 상품 설명에 무료배송 안내",
+        "badge": "베스트", "sold": False, "cta": "스마트스토어에서 구매하기",
+        "official": "굼벵이 건조 100g(33g×3통) 국산 자연단백질 부모님 선물 건강 영양 간식 토마스농장",
+    },
+    {
+        "id": "10689705491", "group": "food", "img": "store-gosoae.jpg",
+        "name": "국내산 고소애환 90포",
+        "spec": "2g×30포×3통 · HACCP 인증 · 유산균 플러스",
+        "desc": "첨가물 없이 국내에서 사육한 고소애(갈색거저리 유충)만으로 만든 건강 간식입니다.",
+        "price": 63000, "rating": None, "reviews": None,
+        "meta": "90포 · HACCP 인증",
+        "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
+        "official": "국내산 고소애환 90포 (2g×30포×3통) [HACCP 인증] 유산균 플러스",
+    },
+    {
+        "id": "5007851893", "group": "food", "img": "store-jo.jpg",
+        "name": "조영손박사 굼벵이환 100포",
+        "spec": "귀농생태마을 상품 · 100포",
+        "desc": "조영손박사 굼벵이환 100포입니다. 귀농생태마을 상품입니다.",
+        "price": 129000, "rating": "5", "reviews": "7",
+        "meta": "100포",
+        "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
+        "official": "조영손박사 굼벵이환 100포 [귀농생태마을]",
+    },
+    {
+        "id": "7191627559", "group": "farm", "img": "store-chunnyeoncho.jpg",
+        "name": "돌자매천년초 생 줄기 5kg",
+        "spec": "가시 제거 안함 · 산지직송",
+        "desc": "돌자매천년초 생 줄기 5kg입니다. 가족이 텃밭에서 직접 기르기 시작한 천년초입니다.",
+        "price": 70000, "was": 90000, "disc": "22", "rating": "5", "reviews": "1",
+        "meta": "5kg · 가시 제거 안함",
+        "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
+        "official": "돌자매천년초 생 줄기 5kg(가시 제거 안함)",
+    },
+    {
+        "id": "5029839250", "group": "farm", "img": "store-noodle.jpg",
+        "name": "건강을 담은 단백쌀국수 8개입",
+        "spec": "귀농생태마을 · 8개입 · 배송비 3,000원",
+        "desc": "건강을 담은 단백쌀국수 8개입입니다. 배송비 3,000원이 있습니다.",
+        "price": 24000, "rating": "4", "reviews": "1",
+        "meta": "8개입 · 배송비 3,000원",
+        "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
+        "official": "건강을 담은 단백쌀국수 8개입 [귀농생태마을]",
+    },
+]
+
+HOME_PRODUCT_IDS = ["12714622201", "12712232730", "7055104290", "5008943132"]
+
+
+def won(n):
+    return f"{n:,}"
+
+
 # ---------------------------------------------------------------- layout
-def head(title, desc, canon, jsonld_blocks, og_type="website", depth=0):
+def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
+    canon = SITE + path
+    prefix = "../" * depth
     ld = "\n".join(
         '  <script type="application/ld+json">\n'
         + json.dumps(b, ensure_ascii=False, indent=2).replace("\n", "\n  ")
         + "\n  </script>"
-        for b in jsonld_blocks
+        for b in ld_blocks
     )
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -98,24 +332,25 @@ def head(title, desc, canon, jsonld_blocks, og_type="website", depth=0):
   <meta name="description" content="{desc}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="토마스농장">
-  <meta name="theme-color" content="#1E4D3B">
+  <meta name="theme-color" content="#1E4535">
   <link rel="canonical" href="{canon}">
-  <link rel="icon" href="{"../" * depth}assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{"../" * depth}assets/og-image.png">
-  <link rel="stylesheet" href="{"../" * depth}assets/style.css">
-  <meta property="og:type" content="{og_type}">
+  <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{prefix}assets/og-image.jpg">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="{prefix}assets/style.css">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{canon}">
-  <meta property="og:image" content="{SITE}/assets/og-image.jpg">
+  <meta property="og:image" content="{SITE}/{og_image}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
-  <meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
+  <meta name="twitter:image" content="{SITE}/{og_image}">
 {ld}
 </head>
 <body>
@@ -127,13 +362,13 @@ def header(prefix, active):
     items = []
     for label, href, key in NAV:
         cur = ' aria-current="page"' if key == active else ""
-        items.append(f'          <li><a href="{prefix}{href}"{cur}>{label}</a></li>')
+        items.append(f'        <li><a href="{prefix}{href}"{cur}>{label}</a></li>')
     nav_items = "\n".join(items)
     return f"""<header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="{prefix}index.html" aria-label="토마스농장 홈으로">
       <span class="brand-mark" aria-hidden="true">{ico('sprout')}</span>
-      <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">사천 곤충·원예 교육·치유농장</span></span>
+      <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">사천 곤충·원예 교육치유농장</span></span>
     </a>
     <nav class="nav main-nav" id="primary-nav" aria-label="주요 메뉴">
       <ul>
@@ -149,22 +384,25 @@ def header(prefix, active):
 """
 
 
-FOOTER = f"""<footer class="site-footer">
+def footer(prefix):
+    return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand-wrap">
-        <a class="brand" href="__P__index.html" aria-label="토마스농장 홈으로">
+        <a class="brand" href="{prefix}index.html" aria-label="토마스농장 홈으로">
           <span class="brand-mark" aria-hidden="true">{ico('sprout')}</span>
           <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">Thomas Farm · Sacheon</span></span>
         </a>
-        <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사와 곤충산업전문가가 함께 운영하며, 오감으로 만나는 자연과 쉼의 시간을 나눕니다.</p>
+        <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사와 곤충산업전문가가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
+        <a class="btn btn-gold btn-sm footer-store" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
       </div>
       <nav class="footer-links" aria-label="바로가기">
-        <a href="__P__index.html">홈</a>
-        <a href="__P__about/index.html">농장소개</a>
-        <a href="__P__programs/index.html">체험·치유</a>
-        <a href="__P__store/index.html">스토어·채널</a>
-        <a href="__P__contact/index.html">오시는 길·문의</a>
+        <a href="{prefix}index.html">홈</a>
+        <a href="{prefix}about/index.html">농장소개</a>
+        <a href="{prefix}programs/index.html">체험·프로그램</a>
+        <a href="{prefix}store/index.html">스토어·상품</a>
+        <a href="{prefix}contact/index.html">오시는 길</a>
+        <a href="{STORE}" target="_blank" rel="noopener">스마트스토어</a>
         <a href="{BLOG}" target="_blank" rel="noopener">블로그</a>
         <a href="{IG}" target="_blank" rel="noopener">인스타그램</a>
         <a href="{YT}" target="_blank" rel="noopener">유튜브</a>
@@ -172,11 +410,17 @@ FOOTER = f"""<footer class="site-footer">
       </nav>
     </div>
     <div class="biz">
-      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span>
+      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
     </div>
     <p class="copy">© 2026 토마스농장. All rights reserved.</p>
   </div>
 </footer>
+
+<div class="mobile-cta" aria-label="빠른 예약">
+  <a class="mc-call" href="{TEL_LINK}">{ico('phone')}전화</a>
+  <a class="mc-store" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 예약</a>
+</div>
+
 <script>
 (function () {{
   var header = document.querySelector('.site-header');
@@ -216,27 +460,27 @@ FOOTER = f"""<footer class="site-footer">
 """
 
 
-def breadcrumb(prefix, label):
+def breadcrumb(label):
     return f"""    <ol class="breadcrumb">
-      <li><a href="{prefix}index.html">홈</a></li>
+      <li><a href="../index.html">홈</a></li>
       <li aria-current="page">{label}</li>
     </ol>"""
 
 
-def breadcrumb_ld(prefix, label, url):
+def breadcrumb_ld(label, path):
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": label, "item": SITE + url},
+            {"@type": "ListItem", "position": 2, "name": label, "item": SITE + path},
         ],
     }
 
 
 ORG = {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "EducationalOrganization"],
+    "@type": ["LocalBusiness", "EducationalOrganization", "TouristAttraction"],
     "@id": SITE + "/#organization",
     "name": "토마스농장",
     "alternateName": "Thomas Farm",
@@ -244,7 +488,8 @@ ORG = {
     "url": SITE + "/",
     "telephone": "+82-10-4234-5145",
     "email": "sukmaria@naver.com",
-    "image": SITE + "/assets/og-image.jpg",
+    "image": [SITE + "/assets/og-image.jpg", SITE + "/assets/hero-farm.jpg"],
+    "logo": SITE + "/assets/og-image.jpg",
     "address": {
         "@type": "PostalAddress",
         "streetAddress": "통양1길 221-67",
@@ -252,7 +497,12 @@ ORG = {
         "addressRegion": "경상남도",
         "addressCountry": "KR",
     },
-    "areaServed": {"@type": "AdministrativeArea", "name": "경상남도 사천시"},
+    "geo": {"@type": "GeoCoordinates", "latitude": LAT, "longitude": LNG},
+    "hasMap": NAVER_MAP,
+    "areaServed": [
+        {"@type": "AdministrativeArea", "name": "경상남도 사천시"},
+        {"@type": "AdministrativeArea", "name": "경상남도"},
+    ],
     "openingHoursSpecification": [
         {
             "@type": "OpeningHoursSpecification",
@@ -265,37 +515,40 @@ ORG = {
         "@type": "Person",
         "name": "석영미",
         "jobTitle": "대표",
-        "description": "복지원예사, 곤충산업전문가, 한국산업곤충사업단 영농조합법인 운영이사, 사천미래교육지구 마을강사, 사천시농업기술센터 귀농닥터",
+        "description": "복지원예사, 곤충산업전문가. 한국산업곤충사업단 영농조합법인 운영이사, 사천미래교육지구 마을강사, 사천시농업기술센터 귀농닥터.",
     },
     "award": [
         "2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상 (굼벵이 분변토 활용 장미·허브 화분 만들기)",
         "2025년 경상남도 농촌자원사업 종합평가회 치유농업 활성화 유공 경상남도지사 표창",
     ],
-    "knowsAbout": ["곤충체험", "원예치유", "곤충치유", "생태전환교육", "생물다양성", "치유농업"],
+    "knowsAbout": ["곤충체험", "원예치유", "곤충치유", "생태전환교육", "생물다양성", "치유농업", "굼벵이"],
     "sameAs": [BLOG, IG, YT, FB, LITTLY, STORE, TALK],
 }
 
-FAQ_HOME = [
-    ("예약 없이 방문해도 체험할 수 있나요?",
-     "토마스농장은 사전 예약제로 운영됩니다. 원하시는 날짜와 인원을 전화(010-4234-5145)나 네이버 톡톡으로 알려 주시면 일정을 안내해 드립니다."),
-    ("운영 시간은 어떻게 되나요?",
-     "매일 09:00부터 18:00까지 운영합니다. 체험과 치유 프로그램은 사전 예약제로 진행됩니다."),
-    ("어떤 체험 프로그램이 있나요?",
-     "오감으로 만나는 곤충체험, 장수풍뎅이·넓적사슴벌레 사육상자 만들기, 굼벵이 분변토 허브화분 만들기, 생태틀밭·생태텃밭·생태정원 체험, 들이좋아 치유힐링 프로그램이 있습니다."),
-    ("학교나 기관 단체도 참여할 수 있나요?",
-     "네. 그동안 학교와 기관, 장애인·복지 단체와 함께 프로그램을 진행해 왔습니다. 인원과 일정에 맞춰 프로그램을 협의해 드립니다."),
-    ("들이좋아 치유힐링 프로그램은 어떻게 예약하나요?",
-     "네이버 스마트스토어의 들이좋아 치유힐링 예약 상품에서 예약하시거나 전화·톡톡으로 문의하실 수 있습니다. 2시간 프로그램과 다회차 과정으로 운영됩니다."),
-]
+WEBSITE = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": SITE + "/#website",
+    "name": "토마스농장",
+    "url": SITE + "/",
+    "inLanguage": "ko-KR",
+    "publisher": {"@id": SITE + "/#organization"},
+}
 
-FAQ_ALL = FAQ_HOME + [
-    ("단체 체험 비용은 어떻게 되나요?",
-     "프로그램의 종류와 인원, 일정에 따라 달라집니다. 전화나 네이버 톡톡으로 문의해 주시면 내용에 맞춰 안내해 드립니다."),
-    ("농장은 어디에 있나요?",
-     "경상남도 사천시 용현면 통양1길 221-67에 있습니다. 네이버지도나 카카오맵에서 ‘토마스농장’을 검색하시면 쉽게 찾아오실 수 있습니다."),
-    ("체험 프로그램은 연령에 상관없이 참여할 수 있나요?",
-     "곤충 관찰과 만들기 체험은 유아부터 어르신까지 참여할 수 있습니다. 연령과 인원에 맞춰 진행 방식을 조정해 드리니 예약 시 알려 주세요."),
-]
+
+def webpage(path, title, desc, image="assets/og-image.jpg"):
+    return {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": SITE + path + "#webpage",
+        "url": SITE + path,
+        "name": title,
+        "description": desc,
+        "inLanguage": "ko-KR",
+        "isPartOf": {"@id": SITE + "/#website"},
+        "about": {"@id": SITE + "/#organization"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/" + image},
+    }
 
 
 def faq_html(items):
@@ -315,17 +568,97 @@ def faq_ld(items):
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "mainEntity": [
-            {
-                "@type": "Question",
-                "name": q,
-                "acceptedAnswer": {"@type": "Answer", "text": a},
-            }
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
             for q, a in items
         ],
     }
 
 
-CTA = f"""<section class="section">
+FAQ_HOME = [
+    (
+        "경남 사천에서 곤충·원예 체험은 어디서 할 수 있나요?",
+        "토마스농장(경상남도 사천시 용현면 통양1길 221-67)에서 곤충체험, 사육상자·허브화분 만들기, 생태텃밭 체험, 들이좋아 치유힐링을 운영합니다. 복지원예사·곤충산업전문가인 석영미 대표가 직접 진행하며, 매일 09:00~18:00 사전 예약제로 운영합니다.",
+    ),
+    (
+        "체험은 어떻게 예약하나요?",
+        "네이버 스마트스토어(smartstore.naver.com/kthomas)에서 체험 상품을 예약하거나 전화 010-4234-5145, 네이버 톡톡으로 문의하시면 됩니다. 날짜와 인원, 대상(학교·기관·가족 등)을 알려 주세요.",
+    ),
+    (
+        "체험 가격은 얼마인가요?",
+        "스마트스토어 판매가 기준으로 생태전환교육1·2(2시간)는 1인 20,000원, 생태전환교육3(성충 사육상자)과 들이좋아 치유힐링 2시간은 40,000원입니다. 단체·맞춤 프로그램은 인원과 내용에 따라 달라지므로 전화로 문의해 주세요.",
+    ),
+    (
+        "유치원·학교 단체도 참여할 수 있나요?",
+        "네. 생태전환교육 프로그램은 2시간 과정으로 5명 이상 단체 예약을 받습니다. 그동안 학교와 기관, 장애인·복지 단체와 함께 프로그램을 진행해 왔으며, 인원과 일정에 맞춰 내용을 협의해 드립니다.",
+    ),
+    (
+        "굼벵이 제품은 어디서 살 수 있나요?",
+        "네이버 스마트스토어 토마스농장(kthomas)에서 굼벵이환 선물세트 120,000원, 굼벵이환 1통 50,000원, 굼벵이 건조 100g 50,000원 등을 판매합니다. 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.",
+    ),
+]
+
+FAQ_PROGRAMS = [
+    (
+        "체험 프로그램은 몇 시간인가요?",
+        "스마트스토어에서 예약하는 체험 상품은 2시간 과정입니다. 들이좋아 치유힐링은 2시간 프로그램과 다회차 과정으로 운영하며, 생태틀밭·텃밭·정원 체험은 인원과 일정에 맞춰 협의합니다.",
+    ),
+    (
+        "최소 예약 인원이 있나요?",
+        "스마트스토어 체험 상품은 5명 이상 단체 예약을 기준으로 안내하고 있습니다. 개인·소규모 방문은 전화나 네이버 톡톡으로 일정을 확인해 주세요.",
+    ),
+    (
+        "아이도 참여할 수 있나요?",
+        "네. 곤충 관찰과 만들기 체험은 유아부터 초등, 가족 단위까지 참여할 수 있습니다. 연령과 인원에 맞춰 진행 방식을 조정해 드리니 예약 시 알려 주세요.",
+    ),
+    (
+        "체험 비용은 얼마인가요?",
+        "생태전환교육1·2(2시간)는 1인 20,000원, 생태전환교육3(성충 사육상자)과 들이좋아 치유힐링 2시간은 40,000원입니다. 치유힐링은 프로그램 내용에 따라 1인 3~5만원으로 안내되며, 자세한 금액은 전화로 확인해 주세요.",
+    ),
+    (
+        "프로그램 내용이 바뀔 수 있나요?",
+        "네. 곤충과 식물은 계절에 따라 달라지고, 프로그램 내용과 일정은 농장 사정과 대상에 맞춰 조정될 수 있습니다. 방문 전 전화(010-4234-5145)로 확인해 주세요.",
+    ),
+]
+
+FAQ_STORE = [
+    (
+        "배송비는 얼마인가요?",
+        "상품마다 다릅니다. 건강을 담은 단백쌀국수는 배송비 3,000원이 붙고, 굼벵이 건조 상품 설명에는 무료배송이 안내되어 있습니다. 결제 전 스마트스토어 상품 페이지의 배송비를 확인해 주세요.",
+    ),
+    (
+        "품절 상품은 언제 다시 살 수 있나요?",
+        "2026년 12월 3일 기준 고소애환·돌자매천년초·단백쌀국수·조영손박사 굼벵이환은 품절 상태입니다. 재입고 일정은 스마트스토어 상품 페이지에서 확인해 주세요.",
+    ),
+    (
+        "굼벵이환 선물세트와 1통 상품은 무엇이 다른가요?",
+        "굼벵이환은 2g×30포가 한 통이며, 선물세트는 같은 환 3통을 선물 포장으로 구성한 상품입니다. 선물세트는 150,000원에서 20% 할인된 120,000원, 1통은 50,000원입니다.",
+    ),
+    (
+        "체험 예약 상품은 어떻게 사용하나요?",
+        "스마트스토어에서 체험 상품을 결제한 뒤, 원하는 날짜와 인원, 프로그램을 전화나 네이버 톡톡으로 알려 주시면 일정을 확정합니다. 상품 안내에도 날짜와 프로그램은 전화로 한 번 더 문의해 달라고 안내하고 있습니다.",
+    ),
+    (
+        "홈페이지 가격과 스마트스토어 가격이 다른가요?",
+        "홈페이지에 표시한 가격은 2026년 12월 3일 스마트스토어에서 확인한 판매가입니다. 가격과 재고는 판매자가 수시로 조정할 수 있으므로, 결제는 스마트스토어 상품 페이지의 금액을 기준으로 진행해 주세요.",
+    ),
+]
+
+FAQ_CONTACT = FAQ_HOME + [
+    (
+        "농장 주소와 찾아오는 길을 알려 주세요.",
+        "주소는 경상남도 사천시 용현면 통양1길 221-67입니다. 네이버지도·카카오맵에서 ‘토마스농장’을 검색하거나 주소를 입력하시면 길 안내를 받을 수 있습니다.",
+    ),
+    (
+        "방문 전에 무엇을 알려 주면 되나요?",
+        "방문 희망 날짜와 시간, 인원, 대상(유아·초등·가족·학교·기관 등), 원하는 프로그램을 알려 주시면 일정과 진행 방식을 안내해 드립니다.",
+    ),
+    (
+        "운영 시간은 어떻게 되나요?",
+        "매일 09:00부터 18:00까지 운영합니다. 체험과 치유 프로그램은 사전 예약제로 진행되니 방문 전에 예약해 주세요.",
+    ),
+]
+
+CTA = f"""<section class="section section--tight">
   <div class="wrap">
     <div class="cta-band">
       <div>
@@ -334,303 +667,65 @@ CTA = f"""<section class="section">
         <p>날짜와 인원, 대상만 알려 주시면 토마스농장이 맞춤으로 안내해 드립니다. 학교·기관 단체 상담도 환영합니다.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-gold" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
-        <a class="btn btn-ghost" style="background:#fff;" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
-        <small>{HOURS} · 사전 예약제</small>
+        <a class="btn btn-gold" href="{HEALING}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 예약</a>
+        <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <small>{HOURS} · 사전 예약제 · 5명 이상 단체 예약</small>
       </div>
     </div>
   </div>
 </section>
 """
 
-# ---------------------------------------------------------------- program data
-PROGRAMS = [
-    {
-        "id": "p1",
-        "num": "01",
-        "title": "오감으로 만나는 곤충체험",
-        "short": "살아 있는 곤충을 보고 만지며 오감으로 관찰하는 토마스농장의 기본 체험",
-        "body": "살아 있는 곤충을 눈으로 보고 손으로 만지며 오감으로 관찰합니다. 곤충의 몸 구조와 한살이를 놀이처럼 익히고, 작은 생명을 소중히 여기는 마음을 기릅니다.",
-        "tags": ["곤충 관찰", "오감 체험", "유아·초등"],
-        "icon": "bug",
-    },
-    {
-        "id": "p2",
-        "num": "02",
-        "title": "장수풍뎅이·넓적사슴벌레 사육상자 만들기",
-        "short": "직접 만든 사육상자에서 곤충을 키우며 생명 돌봄을 배우는 체험",
-        "body": "장수풍뎅이와 넓적사슴벌레를 직접 키울 수 있는 사육상자를 만듭니다. 흙과 먹이를 채우고 집을 꾸미는 과정에서 생명을 돌보는 책임감을 배웁니다.",
-        "tags": ["만들기", "생명 돌봄", "가족"],
-        "icon": "leaf",
-    },
-    {
-        "id": "p3",
-        "num": "03",
-        "title": "굼벵이 분변토를 활용한 허브화분 만들기",
-        "short": "2023년 농촌진흥청 중앙경진대회 최우수상을 받은 대표 프로그램",
-        "body": "식용곤충 굼벵이의 분변토를 활용해 장미·허브 화분을 만듭니다. 곤충의 부산물이 식물의 흙으로 다시 살아나는 과정을 직접 경험합니다. 2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회에서 최우수상을 받은 토마스농장의 대표 프로그램입니다.",
-        "tags": ["농촌진흥청 최우수상", "허브·장미", "만들기", "생태전환"],
-        "icon": "flower",
-        "award": True,
-    },
-    {
-        "id": "p4",
-        "num": "04",
-        "title": "생태틀밭·생태텃밭·생태정원 체험",
-        "short": "흙과 씨앗, 계절의 변화를 몸으로 배우는 생태 체험",
-        "body": "생태틀밭과 생태텃밭, 생태정원을 걸으며 흙과 씨앗, 계절의 변화를 몸으로 배웁니다. 기후생태와 생물다양성, 생태전환의 이야기를 자연 속에서 나눕니다.",
-        "tags": ["생태틀밭", "생태텃밭", "생태정원", "계절 체험"],
-        "icon": "field",
-    },
-    {
-        "id": "p5",
-        "num": "05",
-        "title": "들이좋아 치유힐링 프로그램",
-        "short": "들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 쉬어 가는 시간",
-        "body": "들이좋아 치유힐링 프로그램은 들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 구성됩니다. 2시간 프로그램과 다회차 과정으로 운영되며, 네이버 스마트스토어에서 예약할 수 있습니다.",
-        "tags": ["2시간", "다회차", "싱잉볼 테라피", "어싱", "곤충·원예치유"],
-        "icon": "heart",
-        "store": True,
-    },
-]
+
+def quickbar(rows):
+    cells = "".join(
+        f"""      <div class="quick-cell">
+        <span class="quick-label">{ico(icon)}{label}</span>
+        <p class="quick-value">{value}</p>
+      </div>"""
+        for icon, label, value in rows
+    )
+    return f"""  <section class="quickbar" aria-label="토마스농장 한눈에 보기">
+    <div class="wrap quick-grid">
+{cells}
+    </div>
+  </section>"""
 
 
-PROGRAM_CATS = {
-    "p1": "체험 · 곤충",
-    "p2": "만들기 · 사육",
-    "p3": "만들기 · 원예",
-    "p4": "생태 · 텃밭",
-    "p5": "치유 · 힐링",
-}
+def product_card(p, prefix="", compact=False):
+    url = PRODUCT_BASE + p["id"]
+    badges = []
+    if p.get("sold"):
+        badges.append('<span class="product-badge product-badge--sold">품절</span>')
+    elif p.get("badge"):
+        badges.append(f'<span class="product-badge">{p["badge"]}</span>')
+    badge_html = "".join(badges)
 
-
-def program_cards(items, prefix, show_arrow=True, short=False):
-    out = []
-    for p in items:
-        tags = "".join(f"<li>{t}</li>" for t in p["tags"])
-        go = f'<span class="program-go" aria-hidden="true">{ico("arrow")}</span>' if show_arrow else ""
-        cat = PROGRAM_CATS.get(p["id"], "")
-        out.append(
-            f"""        <a class="program-card" id="{p['id']}" href="{prefix}programs/index.html#{p['id']}">
-          <span class="program-num" aria-hidden="true">{p['num']}</span>
-          <span class="program-body">
-            <span class="program-cat">{cat}</span>
-            <h3>{p['title']}</h3>
-            <p>{p['body']}</p>
-            <ul class="tags">{tags}</ul>
-          </span>
-          {go}
-        </a>"""
+    if p.get("rating"):
+        rating_html = (
+            f'<p class="product-rating"><span class="star">&#9733; {p["rating"]}</span>'
+            f'<span>리뷰 {p["reviews"]}</span></p>'
         )
-    return '<div class="program-list">\n' + "\n".join(out) + "\n      </div>"
+    else:
+        rating_html = '<p class="product-rating product-rating--none">리뷰 없음</p>'
 
+    if p.get("was"):
+        price_html = (
+            f'<p class="price"><strong>{won(p["price"])}</strong><span>원</span>'
+            f'<span class="was">{won(p["was"])}원</span>'
+            f'<span class="disc">{p["disc"]}% 할인</span></p>'
+        )
+    else:
+        price_html = f'<p class="price"><strong>{won(p["price"])}</strong><span>원</span></p>'
 
-# ================================================================ HOME
-# ---------------------------------------------------------------- 스마트스토어 상품
-STORE_BASE = "https://smartstore.naver.com/kthomas/products/"
-
-# 2026-12-03 smartstore.naver.com/kthomas 에서 직접 확인한 상품 정보 그대로.
-PRODUCTS = [
-    {
-        "id": "12714622201",
-        "img": "store-healing.jpg",
-        "cat": "체험 프로그램 · 2시간",
-        "title": "들이좋아 치유힐링 프로그램(싱잉볼테라피, 곤충치유, 원예체험, 생태농장누리기 등)2시간",
-        "desc": "싱잉볼테라피·곤충치유·원예체험·생태농장누리기로 구성된 맞춤형 치유힐링 프로그램입니다. 대상자에 맞춰 1회부터 다회기 연간 프로그램까지 기획합니다.",
-        "price": "40,000",
-        "rating": None,
-        "reviews": None,
-        "meta": "2시간 · 5명 이상 단체 예약 가능 · 날짜와 프로그램은 전화 문의",
-        "badge": "체험 예약",
-        "sold": False,
-        "cta": "스마트스토어에서 예약하기",
-    },
-    {
-        "id": "12712232730",
-        "img": "store-eco1.jpg",
-        "cat": "체험 프로그램 · 2시간",
-        "title": "생태전환교육1(곤충유충사육상자만들기+곤충체험+생태농장 탐방)2시간",
-        "desc": "곤충 유충 사육상자를 직접 만들고, 오감으로 곤충을 만나고, 생태농장을 둘러봅니다. 장수풍뎅이·넓적사슴벌레는 계절에 따라 달라집니다.",
-        "price": "20,000",
-        "rating": "5",
-        "reviews": "1",
-        "meta": "2시간 · 1인 20,000원 · 5명 이상 단체 예약 가능",
-        "badge": None,
-        "sold": False,
-        "cta": "스마트스토어에서 예약하기",
-    },
-    {
-        "id": "12714239439",
-        "img": "store-eco3.jpg",
-        "cat": "체험 프로그램 · 2시간",
-        "title": "생태전환교육3(곤충성충 사육상자만들기+곤충체험+생태농장 탐방)2시간",
-        "desc": "곤충 성충 사육상자를 만들고 곤충체험과 생태농장 탐방을 함께 합니다. 날짜와 프로그램은 전화로 한 번 더 문의해 주세요.",
-        "price": "40,000",
-        "rating": None,
-        "reviews": None,
-        "meta": "2시간 · 5명 이상 단체 예약 가능",
-        "badge": None,
-        "sold": False,
-        "cta": "스마트스토어에서 예약하기",
-    },
-    {
-        "id": "12712381293",
-        "img": "store-eco2.jpg",
-        "cat": "체험 프로그램 · 2시간",
-        "title": "생태전환교육2(원예체험+곤충체험+생태농장 탐방)2시간",
-        "desc": "굼벵이 분변토를 활용한 나만의 반려화분을 만들고, 곤충체험과 생태농장 탐방을 함께 합니다. 식물은 계절에 따라 달라집니다.",
-        "price": "20,000",
-        "rating": None,
-        "reviews": None,
-        "meta": "2시간 · 1인 20,000원 · 5명 이상 단체 예약 가능",
-        "badge": None,
-        "sold": False,
-        "cta": "스마트스토어에서 예약하기",
-    },
-    {
-        "id": "5008943132",
-        "img": "store-gunjaengi.jpg",
-        "cat": "굼벵이 가공식품 · 33g × 3통",
-        "title": "굼벵이 건조 100g(33g×3통) 국산 자연단백질 부모님 선물 건강 영양 간식 토마스농장",
-        "desc": "굼벵이 100% 원물만 사용해 저온 순환 건조했습니다. 환·파우더로 모두 활용할 수 있는 국내산 프리미엄 단백질 간식입니다.",
-        "price": "50,000",
-        "rating": "5",
-        "reviews": "11",
-        "meta": "33g × 3통(100g) · 상품 설명에 무료배송 안내",
-        "badge": "베스트",
-        "sold": False,
-        "cta": "스마트스토어에서 구매하기",
-    },
-    {
-        "id": "7055104290",
-        "img": "store-hwante.jpg",
-        "cat": "굼벵이 가공식품 · 2g × 30포 × 3통",
-        "title": "굼벵이환 선물세트(2gx30포 3통) 국산 꽃벵이환 고단백 건강환 깐깐한농부",
-        "desc": "국산 꽃벵이로 만든 프리미엄 건강환 선물세트입니다. 무첨가 청정건조 공법으로 만들었습니다.",
-        "price": "120,000",
-        "was": "150,000",
-        "disc": "20",
-        "rating": "4.93",
-        "reviews": "14",
-        "meta": "2g × 30포 × 3통 선물세트",
-        "badge": "선물세트",
-        "sold": False,
-        "cta": "스마트스토어에서 구매하기",
-    },
-    {
-        "id": "7056069726",
-        "img": "store-hwan1.jpg",
-        "cat": "굼벵이 가공식품 · 2g × 30포",
-        "title": "굼벵이환 고단백 자연단백질 국산 꽃벵이환 2gx30포 1통 건강환 깐깐한농부",
-        "desc": "국산 꽃벵이로 만든 프리미엄 건강환입니다. 무첨가 청정건조 공법으로 활력과 면역을 채우는 자연단백질환입니다.",
-        "price": "50,000",
-        "rating": None,
-        "reviews": None,
-        "meta": "2g × 30포 1통",
-        "badge": None,
-        "sold": False,
-        "cta": "스마트스토어에서 구매하기",
-    },
-    {
-        "id": "10689705491",
-        "img": "store-gosoae.jpg",
-        "cat": "식용곤충 가공식품 · 2g × 30포 × 3통",
-        "title": "국내산 고소애환 90포 (2g×30포×3통) [HACCP 인증] 유산균 플러스",
-        "desc": "첨가물을 넣지 않고 국내에서 건강하게 사육한 고소애(갈색거저리 유충)만으로 만든 건강 간식입니다. 유산균을 더한 환 형태입니다.",
-        "price": "63,000",
-        "rating": None,
-        "reviews": None,
-        "meta": "90포 · HACCP 인증",
-        "badge": None,
-        "sold": True,
-        "cta": "스마트스토어에서 보기",
-    },
-    {
-        "id": "7191627559",
-        "img": "store-chunnyeoncho.jpg",
-        "cat": "천년초 · 5kg",
-        "title": "돌자매천년초 생 줄기 5kg(가시 제거 안함)",
-        "desc": "돌자매천년초 생 줄기 5kg입니다. 가족이 텃밭에서 직접 기르기 시작한 천년초를 보내 드립니다.",
-        "price": "70,000",
-        "was": "90,000",
-        "disc": "22",
-        "rating": "5",
-        "reviews": "1",
-        "meta": "5kg · 가시 제거 안함",
-        "badge": None,
-        "sold": True,
-        "cta": "스마트스토어에서 보기",
-    },
-    {
-        "id": "5029839250",
-        "img": "store-noodle.jpg",
-        "cat": "면류 · 8개입",
-        "title": "건강을 담은 단백쌀국수 8개입 [귀농생태마을]",
-        "desc": "건강을 담은 단백쌀국수 8개입입니다. [귀농생태마을] 상품으로 배송비 3,000원이 있습니다.",
-        "price": "24,000",
-        "rating": "4",
-        "reviews": "1",
-        "meta": "8개입 · 배송비 3,000원",
-        "badge": None,
-        "sold": True,
-        "cta": "스마트스토어에서 보기",
-    },
-    {
-        "id": "5007851893",
-        "img": "store-jo.jpg",
-        "cat": "굼벵이 가공식품 · 100포",
-        "title": "조영손박사 굼벵이환 100포 [귀농생태마을]",
-        "desc": "조영손박사 굼벵이환 100포 [귀농생태마을] 상품입니다.",
-        "price": "129,000",
-        "rating": "5",
-        "reviews": "7",
-        "meta": "100포",
-        "badge": None,
-        "sold": True,
-        "cta": "스마트스토어에서 보기",
-    },
-]
-
-HOME_PRODUCT_IDS = ["12714622201", "12712232730", "5008943132", "7055104290"]
-
-
-def product_cards(items, prefix):
-    out = []
-    for p in items:
-        url = STORE_BASE + p["id"]
-        badges = []
-        if p.get("sold"):
-            badges.append('<span class="product-badge product-badge--sold">품절</span>')
-        elif p.get("badge"):
-            badges.append(f'<span class="product-badge">{p["badge"]}</span>')
-        badge_html = "".join(badges)
-
-        if p.get("rating"):
-            rating_html = (
-                f'<p class="product-rating"><span class="star">&#9733; {p["rating"]}</span> '
-                f'리뷰 {p["reviews"]}</p>'
-            )
-        else:
-            rating_html = ""
-
-        if p.get("was"):
-            price_html = (
-                f'<p class="price"><span class="was">{p["was"]}원</span>'
-                f'<strong>{p["price"]}</strong><span>원</span>'
-                f'<span class="disc">{p["disc"]}% 할인</span></p>'
-            )
-        else:
-            price_html = f'<p class="price"><strong>{p["price"]}</strong><span>원</span></p>'
-
-        out.append(
-            f"""        <article class="product-card{' is-sold' if p.get('sold') else ''}">
-          <a class="product-media" href="{url}" target="_blank" rel="noopener" aria-label="{p['title']} — 스마트스토어에서 보기">
-            <img src="{prefix}assets/{p['img']}" width="640" height="640" alt="{p['title']}" loading="lazy" decoding="async">
+    return f"""        <article class="product-card{' is-sold' if p.get('sold') else ''}">
+          <a class="product-media" href="{url}" target="_blank" rel="noopener" aria-label="{p['name']} — 스마트스토어에서 보기">
+            <img src="{prefix}assets/{p['img']}" width="640" height="640" alt="{p['name']} — {p['spec']}" loading="lazy" decoding="async">
             {badge_html}
           </a>
           <div class="product-body">
-            <p class="product-cat">{p['cat']}</p>
-            <h3 class="product-title"><a href="{url}" target="_blank" rel="noopener">{p['title']}</a></h3>
+            <p class="product-cat">{p['spec']}</p>
+            <h3 class="product-title"><a href="{url}" target="_blank" rel="noopener">{p['name']}</a></h3>
             <p class="product-desc">{p['desc']}</p>
             {rating_html}
             <div class="product-foot">
@@ -640,72 +735,106 @@ def product_cards(items, prefix):
             </div>
           </div>
         </article>"""
-        )
-    return '<div class="product-grid">\n' + "\n".join(out) + "\n      </div>"
 
 
-def home_products():
-    by_id = {p["id"]: p for p in PRODUCTS}
-    return [by_id[i] for i in HOME_PRODUCT_IDS]
+def product_grid(items, prefix=""):
+    return '<div class="product-grid">\n' + "\n".join(product_card(p, prefix) for p in items) + "\n      </div>"
 
 
+def program_card(p, prefix=""):
+    award = '<span class="pc-award">' + ico("award") + "농촌진흥청 최우수상</span>" if p.get("award") else ""
+    if p.get("product"):
+        link = PRODUCT_BASE + p["product"]
+        cta = p["cta"] + " " + "↗"
+    else:
+        link = TEL_LINK
+        cta = p["cta"]
+    return f"""        <article class="pcard" id="{p['id']}">
+          <a class="pcard-media" href="{prefix}programs/index.html#{p['id']}" aria-label="{p['title']} 자세히 보기">
+            <img src="{prefix}assets/{p['img']}" width="640" height="480" alt="{p['alt']}" loading="lazy" decoding="async">
+            <span class="pcard-cat">{p['cat']}</span>
+          </a>
+          <div class="pcard-body">
+            <h3><a href="{prefix}programs/index.html#{p['id']}">{p['title']}</a></h3>
+            <p>{p['answer']}</p>
+            <p class="pcard-meta">{ico('clock')}{p['time']} · {p['target']} · <strong>{p['price']}</strong></p>
+            {award}
+            <div class="pcard-foot">
+              <span class="pcard-num">{p['num']}</span>
+              <a class="pcard-link" href="{link}" target="_blank" rel="noopener">{cta}</a>
+            </div>
+          </div>
+        </article>"""
 
+
+# ================================================================ HOME
 def build_home():
-    prefix = ""
-    title = "토마스농장 | 사천 곤충·원예 교육·치유농장 · 체험 예약"
-    desc = "경남 사천시 용현면 토마스농장. 복지원예사·곤충산업전문가가 운영하는 곤충·원예 교육·치유농장으로, 곤충체험·사육상자·굼벵이 허브화분·생태텃밭·들이좋아 치유힐링 프로그램을 운영합니다. 매일 09:00~18:00, 사전 예약제."
-    canon = SITE + "/"
+    title = "사천 곤충·원예 체험농장 토마스농장 | 체험 예약·굼벵이 제품"
+    desc = "경남 사천시 용현면 토마스농장. 복지원예사·곤충산업전문가가 운영하는 곤충·원예 교육·치유농장입니다. 곤충체험·사육상자·허브화분·생태텃밭·들이좋아 치유힐링을 2시간 프로그램으로 운영하며, 네이버 스마트스토어에서 예약과 굼벵이 제품 구매가 가능합니다."
+    path = "/"
+
+    programs = "\n".join(program_card(p) for p in PROGRAMS)
+    featured = product_grid([next(x for x in PRODUCTS if x["id"] == i) for i in HOME_PRODUCT_IDS])
+
+    price_rows = "".join(
+        f"""            <tr>
+              <th scope="row"><a href="programs/index.html#{p['id']}">{p['title']}</a></th>
+              <td>{p['time']}</td>
+              <td>{p['price']}</td>
+            </tr>"""
+        for p in PROGRAMS
+    )
 
     body = f"""<main id="main">
   <section class="hero">
     <div class="wrap hero-in">
-      <div class="hero-copy reveal">
-        <p class="hero-kicker">경남 사천 · 곤충·원예 교육 · 치유농장</p>
-        <h1>오감으로 만나는 자연,<br><span class="accent">마음이 쉬어가는</span> 농장</h1>
-        <p class="hero-lead">토마스농장은 복지원예사와 곤충산업전문가가 함께 운영하는 교육·치유농장입니다. 곤충 한 마리, 흙 한 줌에서 시작하는 생태 감수성과 쉼의 시간을 사천 용현에서 만나 보세요.</p>
+      <div class="hero-copy">
+        <p class="hero-kicker">경남 사천 · 곤충·원예 교육·치유농장</p>
+        <h1>사천에서 곤충을 만나고,<br><span class="accent">마음 쉬어 가는 하루</span></h1>
+        <p class="hero-lead">토마스농장은 복지원예사·곤충산업전문가인 석영미 대표가 운영하는 교육·치유농장입니다. 살아 있는 곤충을 만지고, 굼벵이 분변토로 화분을 만들고, 들과 논에서 쉬어 가는 2시간 프로그램을 사전 예약제로 운영합니다.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="programs/index.html">{ico('bug')}체험 프로그램 보기</a>
-          <a class="btn btn-ghost" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
+          <a class="btn btn-primary" href="{HEALING}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
+          <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
         </div>
         <ul class="hero-facts">
-          <li>{ico('clock')}매일 09:00 ~ 18:00 · 사전 예약제</li>
-          <li>{ico('pin')}경남 사천시 용현면</li>
+          <li>{ico('pin')}경남 사천시 용현면 통양1길 221-67</li>
+          <li>{ico('clock')}{HOURS} · 사전 예약제</li>
           <li>{ico('phone')}<a href="{TEL_LINK}">{TEL}</a></li>
         </ul>
       </div>
-      <div class="hero-art reveal">
+      <div class="hero-art">
         <figure class="hero-frame">
-          <img src="assets/farm-aerial-portrait.jpg" width="1200" height="1345" alt="경남 사천시 용현면 토마스농장 전경 — 논과 밭 사이에 나란히 놓인 초록 지붕 비닐하우스" fetchpriority="high" decoding="async">
+          <img src="assets/hero-farm.jpg" width="1600" height="1200" alt="경남 사천시 용현면 토마스농장 전경 — 논과 밭 사이의 비닐하우스와 교육 건물" fetchpriority="high" decoding="async">
         </figure>
-        <div class="hero-stamp" aria-hidden="true"><span>사천 용현<strong>토마스농장</strong>교육치유농장</span></div>
+        <div class="hero-stamp"><span>2023</span><strong>농촌진흥청</strong>최우수상</div>
       </div>
     </div>
   </section>
 
-  <section class="section section--cream" id="photos">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Photo</p>
-        <h2 class="section-title">사천 용현, 토마스농장의 풍경</h2>
-        <p class="section-desc">논과 밭 사이 초록 지붕 아래에서 곤충을 만나고, 흙을 만지고, 마음을 쉬어 갑니다.</p>
+{quickbar([
+    ("pin", "위치", "경남 사천시 용현면 통양1길 221-67"),
+    ("calendar", "예약", "네이버 스마트스토어 · 전화 010-4234-5145"),
+    ("clock", "운영", "매일 09:00~18:00 · 사전 예약제"),
+    ("bug", "프로그램", "곤충·원예·생태전환교육·치유힐링 5가지"),
+])}
+
+  <section class="trust" aria-label="토마스농장 주요 인증과 실적">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <strong>2023 농촌진흥청 최우수상</strong>
+        <span>농촌교육농장 교육프로그램 중앙경진대회</span>
       </div>
-      <div class="photo-grid">
-        <figure class="photo-card photo-card--wide">
-          <img src="assets/farm-fields.jpg" width="1800" height="1012" alt="논과 밭 사이에 자리한 토마스농장 — 비닐하우스와 체험 텃밭이 보이는 항공 사진" loading="lazy" decoding="async">
-          <figcaption><strong>논과 밭 사이의 교육농장</strong><span>사천 용현, 계절마다 색이 바뀌는 들판 한가운데 자리합니다.</span></figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="assets/greenhouse.jpg" width="1600" height="900" alt="토마스농장 온실 안 — 토마스농장 표지판과 허브 화분, 새싹이 자라는 나무 화분" loading="lazy" decoding="async">
-          <figcaption><strong>체험 공간</strong><span>허브 화분과 곤충을 만나는 온실</span></figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="assets/farmhouse.jpg" width="1600" height="900" alt="토마스농장 교육·상담 공간 건물 외관 — 흰 벽과 검은 하단, 앞쪽 화분과 꽃" loading="lazy" decoding="async">
-          <figcaption><strong>교육·상담 공간</strong><span>프로그램을 준비하고 이야기를 나누는 자리</span></figcaption>
-        </figure>
-        <figure class="photo-card photo-card--wide">
-          <img src="assets/farm-strip.jpg" width="1800" height="1012" alt="논 사이로 난 농로와 토마스농장의 비닐하우스 — 위에서 본 농장 주변 풍경" loading="lazy" decoding="async">
-          <figcaption><strong>농로를 따라 걷는 농장</strong><span>논과 밭 사이, 초록 지붕을 따라 걸어 들어옵니다.</span></figcaption>
-        </figure>
+      <div class="trust-item">
+        <strong>2025 경상남도지사 표창</strong>
+        <span>농촌자원사업 종합평가회 · 치유농업 유공</span>
+      </div>
+      <div class="trust-item">
+        <strong>연간 1,100명 이상 방문</strong>
+        <span>학교·기관·장애인 단체가 함께하는 농장</span>
+      </div>
+      <div class="trust-item">
+        <strong>복지원예사 · 곤충산업전문가</strong>
+        <span>대표 석영미가 직접 운영합니다</span>
       </div>
     </div>
   </section>
@@ -713,116 +842,119 @@ def build_home():
   <section class="section" id="programs">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Programs</p>
-        <h2 class="section-title">다섯 가지 체험과 치유</h2>
-        <p class="section-desc">아이에게는 첫 자연이, 어른에게는 쉼이 되는 프로그램입니다. 모든 체험은 사전 예약제로 진행됩니다.</p>
+        <p class="eyebrow">PROGRAMS</p>
+        <h2>사천에서 만나는 다섯 가지 체험</h2>
+        <p>곤충 관찰부터 사육상자·허브화분 만들기, 생태텃밭 산책, 들이좋아 치유힐링까지. 모든 체험은 사전 예약제로 진행합니다.</p>
       </div>
-{program_cards(PROGRAMS, prefix, short=True)}
+      <div class="pcard-grid">
+{programs}
+      </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="programs/index.html">체험·치유 프로그램 자세히 보기 {ico('arrow')}</a>
+        <a class="btn btn-ghost" href="programs/index.html">체험 프로그램 자세히 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
 
-  <section class="section section--white" id="store">
+  <section class="section section--cream" id="price">
+    <div class="wrap price-layout">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">PRICE &amp; BOOKING</p>
+          <h2>체험 가격과 예약 방법</h2>
+          <p>스마트스토어에 등록된 체험 상품 기준입니다. 2시간 과정이며, 5명 이상 단체 예약을 받습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="spec">
+            <caption class="sr-only">토마스농장 체험 프로그램별 소요 시간과 스마트스토어 판매가</caption>
+            <thead>
+              <tr><th scope="col">프로그램</th><th scope="col">소요</th><th scope="col">판매가</th></tr>
+            </thead>
+            <tbody>
+{price_rows}
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">가격은 2026년 12월 3일 네이버 스마트스토어 확인값입니다. 단체·맞춤 프로그램은 인원과 내용에 따라 달라지므로 전화로 문의해 주세요.</p>
+      </div>
+      <aside class="reserve-card">
+        <span class="reserve-icon" aria-hidden="true">{ico('store')}</span>
+        <h3>스마트스토어에서<br>바로 예약하세요</h3>
+        <p>날짜와 인원, 원하는 프로그램을 스마트스토어 결제 후 전화로 알려 주시면 일정을 확정해 드립니다.</p>
+        <a class="btn btn-gold btn-block" href="{HEALING}" target="_blank" rel="noopener">치유힐링 2시간 예약</a>
+        <a class="btn btn-ghost btn-block" href="{STORE}" target="_blank" rel="noopener">체험 상품 4종 보기</a>
+        <p class="reserve-note">{ico('phone')}<a href="{TEL_LINK}">{TEL}</a> · 네이버 톡톡</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="store">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Smartstore</p>
-        <h2 class="section-title">스마트스토어에서 만나는 토마스농장</h2>
-        <p class="section-desc">체험 예약부터 굼벵이 가공식품까지, 네이버 스마트스토어에서 확인하고 예약·구매하실 수 있습니다.</p>
+        <p class="eyebrow">SMARTSTORE</p>
+        <h2>스마트스토어 인기 상품</h2>
+        <p>체험 예약 상품과 굼벵이 제품을 네이버 스마트스토어에서 바로 구매할 수 있습니다. 가격·재고는 스마트스토어 기준입니다.</p>
       </div>
-      <ul class="ship-note">
-        <li>{ico('store')}상품별 배송비·배송 조건이 다릅니다</li>
-        <li>{ico('info')}가격·재고는 스마트스토어 기준입니다</li>
-        <li>{ico('users')}체험 프로그램은 5명 이상 단체 예약 가능</li>
-      </ul>
-{product_cards(home_products(), prefix)}
+      {featured}
       <div class="btn-row">
-        <a class="btn btn-primary" href="store/index.html">스토어·채널 전체 보기 {ico('arrow')}</a>
+        <a class="btn btn-primary" href="store/index.html">상품 11종 전체 보기 {ico('arrow')}</a>
         <a class="btn btn-ghost" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
       </div>
     </div>
   </section>
 
-  <section class="section story-band">
-    <div class="wrap story-in">
-      <figure class="quote-card">
-        <span class="mark" aria-hidden="true">&ldquo;</span>
-        <blockquote>곤충 한 마리, 흙 한 줌에서 시작하는 생태 감수성과 쉼의 시간.</blockquote>
-        <figcaption>토마스농장 · 경상남도 사천시 용현면</figcaption>
-      </figure>
-      <div class="story-body">
-        <p class="kicker">Our Story</p>
-        <h2 class="section-title">곤충과 원예로 사람을 돌보는 농장</h2>
-        <p>토마스농장은 경상남도 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장입니다. 복지원예사이자 곤충산업전문가인 석영미 대표가 직접 농장을 가꾸고 프로그램을 진행합니다.</p>
-        <p>아이들에게 곤충은 가장 가까운 자연입니다. 살아 있는 곤충을 관찰하고, 흙을 만지고, 화분을 만들어 보는 동안 자연을 이해하는 힘이 자랍니다. 어른에게는 들과 논에서 잠시 멈추어 쉬어 가는 시간이 됩니다.</p>
-        <p>지속가능한 지구 삶을 위한 기후생태·생물다양성·생태전환 교육을 체험 속에 담아, 놀이와 배움이 함께 가도록 운영하고 있습니다.</p>
-        <div class="story-sign">
-          <span class="sig">석영미<small>토마스농장 대표 · 복지원예사</small></span>
-          <span class="line" aria-hidden="true"></span>
-          <a class="text-link" href="about/index.html">농장과 대표 이야기 {ico('arrow')}</a>
+  <section class="section section--white">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">WHY THOMAS FARM</p>
+        <h2>굼벵이가 흙이 되고,<br>흙이 화분이 되는 농장</h2>
+        <p>토마스농장은 식용곤충 굼벵이를 기르고, 그 분변토로 장미·허브 화분을 만듭니다. 곤충의 부산물이 식물의 흙으로 다시 살아나는 과정을 아이들이 직접 손으로 경험합니다.</p>
+        <p>이 프로그램은 2023년 농촌진흥청 ‘농촌교육농장 교육프로그램 중앙경진대회’에서 최우수상을 받았습니다. 2025년에는 치유농업 활성화 유공으로 경상남도지사 표창을 받았습니다.</p>
+        <p>복지원예사이자 곤충산업전문가인 석영미 대표가 농장을 가꾸고 프로그램을 기획하며, 학교·기관·장애인 단체와 함께해 왔습니다.</p>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="about/index.html">농장과 대표 이야기 {ico('arrow')}</a>
         </div>
       </div>
+      <figure class="split-figure">
+        <img src="assets/greenhouse.jpg" width="1400" height="1050" alt="토마스농장 온실 안의 허브 화분과 곤충·교육치유농장 표지판" loading="lazy" decoding="async">
+        <figcaption>허브 화분과 곤충을 만나는 온실 체험 공간</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section promises">
+  <section class="section section--cream">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Our Promise</p>
-        <h2 class="section-title">토마스농장이 지키는 네 가지</h2>
-        <p class="section-desc">프로그램의 완성도와 현장에서의 꾸준한 실천을 인정받아 온 농장입니다.</p>
+        <p class="eyebrow">PHOTO</p>
+        <h2>사천 용현, 토마스농장의 풍경</h2>
+        <p>논과 밭 사이 초록 지붕 아래에서 곤충을 만나고, 흙을 만지고, 마음을 쉬어 갑니다.</p>
       </div>
-      <div class="promise-grid">
-        <div class="promise">
-          <span class="ico" aria-hidden="true">{ico('award')}</span>
-          <h3>2023 농촌진흥청 최우수상</h3>
-          <p>굼벵이 분변토를 활용한 장미·허브 화분 만들기로 농촌교육농장 교육프로그램 중앙경진대회에서 최우수상을 받았습니다.</p>
-        </div>
-        <div class="promise">
-          <span class="ico" aria-hidden="true">{ico('medal')}</span>
-          <h3>2025 경상남도지사 표창</h3>
-          <p>농촌자원사업 종합평가회에서 치유농업 활성화 유공으로 경상남도지사 표창을 수상했습니다.</p>
-        </div>
-        <div class="promise">
-          <span class="ico" aria-hidden="true">{ico('users')}</span>
-          <h3>연간 1,100명 이상 방문</h3>
-          <p>학교와 기관, 장애인·복지 단체, 가족이 함께 찾아오는 농장입니다.</p>
-        </div>
-        <div class="promise">
-          <span class="ico" aria-hidden="true">{ico('sprout')}</span>
-          <h3>복지원예사 · 곤충산업전문가</h3>
-          <p>대표 석영미가 직접 농장을 가꾸고 프로그램을 기획하고 진행합니다.</p>
-        </div>
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <img src="assets/fields.jpg" width="1500" height="1125" alt="논과 밭 사이로 난 길을 따라 이어지는 토마스농장의 생태농장" loading="lazy" decoding="async">
+          <figcaption><strong>생태농장</strong><span>계절마다 색이 바뀌는 들판 한가운데 자리합니다.</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/farmhouse.jpg" width="1400" height="1050" alt="토마스농장의 교육·상담 공간인 흰색 농장 건물" loading="lazy" decoding="async">
+          <figcaption><strong>교육·상담 공간</strong><span>프로그램을 준비하고 이야기를 나누는 자리</span></figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="assets/aerial-wide.jpg" width="1800" height="1012" alt="드론으로 본 토마스농장 전경과 주변 논" loading="lazy" decoding="async">
+          <figcaption><strong>농장 전경</strong><span>비닐하우스와 텃밭이 이어진 토마스농장</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="section stats-band">
+  <section class="section section--white">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="kicker">Numbers</p>
-        <h2 class="section-title">숫자로 보는 토마스농장</h2>
-        <p class="section-desc">학교와 기관, 가족이 함께 찾아온 시간이 쌓여 오늘의 농장이 되었습니다.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong>1,100명+</strong><span>연간 방문 인원</span></div>
-        <div class="stat"><strong>5가지</strong><span>체험·치유 프로그램</span></div>
-        <div class="stat"><strong>2023 · 2025</strong><span>농촌진흥청 최우수상 · 경상남도지사 표창</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section faq-band">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="kicker">FAQ</p>
-        <h2 class="section-title">자주 묻는 질문</h2>
-        <p class="section-desc">예약과 프로그램에 대해 가장 많이 받는 질문을 모았습니다.</p>
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+        <p>예약과 프로그램에 대해 가장 많이 받는 질문입니다.</p>
       </div>
 {faq_html(FAQ_HOME)}
-      <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-ghost" href="contact/index.html">문의·오시는 길 보기 {ico('arrow')}</a>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="contact/index.html">오시는 길·문의 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
@@ -830,28 +962,15 @@ def build_home():
 
 {CTA}"""
 
-    jsonld = [
-        ORG,
-        {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "@id": SITE + "/#website",
-            "name": "토마스농장",
-            "url": SITE + "/",
-            "inLanguage": "ko-KR",
-            "publisher": {"@id": SITE + "/#organization"},
-        },
-        faq_ld(FAQ_HOME),
-    ]
-    return head(title, desc, canon, jsonld, depth=0), header(prefix, "home"), body
+    ld = [ORG, WEBSITE, webpage("/", title, desc, "assets/hero-farm.jpg"), faq_ld(FAQ_HOME)]
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/og-image.jpg", 0), header("", "home"), body
 
 
 # ================================================================ ABOUT
 def build_about():
-    prefix = "../"
-    title = "농장소개 | 토마스농장 — 복지원예사·곤충산업전문가 석영미"
-    desc = "경남 사천 토마스농장은 복지원예사·곤충산업전문가 석영미 대표가 운영하는 곤충·원예 교육·치유농장입니다. 대표 이력과 교육 철학, 2023 농촌진흥청 최우수상·2025 경상남도지사 표창 연혁을 소개합니다."
-    canon = SITE + "/about/"
+    title = "토마스농장 소개 | 복지원예사 석영미 · 2023 농촌진흥청 최우수상"
+    desc = "경남 사천 토마스농장은 복지원예사·곤충산업전문가 석영미 대표가 운영하는 교육·치유농장입니다. 2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상, 2025년 경상남도지사 표창. 곤충과 원예로 사람을 돌보는 농장의 이야기입니다."
+    path = "/about/"
 
     creds = [
         "복지원예사",
@@ -865,7 +984,7 @@ def build_about():
     body = f"""<main id="main">
   <section class="page-hero">
     <div class="wrap">
-{breadcrumb(prefix, '농장소개')}
+{breadcrumb('농장소개')}
       <p class="eyebrow">ABOUT THOMAS FARM</p>
       <h1>흙과 곤충, 사람을 잇는 농장</h1>
       <p class="lead">사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미 대표가 직접 운영하는 교육·치유농장 토마스농장입니다.</p>
@@ -878,9 +997,16 @@ def build_about():
   </section>
 
   <figure class="photo-band">
-    <img src="../assets/farm-aerial-wide.jpg" width="1800" height="1012" alt="논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 비닐하우스와 체험 텃밭" loading="lazy" decoding="async">
-    <figcaption>경상남도 사천시 용현면 — 논과 밭 사이, 초록 지붕 아래 토마스농장</figcaption>
+    <img src="../assets/fields.jpg" width="1500" height="1125" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경" loading="lazy" decoding="async">
+    <figcaption>경남 사천시 용현면 — 논과 밭 사이, 초록 지붕 아래 토마스농장이 있습니다.</figcaption>
   </figure>
+
+{quickbar([
+    ("sprout", "대표", "석영미 · 복지원예사·곤충산업전문가"),
+    ("bug", "하는 일", "곤충·원예 교육, 생태전환교육, 치유농업"),
+    ("award", "수상", "2023 농촌진흥청 최우수상 · 2025 경상남도지사 표창"),
+    ("pin", "위치", "경남 사천시 용현면 통양1길 221-67"),
+])}
 
   <section class="section">
     <div class="wrap profile-grid">
@@ -895,12 +1021,12 @@ def build_about():
         <a class="btn btn-primary btn-block btn-sm" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}대표에게 톡톡 문의</a>
       </aside>
 
-      <div>
+      <div class="prose">
         <p class="eyebrow">OUR STORY</p>
         <h2>곤충과 원예로 사람을 돌보는 일</h2>
         <p>토마스농장은 경상남도 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장입니다. 복지원예사이자 곤충산업전문가인 석영미 대표가 농장을 가꾸고, 프로그램을 기획하고, 현장에서 직접 사람들을 만납니다.</p>
         <p>곤충은 아이들에게 가장 가까운 자연입니다. 살아 있는 곤충을 눈으로 보고 손으로 만지고, 직접 사육상자와 화분을 만드는 과정에서 자연을 이해하는 힘과 생명을 돌보는 마음이 자랍니다. 어른들에게는 들과 논, 정원을 걸으며 잠시 멈추어 쉬어 가는 시간이 됩니다.</p>
-        <p>지속가능한 지구 삶을 위한 기후생태·생물다양성·생태전환 교육을 체험 속에 담고 있습니다. 놀이처럼 시작한 체험이 오래 남는 배움이 되도록, 대상과 계절에 맞추어 프로그램을 운영합니다.</p>
+        <p>지속가능한 지구 삶을 위한 기후생태·생물다양성·생태전환 교육을 체험 속에 담습니다. 놀이처럼 시작한 체험이 오래 남는 배움이 되도록 대상과 계절에 맞추어 프로그램을 운영합니다.</p>
 
         <ul class="values">
           <li>
@@ -951,7 +1077,7 @@ def build_about():
             <div>
               <span class="award-year">2023 · 농촌진흥청</span>
               <h3>농촌교육농장 교육프로그램 중앙경진대회 최우수상</h3>
-              <p>굼벵이 분변토를 활용한 장미 허브 화분 만들기</p>
+              <p>굼벵이 분변토를 활용한 장미·허브 화분 만들기</p>
             </div>
           </div>
           <div class="award-card">
@@ -973,7 +1099,7 @@ def build_about():
 
   <section class="section section--white">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="eyebrow">WHO WE WELCOME</p>
         <h2>이런 분들이 찾아옵니다</h2>
         <p>대상과 인원에 맞춰 프로그램을 조정해 드립니다.</p>
@@ -1000,8 +1126,8 @@ def build_about():
           <p>들이좋아 치유힐링 2시간·다회차 과정</p>
         </div>
       </div>
-      <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="{prefix}programs/index.html">체험·치유 프로그램 보기 {ico('arrow')}</a>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../programs/index.html">체험·치유 프로그램 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
@@ -1009,8 +1135,9 @@ def build_about():
 
 {CTA}"""
 
-    jsonld = [
+    ld = [
         ORG,
+        webpage(path, title, desc, "assets/farmhouse.jpg"),
         {
             "@context": "https://schema.org",
             "@type": "Person",
@@ -1021,89 +1148,117 @@ def build_about():
             "worksFor": {"@id": SITE + "/#organization"},
             "knowsAbout": ["복지원예", "곤충산업", "치유농업", "생태전환교육"],
         },
-        breadcrumb_ld(prefix, "농장소개", "/about/"),
+        breadcrumb_ld("농장소개", path),
     ]
-    return head(title, desc, canon, jsonld, depth=1), header(prefix, "about"), body
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/farmhouse.jpg", 1), header("../", "about"), body
 
 
 # ================================================================ PROGRAMS
 def build_programs():
-    prefix = "../"
-    title = "체험·치유 프로그램 | 토마스농장 — 곤충체험·허브화분·들이좋아 치유힐링"
-    desc = "토마스농장의 5가지 체험·치유 프로그램. 오감 곤충체험, 장수풍뎅이·넓적사슴벌레 사육상자 만들기, 굼벵이 분변토 허브화분(농촌진흥청 최우수상), 생태틀밭·생태텃밭·생태정원, 들이좋아 치유힐링(2시간·다회차). 학교·기관·장애인 단체·가족 예약 안내."
-    canon = SITE + "/programs/"
+    title = "사천 곤충·원예 체험 5가지 | 토마스농장 — 2시간·가격·예약"
+    desc = "토마스농장 체험 프로그램 5가지와 스마트스토어 판매가를 한눈에. 오감 곤충체험, 유충·성충 사육상자 만들기(20,000원·40,000원), 굼벵이 분변토 허브화분(20,000원), 생태틀밭·텃밭·정원, 들이좋아 치유힐링(40,000원). 5명 이상 단체 예약, 사전 예약제."
+    path = "/programs/"
 
-    details = []
-    icons = {"p1": "bug", "p2": "leaf", "p3": "flower", "p4": "field", "p5": "heart"}
-    for p in PROGRAMS:
-        tags = "".join(f"<li>{t}</li>" for t in p["tags"])
-        extra = ""
-        if p.get("store"):
-            extra = f"""
-          <div class="btn-row" style="margin-top:18px;">
-            <a class="btn btn-primary btn-sm" href="{HEALING}" target="_blank" rel="noopener">{ico('calendar')}치유힐링 2시간 예약</a>
-            <a class="btn btn-ghost btn-sm" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡 문의</a>
-          </div>"""
-        elif p.get("award"):
-            extra = f"""
-          <div class="note" style="margin-top:18px;">
-            {ico('award')}
-            <span>2023년 농촌진흥청 ‘농촌교육농장 교육프로그램 중앙경진대회’ 최우수상 수상 프로그램입니다.</span>
-          </div>"""
-        details.append(
-            f"""      <article class="program-card" id="{p['id']}" style="align-items:flex-start;">
-        <span class="program-num" aria-hidden="true">{ico(icons[p['id']])}</span>
-        <div class="program-body">
-          <h3>{p['title']}</h3>
-          <p>{p['body']}</p>
-          <ul class="tags">{tags}</ul>{extra}
+    rows = "".join(
+        f"""            <tr>
+              <th scope="row"><a href="#{p['id']}">{p['title'].replace('장수풍뎅이·넓적사슴벌레 ', '')}</a></th>
+              <td>{p['time']}</td>
+              <td>{p['target']}</td>
+              <td>{p['price']}</td>
+              <td>{('<a href="' + PRODUCT_BASE + p['product'] + '" target="_blank" rel="noopener">상품 보기</a>') if p['product'] else '<a href="' + TEL_LINK + '">전화 문의</a>'}</td>
+            </tr>"""
+        for p in PROGRAMS
+    )
+
+    blocks = []
+    for i, p in enumerate(PROGRAMS):
+        points = "".join(f"<li>{ico('check')}{x}</li>" for x in p["points"])
+        award = (
+            f'<p class="prog-award">{ico("award")}2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상</p>'
+            if p.get("award")
+            else ""
+        )
+        if p.get("product"):
+            cta = f'<a class="btn btn-primary btn-sm" href="{PRODUCT_BASE + p["product"]}" target="_blank" rel="noopener">{ico("store")}{p["cta"]}</a>'
+        else:
+            cta = f'<a class="btn btn-primary btn-sm" href="{TEL_LINK}">{ico("phone")}전화로 문의하기</a>'
+        blocks.append(
+            f"""      <article class="prog{' prog--alt' if i % 2 else ''}" id="{p['id']}">
+        <figure class="prog-media">
+          <img src="../assets/{p['img']}" width="640" height="480" alt="{p['alt']}" loading="lazy" decoding="async">
+        </figure>
+        <div class="prog-body">
+          <p class="prog-kicker"><span>{p['num']}</span>{p['cat']}</p>
+          <h2>{p['title']}</h2>
+          <p class="prog-answer">{p['answer']}</p>
+          <ul class="checklist">
+{points}
+          </ul>
+{award}
+          <dl class="prog-meta">
+            <div><dt>소요 시간</dt><dd>{p['time']}</dd></div>
+            <div><dt>대상</dt><dd>{p['target']}</dd></div>
+            <div><dt>스마트스토어</dt><dd>{p['price']}</dd></div>
+          </dl>
+          <div class="btn-row">{cta}<a class="btn btn-ghost btn-sm" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡 문의</a></div>
         </div>
       </article>"""
         )
-    detail_html = '<div class="program-list">\n' + "\n".join(details) + "\n    </div>"
-
-    services = [
-        {
-            "@type": "Service",
-            "name": p["title"],
-            "description": p["body"],
-            "serviceType": "농촌체험·치유 프로그램",
-            "provider": {"@id": SITE + "/#organization"},
-            "areaServed": {"@type": "AdministrativeArea", "name": "경상남도 사천시"},
-            "url": SITE + "/programs/#" + p["id"],
-        }
-        for p in PROGRAMS
-    ]
+    prog_html = "\n".join(blocks)
 
     body = f"""<main id="main">
   <section class="page-hero">
     <div class="wrap">
-{breadcrumb(prefix, '체험·치유')}
+{breadcrumb('체험·프로그램')}
       <p class="eyebrow">PROGRAMS</p>
-      <h1>체험하고, 가꾸고, 쉬어 가는 시간</h1>
-      <p class="lead">곤충을 만나고 흙을 만지고, 들과 논에서 마음을 쉬게 하는 다섯 가지 프로그램. 유아부터 어르신까지, 학교·기관·장애인 단체까지 대상에 맞추어 진행합니다.</p>
+      <h1>사천 곤충·원예 체험 프로그램 5가지</h1>
+      <p class="lead">곤충을 만나고 흙을 만지고, 들과 논에서 마음을 쉬게 하는 다섯 가지 프로그램입니다. 유아부터 어르신까지, 학교·기관·장애인 단체까지 대상에 맞추어 2시간 과정으로 진행합니다.</p>
       <div class="page-hero-meta">
         <span class="pill">{ico('calendar')}사전 예약제</span>
-        <span class="pill">{ico('clock')}매일 09:00~18:00</span>
-        <span class="pill">{ico('heart')}치유힐링 2시간 · 다회차</span>
+        <span class="pill">{ico('clock')}2시간 과정 · 5명 이상 단체</span>
+        <span class="pill">{ico('store')}스마트스토어 20,000~40,000원</span>
       </div>
     </div>
   </section>
 
-  <figure class="photo-band">
-    <img src="../assets/greenhouse.jpg" width="1600" height="900" alt="토마스농장 온실 안 — 토마스농장 표지판과 허브 화분, 새싹이 자라는 나무 화분" loading="lazy" decoding="async">
-    <figcaption>허브 화분과 곤충을 만나는 온실 체험 공간</figcaption>
-  </figure>
+{quickbar([
+    ("clock", "소요 시간", "2시간 과정 (생태틀밭은 협의)"),
+    ("users", "예약 인원", "5명 이상 단체 예약 · 개인은 전화 문의"),
+    ("won", "판매가", "1인 20,000원 · 40,000원"),
+    ("store", "예약", "네이버 스마트스토어 kthomas"),
+])}
 
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">5 PROGRAMS</p>
-        <h2>토마스농장의 체험·치유 프로그램</h2>
-        <p>프로그램의 내용과 소요 시간, 준비물은 대상과 인원에 맞추어 안내해 드립니다. 원하시는 프로그램을 예약 시 말씀해 주세요.</p>
+        <p class="eyebrow">AT A GLANCE</p>
+        <h2>체험 프로그램 한눈에 보기</h2>
+        <p>프로그램별 소요 시간과 대상, 스마트스토어 판매가를 표로 정리했습니다.</p>
       </div>
-{detail_html}
-      <div class="note" style="margin-top:28px;">
+      <div class="table-wrap">
+        <table class="spec">
+          <caption class="sr-only">토마스농장 체험 프로그램 5가지의 소요 시간, 대상, 판매가, 예약 링크</caption>
+          <thead>
+            <tr><th scope="col">프로그램</th><th scope="col">소요</th><th scope="col">대상</th><th scope="col">판매가</th><th scope="col">예약</th></tr>
+          </thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">가격은 2026년 12월 3일 네이버 스마트스토어 확인값입니다. 들이좋아 치유힐링은 프로그램 내용에 따라 1인 3~5만원으로 안내되며, 자세한 금액은 전화로 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">5 PROGRAMS</p>
+        <h2>프로그램 자세히 보기</h2>
+        <p>원하시는 프로그램을 예약할 때 말씀해 주시면, 인원과 연령에 맞춰 진행 방식을 조정해 드립니다.</p>
+      </div>
+{prog_html}
+      <div class="note" style="margin-top:32px;">
         {ico('info')}
         <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화(010-4234-5145)나 네이버 톡톡으로 확인해 주세요.</span>
       </div>
@@ -1112,35 +1267,36 @@ def build_programs():
 
   <section class="section section--forest">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="eyebrow">HOW TO RESERVE</p>
         <h2>예약은 이렇게 진행됩니다</h2>
         <p>날짜와 인원, 대상만 알려 주시면 나머지는 농장이 맞춰 드립니다.</p>
       </div>
       <ol class="steps">
         <li>
-          <h3>문의</h3>
-          <p>전화나 네이버 톡톡으로 방문 희망 날짜와 인원, 대상(학교·기관·가족 등)을 알려 주세요.</p>
+          <h3>스마트스토어에서 결제</h3>
+          <p>원하는 체험 상품을 네이버 스마트스토어에서 결제합니다. 결제가 어려우면 전화로 문의하셔도 됩니다.</p>
         </li>
         <li>
-          <h3>프로그램 협의</h3>
-          <p>인원과 연령, 계절에 맞는 프로그램과 일정을 함께 정합니다. 단체는 상담 후 확정합니다.</p>
+          <h3>날짜·인원 협의</h3>
+          <p>전화나 네이버 톡톡으로 방문 날짜와 인원, 대상을 알려 주시면 프로그램과 일정을 함께 정합니다.</p>
         </li>
         <li>
           <h3>방문·체험</h3>
-          <p>예약이 확정되면 정해진 시간에 방문해 체험을 진행합니다. 편한 복장과 신발을 준비해 주세요.</p>
+          <p>예약이 확정되면 정해진 시간에 방문해 체험을 진행합니다. 흙과 물을 만지니 편한 복장과 신발을 준비해 주세요.</p>
         </li>
       </ol>
-      <div class="btn-row" style="justify-content:center;margin-top:36px;">
-        <a class="btn btn-gold" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
-        <a class="btn btn-ghost" style="border-color:rgba(255,255,255,.4);color:#fff;" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+      <div class="btn-row" style="margin-top:34px;">
+        <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 체험 상품</a>
+        <a class="btn btn-ghost btn-on-dark" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
+        <a class="btn btn-ghost btn-on-dark" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
       </div>
     </div>
   </section>
 
   <section class="section section--white">
     <div class="wrap">
-      <div class="section-head center">
+      <div class="section-head">
         <p class="eyebrow">FOR EVERYONE</p>
         <h2>대상별로 맞춰 드립니다</h2>
         <p>같은 체험도 대상에 따라 이야기와 활동을 달리합니다.</p>
@@ -1149,7 +1305,7 @@ def build_programs():
         <div class="audience">
           <span class="ico">{ico('school')}</span>
           <h3>학교·유치원</h3>
-          <p>현장학습·생태교육 연계, 학급 단위 체험</p>
+          <p>현장학습·생태교육 연계, 학급 단위 생태전환교육</p>
         </div>
         <div class="audience">
           <span class="ico">{ico('users')}</span>
@@ -1167,113 +1323,166 @@ def build_programs():
           <p>들이좋아 치유힐링 2시간·다회차</p>
         </div>
       </div>
-      <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-primary" href="{prefix}store/index.html">스토어·채널에서 예약 상품 보기 {ico('arrow')}</a>
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>프로그램 자주 묻는 질문</h2>
+        <p>예약 전에 자주 확인하시는 내용을 모았습니다.</p>
       </div>
+{faq_html(FAQ_PROGRAMS)}
     </div>
   </section>
 </main>
 
 {CTA}"""
 
-    jsonld = [
+    services = []
+    for p in PROGRAMS:
+        s = {
+            "@type": "Service",
+            "name": p["title"],
+            "description": p["answer"],
+            "serviceType": "농촌체험·치유 프로그램",
+            "provider": {"@id": SITE + "/#organization"},
+            "areaServed": {"@type": "AdministrativeArea", "name": "경상남도 사천시"},
+            "url": SITE + "/programs/#" + p["id"],
+        }
+        if p.get("product"):
+            s["offers"] = {
+                "@type": "Offer",
+                "price": next(x["price"] for x in PRODUCTS if x["id"] == p["product"]),
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/InStock",
+                "url": PRODUCT_BASE + p["product"],
+            }
+        services.append(s)
+
+    ld = [
         ORG,
+        webpage(path, title, desc, "assets/store-eco1.jpg"),
         *services,
-        breadcrumb_ld(prefix, "체험·치유", "/programs/"),
+        faq_ld(FAQ_PROGRAMS),
+        breadcrumb_ld("체험·프로그램", path),
     ]
-    return head(title, desc, canon, jsonld, depth=1), header(prefix, "programs"), body
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/og-image.jpg", 1), header("../", "programs"), body
 
 
 # ================================================================ STORE
 def build_store():
-    prefix = "../"
-    title = "스토어·채널 | 토마스농장 — 스마트스토어·블로그·인스타그램·유튜브"
-    desc = "토마스농장의 네이버 스마트스토어와 들이좋아 치유힐링 2시간 예약 상품, 네이버 톡톡, 공식 블로그·인스타그램·유튜브·페이스북·리틀리 채널을 한곳에서 확인하세요."
-    canon = SITE + "/store/"
+    title = "토마스농장 스마트스토어 | 굼벵이환·굼벵이 건조·체험 예약"
+    desc = "토마스농장 네이버 스마트스토어 상품 11종 안내. 들이좋아 치유힐링 2시간 40,000원, 생태전환교육 20,000~40,000원, 굼벵이환 선물세트 120,000원(20% 할인), 굼벵이 건조 50,000원, 고소애환·천년초·단백쌀국수. 가격·평점·품절 여부는 스마트스토어 기준입니다."
+    path = "/store/"
+
+    program_items = [p for p in PRODUCTS if p["group"] == "program"]
+    food_items = [p for p in PRODUCTS if p["group"] == "food"]
+    farm_items = [p for p in PRODUCTS if p["group"] == "farm"]
 
     channels = [
-        ("store", "네이버 스마트스토어", "토마스농장의 체험·치유 상품과 농장 이야기를 만나보세요", STORE, "smartstore.naver.com/kthomas"),
-        ("chat", "네이버 톡톡", "예약·프로그램 문의를 가장 빠르게 주고받을 수 있습니다", TALK, "talk.naver.com/WC0I7A"),
+        ("store", "네이버 스마트스토어", "체험 예약과 굼벵이 제품을 판매합니다", STORE, "smartstore.naver.com/kthomas"),
+        ("chat", "네이버 톡톡", "예약·프로그램 문의를 가장 빠르게 주고받습니다", TALK, "talk.naver.com/WC0I7A"),
         ("blog", "네이버 블로그", "농장의 계절과 프로그램 소식을 사진으로 기록합니다", BLOG, "blog.naver.com/sukmaria"),
         ("instagram", "인스타그램", "현장의 순간과 일상을 짧은 영상과 사진으로 전합니다", IG, "@kthomas_anne"),
         ("youtube", "유튜브", "농장 소개와 체험 현장을 영상으로 볼 수 있습니다", YT, "@kthomas4000"),
         ("facebook", "페이스북", "토마스농장의 소식과 활동을 공유합니다", FB, "kthomasfarm"),
         ("link", "리틀리", "토마스농장의 여러 채널을 한 번에 연결합니다", LITTLY, "litt.ly/thomasfarm"),
     ]
-    ch_html = []
-    for icon, name, desc_, url, handle in channels:
-        ch_html.append(
-            f"""        <a class="channel" href="{url}" target="_blank" rel="noopener">
+    ch_html = "\n".join(
+        f"""        <a class="channel" href="{url}" target="_blank" rel="noopener">
           <span class="ch-icon" aria-hidden="true">{ico(icon)}</span>
-          <span class="ch-body"><strong>{name}</strong><span>{desc_}<br>{handle}</span></span>
+          <span class="ch-body"><strong>{name}</strong><span>{d}<br>{handle}</span></span>
           <span class="arrow" aria-hidden="true">{ico('arrow-up-right')}</span>
         </a>"""
-        )
-    ch_html = "\n".join(ch_html)
+        for icon, name, d, url, handle in channels
+    )
+
+    all_rows = "".join(
+        f"""            <tr{' class="is-sold"' if p['sold'] else ''}>
+              <th scope="row"><a href="{PRODUCT_BASE + p['id']}" target="_blank" rel="noopener">{p['name']}</a></th>
+              <td>{p['spec']}</td>
+              <td>{won(p['price'])}원{' <span class="cell-was">(' + won(p['was']) + '원)</span>' if p.get('was') else ''}</td>
+              <td>{('★ ' + p['rating'] + ' · ' + p['reviews']) if p.get('rating') else '–'}</td>
+              <td>{'품절' if p['sold'] else '판매중'}</td>
+            </tr>"""
+        for p in PRODUCTS
+    )
 
     body = f"""<main id="main">
   <section class="page-hero">
     <div class="wrap">
-{breadcrumb(prefix, '스토어·채널')}
-      <p class="eyebrow">STORE &amp; CHANNELS</p>
-      <h1>예약하고, 구경하고, 이어지는 채널</h1>
-      <p class="lead">치유힐링 프로그램은 스마트스토어에서 예약하실 수 있습니다. 농장의 일상과 프로그램 소식은 블로그·인스타그램·유튜브에서 가장 먼저 만나보세요.</p>
+{breadcrumb('스토어·상품')}
+      <p class="eyebrow">STORE</p>
+      <h1>스마트스토어 — 체험 예약과 굼벵이 제품</h1>
+      <p class="lead">체험 프로그램은 네이버 스마트스토어에서 예약하고, 굼벵이환·굼벵이 건조·고소애환·천년초 같은 농장 먹거리는 바로 구매할 수 있습니다. 모든 상품의 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.</p>
+      <div class="page-hero-meta">
+        <span class="pill">{ico('store')}스마트스토어 kthomas</span>
+        <span class="pill">{ico('calendar')}체험 예약 4종</span>
+        <span class="pill">{ico('truck')}배송비 상품별 상이</span>
+      </div>
     </div>
   </section>
 
-  <figure class="photo-band">
-    <img src="../assets/farm-fields.jpg" width="1800" height="1012" alt="논과 밭 사이에 자리한 토마스농장 — 비닐하우스와 체험 텃밭이 보이는 항공 사진" loading="lazy" decoding="async">
-    <figcaption>계절마다 색이 바뀌는 사천 용현의 들판과 농장</figcaption>
-  </figure>
+{quickbar([
+    ("calendar", "체험 예약", "4종 · 20,000원~40,000원"),
+    ("store", "제품", "굼벵이환·굼벵이 건조·고소애환·천년초·단백쌀국수"),
+    ("truck", "배송", "상품별 상이 (단백쌀국수 3,000원)"),
+    ("info", "품절", "고소애환·천년초·단백쌀국수·조영손박사환"),
+])}
 
   <section class="section">
-    <div class="wrap split" style="align-items:stretch;">
-      <div class="hero-card">
-        <div>
-          <span class="badge-line">{ico('calendar')}스마트스토어 예약 상품</span>
-          <h3>들이좋아 치유힐링<br>2시간 프로그램</h3>
-          <p>들멍·논멍·싱잉볼 테라피·어싱·곤충치유·원예치유로 구성된 토마스농장의 치유힐링 프로그램입니다. 2시간 과정과 다회차 과정으로 운영됩니다.</p>
-        </div>
-        <div>
-          <div class="btn-row" style="margin-top:0;">
-            <a class="btn btn-gold" href="{HEALING}" target="_blank" rel="noopener">{ico('store')}예약 상품 보기</a>
-            <a class="btn btn-ghost" style="border-color:rgba(255,255,255,.45);color:#fff;" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡 상담</a>
-          </div>
-          <p style="margin:14px 0 0;font-size:0.8rem;color:#b9cfc1;">예약·일정은 스마트스토어 상품 페이지와 톡톡에서 확인해 주세요.</p>
-        </div>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">EXPERIENCE</p>
+        <h2>체험 예약 상품 4종</h2>
+        <p>2시간 과정이며 5명 이상 단체 예약을 받습니다. 결제 후 날짜와 프로그램을 전화로 알려 주세요.</p>
       </div>
-      <div>
-        <p class="eyebrow">SMARTSTORE</p>
-        <h2>토마스농장 스마트스토어</h2>
-        <p>토마스농장은 네이버 스마트스토어에서 체험·치유 프로그램을 예약받고 있습니다. 굼벵이 분변토 허브화분 만들기처럼 농촌진흥청 최우수상을 받은 프로그램도 만나보실 수 있습니다.</p>
-        <p>스토어에서 예약이 어려우시면 전화나 톡톡으로 문의해 주세요. 인원과 일정에 맞춰 안내해 드립니다.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
-        </div>
-        <div class="note" style="margin-top:24px;">
-          {ico('info')}
-          <span>상품 구성과 운영 일정은 스마트스토어 페이지의 안내를 기준으로 합니다. 방문 전 최신 정보를 확인해 주세요.</span>
-        </div>
-      </div>
+      {product_grid(program_items, "../")}
     </div>
   </section>
 
-  <section class="section section--white" id="products">
+  <section class="section section--cream">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">SMARTSTORE PRODUCTS</p>
-        <h2>지금 스마트스토어에서 만나는 상품</h2>
-        <p>체험 예약 상품과 굼벵이 가공식품을 한자리에 모았습니다. 상품을 누르면 네이버 스마트스토어 상품 페이지로 이동합니다.</p>
+        <p class="eyebrow">FOOD</p>
+        <h2>굼벵이·식용곤충 제품</h2>
+        <p>국산 꽃벵이환과 굼벵이 건조, 고소애환, 조영손박사 굼벵이환입니다. 선물세트와 1통 상품의 구성이 다릅니다.</p>
       </div>
-      <ul class="ship-note">
-        <li>{ico('store')}상품별 배송비·배송 조건이 다릅니다</li>
-        <li>{ico('info')}가격·재고는 스마트스토어 기준이며 달라질 수 있습니다</li>
-        <li>{ico('users')}체험 프로그램은 5명 이상 단체 예약 가능</li>
-      </ul>
-{product_cards(PRODUCTS, prefix)}
-      <div class="note">
+      {product_grid(food_items, "../")}
+      <div class="section-head" style="margin-top:56px;">
+        <h2>농장에서 보내는 먹거리</h2>
+        <p>돌자매천년초 생 줄기와 귀농생태마을 단백쌀국수입니다.</p>
+      </div>
+      {product_grid(farm_items, "../")}
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">ALL PRODUCTS</p>
+        <h2>상품 11종 한눈에 보기</h2>
+        <p>2026년 12월 3일 네이버 스마트스토어에서 확인한 가격과 상태입니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="spec spec--wide">
+          <caption class="sr-only">토마스농장 스마트스토어 상품 11종의 구성, 가격, 평점, 판매 상태</caption>
+          <thead>
+            <tr><th scope="col">상품</th><th scope="col">구성</th><th scope="col">가격</th><th scope="col">평점·리뷰</th><th scope="col">상태</th></tr>
+          </thead>
+          <tbody>
+{all_rows}
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:24px;">
         {ico('info')}
-        <span>상품 정보와 가격, 재고는 2026년 12월 3일 네이버 스마트스토어(smartstore.naver.com/kthomas) 기준입니다. 구매·예약과 결제는 스마트스토어에서 진행됩니다.</span>
+        <span>가격·재고·배송비는 판매자가 조정할 수 있습니다. 결제 전 스마트스토어 상품 페이지의 최종 금액을 확인해 주세요. 체험 상품의 세부 내용은 전화(010-4234-5145)로 문의해 주세요.</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 전체 상품 보기</a>
       </div>
     </div>
   </section>
@@ -1293,70 +1502,77 @@ def build_store():
 
   <section class="section section--white">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">VISIT</p>
-        <h2>예약 전에 확인해 주세요</h2>
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>구매 전 확인해 주세요</h2>
+        <p>배송비와 품절, 상품 구성에 대해 자주 받는 질문입니다.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card" style="box-shadow:none;">
-          <span class="card-icon">{ico('clock')}</span>
-          <h3>매일 09:00 ~ 18:00</h3>
-          <p>체험과 치유 프로그램은 사전 예약제로 운영됩니다.</p>
-        </div>
-        <div class="card" style="box-shadow:none;">
-          <span class="card-icon">{ico('calendar')}</span>
-          <h3>날짜·인원 먼저</h3>
-          <p>방문 희망 날짜와 인원, 대상을 알려 주시면 맞춰 안내해 드립니다.</p>
-        </div>
-        <div class="card" style="box-shadow:none;">
-          <span class="card-icon">{ico('phone')}</span>
-          <h3>전화·톡톡 상담</h3>
-          <p>{TEL} · 네이버 톡톡으로 편하게 문의하세요.</p>
-        </div>
-      </div>
-      <div class="btn-row" style="justify-content:center;">
-        <a class="btn btn-ghost" href="{prefix}contact/index.html">오시는 길·FAQ 보기 {ico('arrow')}</a>
-      </div>
+{faq_html(FAQ_STORE)}
     </div>
   </section>
 </main>
 
 {CTA}"""
 
-    jsonld = [
+    product_ld = []
+    for p in PRODUCTS:
+        d = {
+            "@type": "Product",
+            "@id": SITE + "/store/#product-" + p["id"],
+            "name": p["official"],
+            "description": p["desc"],
+            "image": SITE + "/assets/" + p["img"],
+            "brand": {"@type": "Brand", "name": "토마스농장"},
+            "offers": {
+                "@type": "Offer",
+                "url": PRODUCT_BASE + p["id"],
+                "price": p["price"],
+                "priceCurrency": "KRW",
+                "availability": "https://schema.org/OutOfStock" if p["sold"] else "https://schema.org/InStock",
+                "seller": {"@id": SITE + "/#organization"},
+            },
+        }
+        if p.get("rating"):
+            d["aggregateRating"] = {
+                "@type": "AggregateRating",
+                "ratingValue": p["rating"],
+                "reviewCount": p["reviews"],
+                "bestRating": "5",
+            }
+        product_ld.append(d)
+
+    itemlist = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "토마스농장 스마트스토어 상품",
+        "numberOfItems": len(PRODUCTS),
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "item": {"@id": SITE + "/store/#product-" + p["id"]}}
+            for i, p in enumerate(PRODUCTS)
+        ],
+    }
+
+    ld = [
         ORG,
-        {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": "토마스농장 공식 채널",
-            "itemListElement": [
-                {
-                    "@type": "ListItem",
-                    "position": i + 1,
-                    "item": {"@type": "WebSite", "name": name, "url": url},
-                }
-                for i, (icon, name, desc_, url, handle) in enumerate(channels)
-            ],
-        },
-        breadcrumb_ld(prefix, "스토어·채널", "/store/"),
+        webpage(path, title, desc, "assets/store-hwante.jpg"),
+        *product_ld,
+        itemlist,
+        faq_ld(FAQ_STORE),
+        breadcrumb_ld("스토어·상품", path),
     ]
-    return head(title, desc, canon, jsonld, depth=1), header(prefix, "store"), body
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/og-image.jpg", 1), header("../", "store"), body
 
 
 # ================================================================ CONTACT
 def build_contact():
-    prefix = "../"
-    title = "오시는 길·문의 | 토마스농장 — 경남 사천시 용현면 통양1길 221-67"
-    desc = "토마스농장 오시는 길과 문의 안내. 주소 경상남도 사천시 용현면 통양1길 221-67, 운영시간 매일 09:00~18:00(사전 예약제), 전화 010-4234-5145, 이메일 sukmaria@naver.com, 네이버 톡톡 상담. 자주 묻는 질문 수록."
-    canon = SITE + "/contact/"
-
-    naver_map = "https://map.naver.com/p/search/" + "%ED%86%A0%EB%A7%88%EC%8A%A4%EB%86%8D%EC%9E%A5"
-    kakao_map = "https://map.kakao.com/link/search/" + "%ED%86%A0%EB%A7%88%EC%8A%A4%EB%86%8D%EC%9E%A5"
+    title = "토마스농장 오시는 길·예약 문의 | 사천 용현 통양1길 221-67"
+    desc = "토마스농장 오시는 길과 예약 문의. 주소 경상남도 사천시 용현면 통양1길 221-67, 운영시간 매일 09:00~18:00(사전 예약제), 전화 010-4234-5145, 이메일 sukmaria@naver.com. 네이버지도·카카오맵 길찾기와 자주 묻는 질문."
+    path = "/contact/"
 
     body = f"""<main id="main">
   <section class="page-hero">
     <div class="wrap">
-{breadcrumb(prefix, '오시는 길·문의')}
+{breadcrumb('오시는 길')}
       <p class="eyebrow">CONTACT &amp; DIRECTIONS</p>
       <h1>사천 용현, 토마스농장으로 오시는 길</h1>
       <p class="lead">경상남도 사천시 용현면 통양1길 221-67. 체험과 치유 프로그램은 사전 예약제로 운영되니, 방문 전에 날짜와 인원을 알려 주세요.</p>
@@ -1368,15 +1584,17 @@ def build_contact():
     </div>
   </section>
 
-  <figure class="photo-band">
-    <img src="../assets/farm-strip.jpg" width="1800" height="1012" alt="논 사이로 난 농로와 토마스농장의 비닐하우스 — 위에서 본 농장 주변 풍경" loading="lazy" decoding="async">
-    <figcaption>논 사이로 난 길을 따라 오시면 토마스농장이 나옵니다</figcaption>
-  </figure>
+{quickbar([
+    ("pin", "주소", "경남 사천시 용현면 통양1길 221-67"),
+    ("clock", "운영", "매일 09:00~18:00 · 사전 예약제"),
+    ("phone", "전화", "010-4234-5145"),
+    ("calendar", "예약", "스마트스토어 결제 후 날짜·인원 협의"),
+])}
 
   <section class="section">
     <div class="wrap contact-grid">
       <div class="info-card">
-        <h2 style="font-size:1.45rem;margin-bottom:18px;">연락처와 운영 안내</h2>
+        <h2>연락처와 운영 안내</h2>
         <ul class="info-list">
           <li>
             <span class="ico" aria-hidden="true">{ico('pin')}</span>
@@ -1418,30 +1636,18 @@ def build_contact():
 
       <div>
         <div class="map-panel">
-          <svg class="map-bg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="600" height="420" fill="#EEF2E7"/>
-            <path d="M-20 300C80 250 150 290 220 265 300 236 350 268 430 240 500 216 560 240 620 214V420H-20Z" fill="#DDE8D8"/>
-            <path d="M-20 150C70 120 130 150 200 128 280 104 330 132 410 110 480 92 550 112 620 92" fill="none" stroke="#C9D8C9" stroke-width="26"/>
-            <path d="M90 -20V440" stroke="#fff" stroke-width="16"/>
-            <path d="M420 -20V440" stroke="#fff" stroke-width="12"/>
-            <path d="M-20 340H620" stroke="#fff" stroke-width="10"/>
-            <circle cx="120" cy="120" r="26" fill="#CFDEC9"/>
-            <circle cx="500" cy="330" r="34" fill="#CFDEC9"/>
-            <circle cx="300" cy="200" r="18" fill="#CFDEC9"/>
-            <path d="M180 60h70v46h-70zM470 120h80v60h-80zM60 240h64v54H60z" fill="#E4EADB" stroke="#CBD9C6"/>
-          </svg>
-          <div class="map-pin" aria-hidden="true">
-            <span class="pin">{ico('pin')}</span>
-            <span class="label">토마스농장</span>
-          </div>
+          <iframe class="map-embed" src="{OSM_EMBED}" title="토마스농장 위치 지도 (OpenStreetMap)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           <div class="map-actions">
-            <a class="btn btn-primary" href="{naver_map}" target="_blank" rel="noopener">{ico('pin')}네이버지도</a>
-            <a class="btn btn-ghost" style="background:#fff;" href="{kakao_map}" target="_blank" rel="noopener">{ico('pin')}카카오맵</a>
+            <a class="btn btn-primary" href="{NAVER_MAP}" target="_blank" rel="noopener">{ico('pin')}네이버지도 길찾기</a>
+            <a class="btn btn-ghost" href="{KAKAO_MAP}" target="_blank" rel="noopener">{ico('pin')}카카오맵</a>
           </div>
         </div>
         <div class="note" style="margin-top:18px;">
           {ico('info')}
-          <span>지도는 검색 링크로 연결됩니다. 길 안내는 네이버지도·카카오맵에서 ‘토마스농장’ 또는 ‘{ADDR}’로 검색해 주세요.</span>
+          <span>지도는 OpenStreetMap 기준입니다. 실제 길 안내는 네이버지도·카카오맵에서 ‘토마스농장’ 또는 ‘{ADDR}’로 검색해 주세요.</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-ghost" href="{GOOGLE_MAP}" target="_blank" rel="noopener">{ico('globe')}구글지도에서 보기</a>
         </div>
       </div>
     </div>
@@ -1449,55 +1655,62 @@ def build_contact():
 
   <section class="section section--cream">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">FAQ</p>
-        <h2>자주 묻는 질문</h2>
-        <p>방문 전에 자주 확인하시는 내용을 모았습니다.</p>
+      <div class="section-head">
+        <p class="eyebrow">GROUP BOOKING</p>
+        <h2>단체·학교 예약은 이렇게 문의하세요</h2>
+        <p>아래 내용을 알려 주시면 일정과 프로그램을 맞춰 안내해 드립니다.</p>
       </div>
-{faq_html(FAQ_ALL)}
+      <div class="info-grid">
+        <div class="mini-card">
+          <span class="mini-num">1</span>
+          <h3>방문 날짜와 시간</h3>
+          <p>희망하시는 날짜와 도착 시간을 알려 주세요. 운영 시간은 매일 09:00~18:00입니다.</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-num">2</span>
+          <h3>인원과 대상</h3>
+          <p>인원과 연령(유아·초등·성인·어르신), 단체 성격(학교·기관·복지·장애인 단체)을 알려 주세요.</p>
+        </div>
+        <div class="mini-card">
+          <span class="mini-num">3</span>
+          <h3>원하는 프로그램</h3>
+          <p>곤충체험, 사육상자·허브화분 만들기, 생태텃밭, 들이좋아 치유힐링 중에서 고르시면 됩니다.</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡으로 단체 문의</a>
+        <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <a class="btn btn-ghost" href="../programs/index.html">프로그램·가격 보기 {ico('arrow')}</a>
+      </div>
     </div>
   </section>
 
   <section class="section section--white">
     <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow">BEFORE YOU VISIT</p>
-        <h2>방문 전 확인 사항</h2>
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+        <p>방문 전에 자주 확인하시는 내용을 모았습니다.</p>
       </div>
-      <div class="grid grid-3">
-        <div class="card" style="box-shadow:none;">
-          <span class="card-icon">{ico('check')}</span>
-          <h3>사전 예약</h3>
-          <p>체험과 치유 프로그램은 예약 후 방문해 주세요. 당일 방문은 일정에 따라 어려울 수 있습니다.</p>
-        </div>
-        <div class="card" style="box-shadow:none;">
-          <span class="card-icon">{ico('users')}</span>
-          <h3>단체 상담</h3>
-          <p>학교·기관·장애인 단체는 인원과 일정을 알려 주시면 맞춤으로 협의해 드립니다.</p>
-        </div>
-        <div class="card" style="box-shadow:none;">
-          <span class="card-icon">{ico('heart')}</span>
-          <h3>편한 복장</h3>
-          <p>흙과 물을 만지는 체험이 있으니 편한 복장과 신발을 준비해 주세요.</p>
-        </div>
-      </div>
+{faq_html(FAQ_CONTACT)}
     </div>
   </section>
 </main>
 
 {CTA}"""
 
-    jsonld = [
+    ld = [
         ORG,
-        faq_ld(FAQ_ALL),
-        breadcrumb_ld(prefix, "오시는 길·문의", "/contact/"),
+        webpage(path, title, desc, "assets/farmhouse.jpg"),
+        faq_ld(FAQ_CONTACT),
+        breadcrumb_ld("오시는 길", path),
     ]
-    return head(title, desc, canon, jsonld, depth=1), header(prefix, "contact"), body
+    return title, desc, path, ld, head(title, desc, path, ld, "assets/farmhouse.jpg", 1), header("../", "contact"), body
 
 
 # ================================================================ write
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1E4D3B"/>
+  <rect width="64" height="64" rx="16" fill="#1E4535"/>
   <g fill="none" stroke="#F0E3CB" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
     <path d="M32 52V30"/>
     <path d="M32 34c0-9-7-13-15-13 0 9 7 13 15 13z"/>
@@ -1515,12 +1728,6 @@ SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>{site}/about/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>{site}/programs/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
@@ -1529,8 +1736,14 @@ SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
   <url>
     <loc>{site}/store/</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{site}/about/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>{site}/contact/</loc>
@@ -1553,7 +1766,7 @@ def write(path, content):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
         f.write(content)
-    print("wrote", os.path.relpath(full, os.path.dirname(ROOT)), len(content))
+    print("wrote", os.path.relpath(full, ROOT), len(content))
 
 
 def main():
@@ -1564,10 +1777,10 @@ def main():
         "store/index.html": build_store(),
         "contact/index.html": build_contact(),
     }
-    for path, (head_html, header_html, body_html) in pages.items():
+    for path, (title, desc, urlpath, ld, head_html, header_html, body_html) in pages.items():
         depth = path.count("/")
         prefix = "../" * depth
-        html = head_html + header_html + body_html.replace("__P__", prefix) + FOOTER.replace("__P__", prefix)
+        html = head_html + header_html + body_html + footer(prefix)
         write(path, html)
     write("assets/favicon.svg", FAVICON)
     write("sitemap.xml", SITEMAP)
