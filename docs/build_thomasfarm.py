@@ -1495,7 +1495,7 @@ def build_store():
     ("info", "품절", "고소애환·천년초·단백쌀국수·조영손박사환"),
 ])}
 
-  <section class="section">
+  <section class="section section--tight-bottom">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">EXPERIENCE</p>
@@ -1506,7 +1506,7 @@ def build_store():
     </div>
   </section>
 
-  <section class="section section--cream">
+  <section class="section section--cream section--tight-top">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">FOOD</p>
