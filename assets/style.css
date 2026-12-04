@@ -487,7 +487,8 @@ strong {
   margin-top: 24px;
   font-size: 1.02rem;
   line-height: 1.85;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.32);
 }
 
 .hero-actions {
@@ -662,7 +663,12 @@ strong {
   margin-top: 18px;
   font-size: 1rem;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.32);
+}
+
+.page-hero .breadcrumb [aria-current="page"] {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .page-hero-meta {
@@ -1173,21 +1179,34 @@ h3 {
   font-weight: 600;
 }
 
+.pcard-price {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+.pcard-price strong {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .pc-award {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 12px;
-  padding: 5px 9px;
-  border: 1px solid rgba(154, 123, 69, 0.4);
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
   color: var(--gold);
-  font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
 }
 
 .pc-award svg {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
 }
 
 .pcard-foot {
@@ -1201,7 +1220,7 @@ h3 {
 }
 
 .pcard-body > .pc-award {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .pcard-num {
@@ -2698,6 +2717,10 @@ tr.is-sold th a {
 
 .pd-related a:hover {
   background: var(--stone);
+}
+
+.pd-related a:last-child {
+  grid-column: 1 / -1;
 }
 
 .pd-related svg {
