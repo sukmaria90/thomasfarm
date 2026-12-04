@@ -325,7 +325,7 @@ CAROUSEL_JS = """<script>
   var dots = Array.prototype.slice.call(root.querySelectorAll('.pd-dot'));
   var prev = root.querySelector('.pd-arrow--prev');
   var next = root.querySelector('.pd-arrow--next');
-  var cap = document.querySelector('[data-caption]');
+  var cap = document.querySelector('.pd-caption');
   var cur = 0;
   function width() { return track.clientWidth || 1; }
   function sync() {
