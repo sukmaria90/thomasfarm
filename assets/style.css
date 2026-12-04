@@ -10,21 +10,28 @@
 
 :root {
   --paper: #ffffff;
-  --stone: #f6f6f2;
-  --stone-2: #efefe8;
-  --ink: #1c1f1d;
-  --ink-soft: #3b403d;
-  --muted: #6f746e;
-  --olive: #3e563c;
-  --olive-deep: #2c3d2b;
-  --gold: #9a7b45;
-  --gold-soft: #c3ab7c;
-  --line: rgba(28, 31, 29, 0.12);
-  --line-soft: rgba(28, 31, 29, 0.07);
-  --line-strong: rgba(28, 31, 29, 0.26);
-  --cream: #f4f1e9;
+  --bg: #f4f6ef;
+  --tone-sage: #e9f0e2;
+  --tone-sand: #efe6d6;
+  --tone-offwhite: #fafbf7;
+  --stone: #e4ebda;
+  --stone-2: #dbe4d2;
+  --ink: #1f2a20;
+  --ink-soft: #39423a;
+  --muted: #667166;
+  --olive: #3a5a40;
+  --olive-deep: #2c4433;
+  --gold: #b56734;
+  --gold-soft: #d29a6f;
+  --line: rgba(58, 90, 64, 0.14);
+  --line-soft: rgba(58, 90, 64, 0.09);
+  --line-strong: rgba(58, 90, 64, 0.28);
+  --cream: #eef1e7;
+  --shadow-card: 0 8px 24px rgba(28, 36, 26, 0.08);
+  --shadow-soft: 0 4px 14px rgba(28, 36, 26, 0.06);
   --max: 1200px;
-  --r: 3px;
+  --r: 4px;
+  --r-card: 14px;
   --serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Batang", serif;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", system-ui, sans-serif;
@@ -48,7 +55,7 @@ body {
   font-size: 17px;
   line-height: 1.78;
   color: var(--ink-soft);
-  background: var(--paper);
+  background: var(--bg);
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
@@ -142,14 +149,14 @@ strong {
   justify-content: center;
   gap: 10px;
   padding: 15px 28px;
-  border-radius: 2px;
+  border-radius: 8px;
   font-family: var(--font);
   font-weight: 600;
   font-size: 0.97rem;
   letter-spacing: 0.01em;
   line-height: 1.25;
   border: 1px solid transparent;
-  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
   cursor: pointer;
   text-align: center;
 }
@@ -164,17 +171,20 @@ strong {
   background: var(--olive);
   color: #fff;
   border-color: var(--olive);
+  box-shadow: 0 6px 16px rgba(58, 90, 64, 0.24);
 }
 
 .btn-primary:hover {
   background: var(--olive-deep);
   border-color: var(--olive-deep);
+  box-shadow: 0 8px 20px rgba(58, 90, 64, 0.28);
+  transform: translateY(-1px);
 }
 
 .btn-ghost {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.72);
   color: var(--ink);
-  border-color: rgba(28, 31, 29, 0.24);
+  border-color: var(--line-strong);
 }
 
 .btn-ghost:hover {
@@ -184,14 +194,17 @@ strong {
 }
 
 .btn-gold {
-  background: #7e6335;
+  background: var(--gold);
   color: #fff;
-  border-color: #7e6335;
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(181, 103, 52, 0.24);
 }
 
 .btn-gold:hover {
-  background: #6b5329;
-  border-color: #6b5329;
+  background: #9c5527;
+  border-color: #9c5527;
+  box-shadow: 0 8px 20px rgba(181, 103, 52, 0.3);
+  transform: translateY(-1px);
 }
 
 .btn-on-dark {
@@ -239,8 +252,8 @@ strong {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: saturate(180%) blur(8px);
+  background: rgba(250, 251, 248, 0.92);
+  backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -422,7 +435,7 @@ strong {
 /* ---------- home hero (text block + wide photo, no overlay) ---------- */
 .hero {
   position: relative;
-  background: var(--paper);
+  background: linear-gradient(180deg, #f8faf4 0%, #e9f0e2 100%);
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -600,7 +613,7 @@ strong {
 /* ---------- sub page hero (text block + wide photo, no overlay) ---------- */
 .page-hero {
   position: relative;
-  background: var(--paper);
+  background: linear-gradient(180deg, #f8faf4 0%, #e9f0e2 100%);
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -744,6 +757,7 @@ strong {
 .quickbar {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(28, 36, 26, 0.04);
 }
 
 .quick-grid {
@@ -826,21 +840,26 @@ strong {
 /* ---------- sections ---------- */
 .section {
   padding: 52px 0;
+  background: var(--tone-sage);
 }
 
 .section--white {
-  background: var(--paper);
+  background: var(--tone-offwhite);
+}
+
+.section--white + .section--white {
+  border-top: 1px solid var(--line);
 }
 
 .section--cream {
-  background: var(--stone);
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
+  background: var(--tone-sand);
+  border-top: 1px solid rgba(181, 103, 52, 0.1);
+  border-bottom: 1px solid rgba(181, 103, 52, 0.1);
 }
 
 .section--forest {
-  background: var(--ink);
-  color: rgba(244, 241, 233, 0.78);
+  background: linear-gradient(180deg, #2b4030 0%, #22331f 100%);
+  color: rgba(238, 241, 231, 0.82);
 }
 
 .section--forest h2,
@@ -927,8 +946,10 @@ h3 {
   gap: 12px;
   padding: 18px 20px;
   border: 1px solid var(--line);
-  border-left: 2px solid var(--gold);
-  background: rgba(246, 246, 242, 0.6);
+  border-left: 3px solid var(--gold);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow-soft);
   font-size: 0.86rem;
   line-height: 1.72;
   color: var(--muted);
@@ -1031,6 +1052,8 @@ h3 {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
 }
 
 .photo-card figcaption {
@@ -1081,13 +1104,17 @@ h3 {
   display: flex;
   flex-direction: column;
   background: var(--paper);
-  border: 1px solid rgba(28, 31, 29, 0.22);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .pcard:hover {
-  border-color: rgba(28, 31, 29, 0.42);
-  box-shadow: 0 8px 22px rgba(28, 31, 29, 0.08);
+  border-color: var(--line-strong);
+  box-shadow: 0 14px 32px rgba(28, 36, 26, 0.12);
+  transform: translateY(-2px);
 }
 
 .pcard-media {
@@ -1376,14 +1403,17 @@ tr.is-sold th a {
   display: flex;
   flex-direction: column;
   background: var(--paper);
-  border: 1px solid rgba(28, 31, 29, 0.22);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
   padding: 14px 14px 0;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .product-card:hover {
-  border-color: rgba(28, 31, 29, 0.42);
-  box-shadow: 0 8px 22px rgba(28, 31, 29, 0.08);
+  border-color: var(--line-strong);
+  box-shadow: 0 14px 32px rgba(28, 36, 26, 0.12);
+  transform: translateY(-2px);
 }
 
 .product-media {
@@ -1391,6 +1421,7 @@ tr.is-sold th a {
   display: block;
   overflow: hidden;
   border: 0;
+  border-radius: 10px;
   background: var(--stone-2);
 }
 
@@ -1793,9 +1824,11 @@ tr.is-sold th a {
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   gap: 48px;
   align-items: center;
-  padding: 56px 56px;
-  background: var(--ink);
-  color: rgba(244, 241, 233, 0.8);
+  padding: 52px 52px;
+  background: linear-gradient(135deg, #22301f 0%, #2f4630 100%);
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(26, 38, 26, 0.22);
+  color: rgba(238, 241, 231, 0.82);
 }
 
 .cta-band .eyebrow {
@@ -1853,8 +1886,10 @@ tr.is-sold th a {
 
 .profile-card {
   padding: 32px 28px;
-  background: var(--stone);
+  background: var(--paper);
   border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
   position: sticky;
   top: 104px;
 }
@@ -2056,16 +2091,15 @@ tr.is-sold th a {
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  gap: 18px;
 }
 
 .audience {
   padding: 30px 26px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
   background: var(--paper);
+  box-shadow: var(--shadow-soft);
 }
 
 .audience .ico {
@@ -2095,8 +2129,7 @@ tr.is-sold th a {
 .channel-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  gap: 14px;
 }
 
 .channel {
@@ -2104,10 +2137,11 @@ tr.is-sold th a {
   align-items: center;
   gap: 16px;
   padding: 22px 22px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--paper);
-  transition: background 0.2s;
+  box-shadow: var(--shadow-soft);
+  transition: background 0.2s, box-shadow 0.2s;
 }
 
 .channel:hover {
