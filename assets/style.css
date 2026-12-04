@@ -3948,3 +3948,24 @@ table.spec a {
     margin-top: 8px;
   }
 }
+
+/* 슬라이더 점 — 밝은 사진 위에서도 보이도록 어두운 알약 배경 */
+.pd-dots {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: rgba(20, 25, 22, 0.32);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.pd-dot {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: none;
+}
+
+.pd-dot.is-active {
+  background: #fbf6ec;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
