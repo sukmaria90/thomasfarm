@@ -315,6 +315,54 @@ def won(n):
     return f"{n:,}"
 
 
+# 상품 상세 사진 슬라이더 — 좌우 버튼·점·스와이프·키보드
+CAROUSEL_JS = """<script>
+(function () {
+  var root = document.querySelector('[data-carousel]');
+  if (!root) return;
+  var track = root.querySelector('.pd-track');
+  var slides = Array.prototype.slice.call(track.children);
+  var dots = Array.prototype.slice.call(root.querySelectorAll('.pd-dot'));
+  var prev = root.querySelector('.pd-arrow--prev');
+  var next = root.querySelector('.pd-arrow--next');
+  var cap = document.querySelector('[data-caption]');
+  var cur = 0;
+  function width() { return track.clientWidth || 1; }
+  function sync() {
+    dots.forEach(function (d, n) {
+      d.classList.toggle('is-active', n === cur);
+      if (n === cur) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+    });
+    if (prev) { prev.disabled = cur === 0; }
+    if (next) { next.disabled = cur === slides.length - 1; }
+    if (cap) { cap.textContent = slides[cur].getAttribute('data-caption') || ''; }
+  }
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: cur * width(), behavior: 'smooth' });
+    sync();
+  }
+  var t;
+  track.addEventListener('scroll', function () {
+    window.clearTimeout(t);
+    t = window.setTimeout(function () {
+      var i = Math.round(track.scrollLeft / width());
+      if (i !== cur) { cur = i; sync(); }
+    }, 90);
+  }, { passive: true });
+  dots.forEach(function (d, n) { d.addEventListener('click', function () { go(n); }); });
+  if (prev) { prev.addEventListener('click', function () { go(cur - 1); }); }
+  if (next) { next.addEventListener('click', function () { go(cur + 1); }); }
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  window.addEventListener('resize', function () { track.scrollLeft = cur * width(); });
+  sync();
+})();
+</script>"""
+
+
 # ---------------------------------------------------------------- layout
 def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
     canon = SITE + path
@@ -339,7 +387,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{prefix}assets/og-image.jpg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=4">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=5">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -758,13 +806,15 @@ def product_card(p, prefix="", compact=False):
         price_html = f'<p class="price"><strong>{won(p["price"])}</strong><span>원</span></p>'
 
     slug = DETAILS.get(p["id"], {}).get("slug") if not p.get("sold") else None
+    open_html = ""
     if slug:
         detail = detail_href(prefix, slug)
         media_link = f'href="{detail}" aria-label="{p["name"]} — 상세 페이지 보기"'
         title_link = f'href="{detail}"'
+        open_html = '<span class="product-open">상세설명 보기 <span aria-hidden="true">&#8594;</span></span>'
         foot_actions = (
             f'<div class="product-actions">'
-            f'<a class="product-detail" href="{detail}">상세 보기</a>'
+            f'<a class="product-detail" href="{detail}">상세설명 보기 <span aria-hidden="true">&#8594;</span></a>'
             f'<a class="product-buy" href="{url}" target="_blank" rel="noopener">{p["cta"]} <span aria-hidden="true">&#8599;</span></a>'
             f'</div>'
         )
@@ -773,10 +823,11 @@ def product_card(p, prefix="", compact=False):
         title_link = f'href="{url}" target="_blank" rel="noopener"'
         foot_actions = f'<a class="product-buy" href="{url}" target="_blank" rel="noopener">{p["cta"]} <span aria-hidden="true">&#8599;</span></a>'
 
-    return f"""        <article class="product-card{' is-sold' if p.get('sold') else ''}">
+    return f"""        <article class="product-card{' is-sold' if p.get('sold') else ''}{' has-detail' if slug else ''}">
           <a class="product-media" {media_link}>
             <img src="{prefix}assets/{p['img']}" width="640" height="640" alt="{p['name']} — {p['spec']}" loading="lazy" decoding="async">
             {badge_html}
+            {open_html}
           </a>
           <div class="product-body">
             <p class="product-cat">{p['spec']}</p>
@@ -2097,6 +2148,95 @@ DETAILS = {
 }
 
 
+# 상세 페이지 사진 — 2026-12-04 네이버 스마트스토어 상세설명에서 확인해 선별한 실사
+PHOTOS = {
+    "healing-program": {
+        "spec_line": "2시간 · 5명 이상 단체 · 1인 40,000원",
+        "gallery": [
+            ("detail-healing-program-1.jpg", 860, 860, "식탁 위에 가지런히 놓인 싱잉볼 — 들이좋아 치유힐링 프로그램의 싱잉볼테라피", "싱잉볼의 울림에 몸을 맡기는 싱잉볼테라피"),
+            ("detail-healing-program-2.jpg", 860, 860, "손등 위에 굼벵이를 올려 놓고 호흡하는 곤충치유 체험", "곤충을 손 위에 올려 보고 감각을 깨우는 곤충치유"),
+            ("detail-healing-program-3.jpg", 860, 645, "강의실에서 들이좋아 치유힐링 프로그램 이야기를 듣는 어르신들", "대상과 계절에 맞춰 골라 진행하는 2시간 프로그램"),
+        ],
+        "body": [
+            ("detail-healing-program-4.jpg", 860, 387, "싱잉볼을 앞에 두고 촬영한 들이좋아 치유힐링 프로그램 참가자들", "복지·요양 단체와 함께하는 치유힐링"),
+            ("detail-healing-program-5.jpg", 860, 387, "논과 들을 따라 놓인 산책로를 걷는 들멍·어싱 시간", "들멍·논멍으로 천천히 걷는 생태농장 누리기"),
+        ],
+    },
+    "eco-education-1": {
+        "spec_line": "2시간 · 5명 이상 단체 · 1인 20,000원",
+        "gallery": [
+            ("detail-eco-education-1-1.jpg", 860, 774, "아이들이 참나무 발효톱밥을 채워 곤충 유충 사육상자를 만드는 생태전환교육 1", "발효톱밥과 먹이를 채우는 유충 사육상자 만들기"),
+            ("detail-eco-education-1-2.jpg", 860, 645, "유충 사육상자 안에서 장수풍뎅이 유충을 확인하는 모습", "장수풍뎅이·넓적사슴벌레 유충을 집으로 가져갑니다"),
+            ("detail-eco-education-1-3.jpg", 860, 645, "생태퇴비장 앞에서 곤충과 흙을 살펴보는 생태농장 탐방", "곤충생태사육장과 생태퇴비장을 둘러보는 탐방"),
+        ],
+        "body": [
+            ("detail-eco-education-1-4.jpg", 860, 860, "텃밭에 물을 주는 아이들의 단에 물주기 체험", "단에 물주기와 곤충채집, 모래놀이까지 이어집니다"),
+            ("detail-eco-education-1-5.jpg", 860, 644, "토마스 기차를 타고 농장을 도는 아이들", "체험 뒤에는 토마스 기차를 타고 잠시 쉬어 갑니다"),
+        ],
+    },
+    "eco-education-2": {
+        "spec_line": "2시간 · 5명 이상 단체 · 1인 20,000원",
+        "gallery": [
+            ("detail-eco-education-2-1.jpg", 860, 860, "굼벵이 분변토로 만든 반려화분에 이름표를 꽂은 허브 화분", "굼벵이 분변토에 심은 나만의 반려화분"),
+            ("detail-eco-education-2-2.jpg", 860, 645, "강의실에서 굼벵이 분변토 반려화분을 만드는 원예체험 수업", "2023년 농촌진흥청 경진대회 최우수상 프로그램"),
+            ("detail-eco-education-2-3.jpg", 860, 483, "야외 생태곤충사육장을 탐방하는 아이들과 학부모", "야외 생태곤충사육장 탐방"),
+        ],
+        "body": [
+            ("detail-eco-education-2-4.jpg", 860, 483, "모래놀이로 흙과 친해지는 생태농장 즐기기", "모래놀이와 농막 즐기기로 이어지는 시간"),
+            ("detail-eco-education-2-5.jpg", 860, 483, "체험 농장 사이 길을 걷는 아이들", "심는 식물은 계절에 따라 달라집니다"),
+        ],
+    },
+    "eco-education-3": {
+        "spec_line": "2시간 · 5명 이상 단체 · 1인 40,000원",
+        "gallery": [
+            ("detail-eco-education-3-1.jpg", 860, 860, "장수풍뎅이 성충 사육상자 완성품 — 통나무와 흙, 곤충이 들어 있다", "성충이 살 사육상자를 직접 꾸며 완성합니다"),
+            ("detail-eco-education-3-2.jpg", 860, 860, "성충 사육상자 만들기 키트 구성 — 사육통, 발효톱밥, 먹이, 장수풍뎅이", "사육통과 발효톱밥, 먹이가 함께 준비됩니다"),
+            ("detail-eco-education-3-3.jpg", 699, 699, "장갑을 끼고 사육상자에 발효톱밥을 채우는 성충 사육상자 만들기", "계절에 따라 장수풍뎅이·넓적사슴벌레로 만듭니다"),
+        ],
+        "body": [
+            ("detail-eco-education-3-4.jpg", 860, 483, "생태농장 길을 따라 걸으며 곤충을 관찰하는 아이들", "생태농장 탐방에서 곤충을 찾아봅니다"),
+            ("detail-eco-education-3-5.jpg", 860, 645, "강의실에서 곤충 한살이를 배우는 생태전환교육 3 수업", "알에서 성충까지 한살이를 이야기로 풀어 봅니다"),
+        ],
+    },
+    "hwan-gift-set": {
+        "spec_line": "2g × 30포 × 3통 · 무료배송",
+        "gallery": [
+            ("detail-hwan-gift-set-1.jpg", 860, 587, "굼벵이환 선물세트 2g×30포 3통 구성 — 노란 박스 세 통과 스틱환, 토마스농장", "2g×30포 3통을 선물 포장으로 묶은 세트"),
+            ("detail-hwan-gift-set-2.jpg", 860, 860, "국산 꽃벵이환 알갱이를 담은 사발", "국내산 꽃벵이 95%로 만든 환 알갱이"),
+            ("detail-hwan-gift-set-3.jpg", 860, 687, "사천시농산물종합가공센터 앞에서 굼벵이환 제품을 든 토마스농장 대표 부부", "사천시농산물종합가공센터에서 만드는 '깐깐한농부'"),
+        ],
+        "body": [
+            ("detail-hwan-gift-set-4.jpg", 860, 484, "참나무 발효톱밥 사육장에서 굼벵이를 기르는 토마스농장 농장주", "참나무 발효톱밥과 제철 과일로 기르는 국산 꽃벵이"),
+            ("detail-hwan-gift-set-5.jpg", 860, 706, "위생복을 입고 굼벵이환 제품을 확인하는 가공센터 작업자", "저온 건조 후 3통을 지퍼백에 개별 밀봉해 보냅니다"),
+        ],
+    },
+    "hwan-1box": {
+        "spec_line": "2g × 30포 1통 · 무료배송",
+        "gallery": [
+            ("detail-hwan-1box-1.jpg", 860, 494, "굼벵이환 1통 2g×30포 구성 — 노란 박스와 스틱환, 토마스농장", "2g×30포 한 통, 처음 시작하기 좋은 구성"),
+            ("detail-hwan-1box-2.jpg", 860, 860, "굼벵이환 스틱 2g 포장 두 개", "한 포씩 뜯어 먹는 2g 스틱 포장"),
+            ("detail-hwan-1box-3.jpg", 860, 573, "굼벵이환 1통과 찻잔을 함께 놓은 제품 사진", "물과 함께 하루 1~2회, 1회 1포"),
+        ],
+        "body": [
+            ("detail-hwan-1box-4.jpg", 860, 484, "사발에 담긴 꽃벵이환 알갱이와 제품 스틱", "국내산 흰점박이꽃무지유충 95%에 찹쌀풀 5%"),
+            ("detail-hwan-1box-5.jpg", 860, 484, "참나무 발효톱밥 사육장에서 굼벵이를 기르는 토마스농장", "원료가 되는 꽃벵이는 토마스농장이 직접 기릅니다"),
+        ],
+    },
+    "dried-gunjaengi-100g": {
+        "spec_line": "33g × 3통 (100g) · 무료배송",
+        "gallery": [
+            ("detail-dried-gunjaengi-100g-1.jpg", 860, 776, "건조 굼벵이를 담은 그릇과 '토마스 굼벵이' 병을 나무 도마에 놓은 모습", "굼벵이 100%를 저온 순환 건조한 '토마스 굼벵이'"),
+            ("detail-dried-gunjaengi-100g-2.jpg", 860, 860, "갈아 놓은 굼벵이 가루와 건조 굼벵이, 제품 병", "믹서로 갈아 물·요거트·죽에 넣어 먹을 수 있습니다"),
+            ("detail-dried-gunjaengi-100g-3.jpg", 649, 404, "바삭하게 건조된 국산 굼벵이 알맹이", "새우보다 고소한 풍미와 바삭한 식감"),
+        ],
+        "body": [
+            ("detail-dried-gunjaengi-100g-4.jpg", 773, 516, "위생복을 입고 건조 굼벵이를 살피는 토마스농장 대표 부부", "출고 전 중량과 상태를 한 번 더 검수합니다"),
+            ("detail-dried-gunjaengi-100g-5.jpg", 860, 483, "사육 선반에서 굼벵이 사육통을 살피는 모습", "가공 전 4일 절식하고 씻어서 건조합니다"),
+        ],
+    },
+}
+
+
 def detail_href(prefix, slug):
     """스토어 목록(prefix '../')과 홈(prefix '')에서 상세 페이지 상대 경로."""
     return ("./" + slug + "/") if prefix == "../" else ("store/" + slug + "/")
@@ -2187,29 +2327,68 @@ def build_product_page(p):
     cta_lead = "체험을 예약하시려면" if is_prog else "구매하시려면"
     cta_unit = "결제 후 전화로 날짜와 프로그램을 확정합니다." if is_prog else "가격·재고·배송비는 스마트스토어 상품 페이지가 기준입니다."
 
+    photos = PHOTOS[slug]
+    slides = "\n".join(
+        f"""          <figure class="pd-slide" data-caption="{cap}">
+            <img src="../../assets/{img}" width="{w}" height="{h}" alt="{alt}" loading="{'eager' if i == 0 else 'lazy'}"{' fetchpriority="high"' if i == 0 else ''} decoding="async">
+          </figure>"""
+        for i, (img, w, h, alt, cap) in enumerate(photos["gallery"])
+    )
+    dots = "\n".join(
+        '            <button class="pd-dot{cls}" type="button" aria-label="{n}번 사진"{cur}></button>'.format(
+            cls=" is-active" if i == 0 else "",
+            n=i + 1,
+            cur=' aria-current="true"' if i == 0 else "",
+        )
+        for i in range(len(photos["gallery"]))
+    )
+    first_caption = photos["gallery"][0][4]
+
+    body_figs = []
+    for img, w, h, alt, cap in photos["body"]:
+        body_figs.append(
+            f"""      <figure class="pd-figure">
+        <img src="../../assets/{img}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">
+        <figcaption>{cap}</figcaption>
+      </figure>"""
+        )
+    body_fig_intro = body_figs[0] if body_figs else ""
+    body_fig_steps = body_figs[1] if len(body_figs) > 1 else ""
+
     body = f"""<main id="main">
   <section class="pd-hero">
     <div class="wrap">
 {product_breadcrumb(p["name"])}
       <div class="pd-grid">
-        <figure class="pd-media">
-          <img src="../../assets/{p["img"]}" width="640" height="640" alt="{p["name"]} — {p["spec"]}" decoding="async">
-          {badge}
-        </figure>
+        <div class="pd-media-col">
+          <div class="pd-media pd-gallery" data-carousel aria-roledescription="캐러셀" aria-label="{p["name"]} 사진">
+            <div class="pd-track" tabindex="0" role="group" aria-label="사진 {len(photos["gallery"])}장 — 좌우로 넘겨 보세요">
+{slides}
+            </div>
+            {badge}
+            <button class="pd-arrow pd-arrow--prev" type="button" aria-label="이전 사진">{ico('chevron')}</button>
+            <button class="pd-arrow pd-arrow--next" type="button" aria-label="다음 사진">{ico('chevron')}</button>
+            <div class="pd-dots">
+{dots}
+            </div>
+          </div>
+          <p class="pd-caption" data-caption>{first_caption}</p>
+        </div>
         <div class="pd-info">
           <p class="eyebrow">{"EXPERIENCE" if is_prog else "THOMAS FARM STORE"}</p>
           <h1>{p["name"]}</h1>
           <p class="pd-answer">{d["answer"]}</p>
+          <p class="pd-spec-line">{photos["spec_line"]}</p>
 {price_block(p, big=True)}
+          <div class="pd-cta">
+            <a class="btn btn-primary btn-buy" href="{url}" target="_blank" rel="noopener">{ico('store')}네이버 스마트스토어에서 {buy_label} <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+          </div>
 {rating_html}
           <ul class="pd-points">
 {points}
           </ul>
-          <div class="pd-cta">
-            <a class="btn btn-primary" href="{url}" target="_blank" rel="noopener">{ico('store')}네이버 스마트스토어에서 {buy_label} <span aria-hidden="true">&#8599;</span></a>
-            <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
-          </div>
-          <p class="pd-note">{cta_lead} 아래 버튼으로 스마트스토어 상품 페이지가 열립니다. {cta_unit}</p>
+          <p class="pd-note">{cta_lead} 위 버튼을 눌러 스마트스토어 상품 페이지에서 진행해 주세요. {cta_unit}</p>
           <div class="pd-facts">
             {facts}
           </div>
@@ -2218,10 +2397,35 @@ def build_product_page(p):
     </div>
   </section>
 
-  <section class="section section--white">
+  <section class="section section--white" id="detail">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">AT A GLANCE</p>
+        <p class="eyebrow">{"ABOUT THE PROGRAM" if is_prog else "ABOUT THE PRODUCT"}</p>
+        <h2>{intro_h2}</h2>
+      </div>
+      <div class="prose" style="margin-top:20px;">
+{intro_html}
+      </div>
+{body_fig_intro}
+      <div class="section-head" style="margin-top:46px;">
+        <h2>{steps_h2}</h2>
+        <p>{steps_sub}</p>
+      </div>
+      <div class="pd-steps">
+{steps_html}
+      </div>
+      <div class="note" style="margin-top:22px;">
+        {ico('info')}
+        <span>{steps_note}</span>
+      </div>
+{body_fig_steps}
+    </div>
+  </section>
+
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">SPEC</p>
         <h2>한눈에 보는 상품 정보</h2>
         <p>2026년 12월 4일 네이버 스마트스토어 상품 페이지에서 확인한 내용입니다.</p>
       </div>
@@ -2236,30 +2440,7 @@ def build_product_page(p):
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">{"ABOUT THE PROGRAM" if is_prog else "ABOUT THE PRODUCT"}</p>
-        <h2>{intro_h2}</h2>
-      </div>
-      <div class="prose" style="margin-top:20px;">
-{intro_html}
-      </div>
-      <div class="section-head" style="margin-top:46px;">
-        <h2>{steps_h2}</h2>
-        <p>{steps_sub}</p>
-      </div>
-      <div class="pd-steps">
-{steps_html}
-      </div>
-      <div class="note" style="margin-top:22px;">
-        {ico('info')}
-        <span>{steps_note}</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--cream">
+  <section class="section section--white">
     <div class="wrap">
       <div class="pd-cols">
 {cols_html}
@@ -2306,6 +2487,8 @@ def build_product_page(p):
   </section>
 </main>"""
 
+    body += "\n" + CAROUSEL_JS
+
     product_ld = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -2313,7 +2496,7 @@ def build_product_page(p):
         "name": p["official"],
         "alternateName": p["name"],
         "description": d["answer"],
-        "image": [SITE + "/assets/" + p["img"]],
+        "image": [SITE + "/assets/" + ph[0] for ph in photos["gallery"]],
         "url": SITE + path,
         "brand": {"@type": "Brand", "name": "토마스농장"},
         "category": "체험 프로그램" if is_prog else "식품 > 건강식품",
