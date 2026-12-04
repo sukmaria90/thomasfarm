@@ -279,6 +279,16 @@ strong {
   height: 19px;
 }
 
+.brand-logo-link {
+  padding: 6px 0;
+}
+
+.brand-logo {
+  width: auto;
+  height: 64px;
+  max-width: 100%;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -299,6 +309,20 @@ strong {
   letter-spacing: 0.16em;
   color: var(--muted);
   text-transform: uppercase;
+}
+
+/* ---------- footer brand logo (white plate on charcoal) ---------- */
+.footer-logo-link {
+  display: inline-block;
+  padding: 15px 20px;
+  background: #ffffff;
+  border-radius: var(--r);
+  line-height: 0;
+}
+
+.footer-logo {
+  width: auto;
+  height: 46px;
 }
 
 .nav {
@@ -2177,6 +2201,15 @@ tr.is-sold th a {
   color: var(--muted);
 }
 
+.info-list .who {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.info-list .sub a {
+  border-bottom-color: var(--line);
+}
+
 .info-list a {
   border-bottom: 1px solid var(--line-strong);
 }
@@ -2837,6 +2870,9 @@ tr.is-sold th a {
   .brand-sub {
     display: none;
   }
+  .brand-logo {
+    height: 54px;
+  }
   .pd-grid {
     gap: 40px;
   }
@@ -2917,6 +2953,9 @@ tr.is-sold th a {
   }
   .nav {
     display: none;
+  }
+  .brand-logo {
+    height: 50px;
   }
   .nav-toggle {
     display: flex;
@@ -3149,6 +3188,15 @@ tr.is-sold th a {
 @media (max-width: 640px) {
   .wrap {
     padding: 0 20px;
+  }
+  .brand-logo {
+    height: 44px;
+  }
+  .footer-logo-link {
+    padding: 13px 16px;
+  }
+  .footer-logo {
+    height: 40px;
   }
   .pd-hero {
     padding: 16px 0 40px;
