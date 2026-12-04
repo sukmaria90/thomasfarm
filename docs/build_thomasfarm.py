@@ -11,7 +11,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)  # 저장소 루트
-SITE = "https://thomasfarm.pages.dev"  # 도메인 연결 시 이 값만 바꾸면 전체 반영
+SITE = "https://thomasfarm.kr"  # 도메인 연결 시 이 값만 바꾸면 전체 반영
 
 NAME = "토마스농장"
 TEL = "010-4234-5145"
