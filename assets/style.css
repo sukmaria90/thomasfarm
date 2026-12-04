@@ -1462,6 +1462,7 @@ tr.is-sold th a {
 }
 
 .pd-info > .product-badge {
+  align-self: flex-start;
   margin-bottom: 10px;
 }
 
@@ -2266,6 +2267,7 @@ tr.is-sold th a {
 
 .info-list a {
   border-bottom: 1px solid var(--line-strong);
+  white-space: nowrap;
 }
 
 .map-panel {
