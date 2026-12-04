@@ -1880,6 +1880,10 @@ tr.is-sold th a {
   border-top: 1px solid var(--line);
 }
 
+.team-creds {
+  margin-top: 0;
+}
+
 .credential-list li {
   padding: 10px 0;
   border-bottom: 1px solid var(--line-soft);
