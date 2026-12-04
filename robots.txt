@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://thomasfarm.pages.dev/sitemap.xml
+Sitemap: https://thomasfarm.kr/sitemap.xml
