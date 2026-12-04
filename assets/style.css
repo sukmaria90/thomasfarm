@@ -1858,9 +1858,11 @@ tr.is-sold th a {
   gap: 8px;
 }
 
-.cta-band .btn-ghost {
+.cta-band .btn-ghost,
+.section--forest .btn-ghost {
+  background: rgba(238, 241, 231, 0.06);
   color: var(--cream);
-  border-color: rgba(244, 241, 233, 0.38);
+  border-color: rgba(238, 241, 231, 0.42);
 }
 
 .cta-band .btn-ghost:hover {
