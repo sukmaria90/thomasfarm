@@ -408,7 +408,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=7">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -889,32 +889,36 @@ def product_card(p, prefix="", compact=False):
     else:
         price_html = f'<p class="price"><strong>{won(p["price"])}</strong><span>원</span></p>'
 
+    cta = p["cta"]
+    if cta.startswith("스마트스토어에서 "):
+        cta_prefix = "스마트스토어에서 "
+        cta_main = cta[len(cta_prefix):]
+        cta_label = f'<span class="cta-prefix">{cta_prefix}</span>{cta_main}'
+    else:
+        cta_label = cta
+
     slug = DETAILS.get(p["id"], {}).get("slug") if not p.get("sold") else None
-    open_html = ""
     if slug:
         detail = detail_href(prefix, slug)
         media_link = f'href="{detail}" aria-label="{p["name"]} — 상세 페이지 보기"'
         title_link = f'href="{detail}"'
-        open_html = '<span class="product-open">상세설명 보기 <span aria-hidden="true">&#8594;</span></span>'
         foot_actions = (
             f'<div class="product-actions">'
-            f'<a class="product-detail" href="{detail}">상세설명 보기 <span aria-hidden="true">&#8594;</span></a>'
-            f'<a class="product-buy" href="{url}" target="_blank" rel="noopener">{p["cta"]} <span aria-hidden="true">&#8599;</span></a>'
+            f'<a class="product-detail" href="{detail}">상세보기 <span aria-hidden="true">&#8594;</span></a>'
+            f'<a class="product-buy" href="{url}" target="_blank" rel="noopener">{cta_label} <span aria-hidden="true">&#8599;</span></a>'
             f'</div>'
         )
     else:
         media_link = f'href="{url}" target="_blank" rel="noopener" aria-label="{p["name"]} — 스마트스토어에서 보기"'
         title_link = f'href="{url}" target="_blank" rel="noopener"'
-        foot_actions = f'<a class="product-buy" href="{url}" target="_blank" rel="noopener">{p["cta"]} <span aria-hidden="true">&#8599;</span></a>'
+        foot_actions = f'<a class="product-buy" href="{url}" target="_blank" rel="noopener">{cta_label} <span aria-hidden="true">&#8599;</span></a>'
 
     return f"""        <article class="product-card{' is-sold' if p.get('sold') else ''}{' has-detail' if slug else ''}">
           <a class="product-media" {media_link}>
             <img src="{prefix}assets/{p['img']}" width="640" height="640" alt="{p['name']} — {p['spec']}" loading="lazy" decoding="async">
-            {badge_html}
-            {open_html}
           </a>
           <div class="product-body">
-            <p class="product-cat">{p['spec']}</p>
+            <div class="product-tagrow">{badge_html}<p class="product-cat">{p['spec']}</p></div>
             <h3 class="product-title"><a {title_link}>{p['name']}</a></h3>
             <p class="product-desc">{p['desc']}</p>
             {rating_html}
@@ -944,9 +948,9 @@ def program_card(p, prefix=""):
     return f"""        <article class="pcard" id="{p['id']}">
           <a class="pcard-media" href="{prefix}programs/index.html#{p['id']}" aria-label="{p['title']} 자세히 보기">
             <img src="{prefix}assets/{p['img']}" width="640" height="480" alt="{p['alt']}" loading="lazy" decoding="async">
-            <span class="pcard-cat">{p['cat']}</span>
           </a>
           <div class="pcard-body">
+            <span class="pcard-cat">{p['cat']}</span>
             <h3><a href="{prefix}programs/index.html#{p['id']}">{p['title']}</a></h3>
             <p>{p['answer']}</p>
             <p class="pcard-meta">{ico('clock')}{p['time']} · {p['target']}</p>
@@ -2626,7 +2630,6 @@ def build_product_page(p):
             <div class="pd-track" tabindex="0" role="group" aria-label="사진 {len(photos["gallery"])}장 — 좌우로 넘겨 보세요">
 {slides}
             </div>
-            {badge}
             <button class="pd-arrow pd-arrow--prev" type="button" aria-label="이전 사진">{ico('chevron')}</button>
             <button class="pd-arrow pd-arrow--next" type="button" aria-label="다음 사진">{ico('chevron')}</button>
             <div class="pd-dots">
@@ -2637,6 +2640,7 @@ def build_product_page(p):
         </div>
         <div class="pd-info">
           <p class="eyebrow">{"EXPERIENCE" if is_prog else "THOMAS FARM STORE"}</p>
+          {badge}
           <h1>{p["name"]}</h1>
           <p class="pd-answer">{d["answer"]}</p>
           <p class="pd-spec-line">{photos["spec_line"]}</p>
