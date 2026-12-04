@@ -499,12 +499,22 @@ ol {
 }
 
 /* ---------- section basics ---------- */
+/* 84px는 섹션마다 위아래 빈 공간이 과하게 느껴져 48px로 통일 */
 .section {
-  padding: 84px 0;
+  padding: 48px 0;
 }
 
 .section--tight {
-  padding: 58px 0;
+  padding: 36px 0;
+}
+
+/* 스토어 페이지: EXPERIENCE(체험) ↔ FOOD(제품) 이웃 섹션 사이 여백을 조금 더 좁힘 */
+.section--tight-bottom {
+  padding-bottom: 40px;
+}
+
+.section--tight-top {
+  padding-top: 40px;
 }
 
 .section--cream {
@@ -2223,11 +2233,19 @@ ol {
   }
 
   .section {
-    padding: 60px 0;
+    padding: 36px 0;
   }
 
   .section--tight {
-    padding: 46px 0;
+    padding: 28px 0;
+  }
+
+  .section--tight-bottom {
+    padding-bottom: 28px;
+  }
+
+  .section--tight-top {
+    padding-top: 28px;
   }
 
   .program-card {
