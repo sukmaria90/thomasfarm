@@ -3066,8 +3066,56 @@ tr.is-sold th a {
     grid-template-columns: 1fr;
     gap: 30px;
   }
+  .pd-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .pd-info > .eyebrow {
+    order: 1;
+  }
+  .pd-info > h1 {
+    order: 2;
+  }
+  .pd-info > .pd-spec-line {
+    order: 3;
+  }
+  .pd-info > .pd-price {
+    order: 4;
+  }
+  .pd-info > .pd-cta {
+    order: 5;
+  }
+  .pd-info > .pd-answer {
+    order: 6;
+  }
+  .pd-info > .pd-rating {
+    order: 7;
+  }
+  .pd-info > .pd-points {
+    order: 8;
+  }
+  .pd-info > .pd-note {
+    order: 9;
+  }
+  .pd-info > .pd-facts {
+    order: 10;
+  }
   .pd-media-col {
     position: static;
+  }
+  .pd-slide img {
+    aspect-ratio: 4 / 3;
+    max-height: 360px;
+  }
+  .pd-info h1 {
+    font-size: 1.5rem;
+  }
+  .pd-answer {
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+  .pd-price strong {
+    font-size: 1.8rem;
   }
   .pd-cols {
     grid-template-columns: 1fr;
@@ -3144,6 +3192,26 @@ tr.is-sold th a {
 @media (max-width: 640px) {
   .wrap {
     padding: 0 20px;
+  }
+  .pd-hero {
+    padding: 16px 0 40px;
+  }
+  .breadcrumb {
+    margin-bottom: 16px;
+  }
+  .pd-slide img {
+    max-height: 300px;
+  }
+  .pd-caption {
+    margin-top: 8px;
+    font-size: 0.76rem;
+  }
+  .pd-info h1 {
+    font-size: 1.35rem;
+  }
+  .pd-price {
+    margin-top: 14px;
+    padding-top: 14px;
   }
   .section {
     padding: 62px 0;
