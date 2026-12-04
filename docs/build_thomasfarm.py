@@ -382,12 +382,15 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <meta name="description" content="{desc}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="토마스농장">
-  <meta name="theme-color" content="#1E4535">
+  <meta name="theme-color" content="#1C1F1D">
   <link rel="canonical" href="{canon}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{prefix}assets/og-image.jpg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=6">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -515,6 +518,50 @@ def breadcrumb(label):
       <li><a href="../index.html">홈</a></li>
       <li aria-current="page">{label}</li>
     </ol>"""
+
+
+def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, prefix="../"):
+    """메뉴별 와이드 히어로 배너 — 사진을 바꾸려면 img 이름만 교체하면 됩니다."""
+    pill_html = "\n        ".join(f'<span class="pill">{ico(i)}{t}</span>' for i, t in pills)
+    return f"""  <!-- 히어로 사진 교체: 아래 img의 src·width·height만 바꾸면 됩니다 (권장 16:9, 1800×1012) -->
+  <section class="page-hero">
+    <div class="page-hero-media">
+      <img src="{prefix}assets/{img}" width="{width}" height="{height}" alt="{alt}" fetchpriority="high" decoding="async">
+    </div>
+    <div class="page-hero-scrim" aria-hidden="true"></div>
+    <div class="wrap page-hero-in">
+{breadcrumb(crumb)}
+      <p class="eyebrow">{kicker}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <div class="page-hero-meta">
+        {pill_html}
+      </div>
+    </div>
+  </section>"""
+
+
+def split_page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, figcap, prefix="../"):
+    """스토어 히어로 — 텍스트 패널 + 제품 사진 (제품 사진 해상도를 살리는 분할형)"""
+    pill_html = "\n        ".join(f'<span class="pill">{ico(i)}{t}</span>' for i, t in pills)
+    return f"""  <!-- 히어로 사진 교체: 아래 img의 src만 바꾸면 됩니다. 제품 모음 가로 사진(1600×1000 내외)을 권장합니다 -->
+  <section class="page-hero page-hero--split">
+    <div class="wrap page-hero-split">
+      <div class="page-hero-copy">
+{breadcrumb(crumb)}
+        <p class="eyebrow">{kicker}</p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+        <div class="page-hero-meta">
+        {pill_html}
+        </div>
+      </div>
+      <figure class="page-hero-figure">
+        <img src="{prefix}assets/{img}" width="{width}" height="{height}" alt="{alt}" fetchpriority="high" decoding="async">
+        <figcaption>{figcap}</figcaption>
+      </figure>
+    </div>
+  </section>"""
 
 
 def breadcrumb_ld(label, path):
@@ -895,6 +942,10 @@ def build_home():
 
     body = f"""<main id="main">
   <section class="hero">
+    <div class="hero-media">
+      <img src="assets/farm-aerial-wide.jpg" width="1800" height="1012" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 교육 건물" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="hero-kicker">경남 사천 · 곤충·원예 교육·치유농장</p>
@@ -910,12 +961,7 @@ def build_home():
           <li>{ico('phone')}<a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></li>
         </ul>
       </div>
-      <div class="hero-art">
-        <figure class="hero-frame">
-          <img src="assets/hero-farm.jpg" width="1600" height="1200" alt="경남 사천시 용현면 토마스농장 전경 — 논과 밭 사이의 비닐하우스와 교육 건물" fetchpriority="high" decoding="async">
-        </figure>
-        <div class="hero-stamp"><span>2023</span><strong>농촌진흥청</strong>최우수상</div>
-      </div>
+      <div class="hero-stamp"><span>2023</span><strong>농촌진흥청</strong>최우수상</div>
     </div>
   </section>
 
@@ -1092,25 +1138,7 @@ def build_about():
     cred_html = "\n".join(f"          <li>{c}</li>" for c in creds)
 
     body = f"""<main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-{breadcrumb('농장소개')}
-      <p class="eyebrow">ABOUT THOMAS FARM</p>
-      <h1>흙과 곤충, 사람을 잇는 농장</h1>
-      <p class="lead">사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.</p>
-      <div class="page-hero-meta">
-        <span class="pill">{ico('award')}2023 농촌진흥청 최우수상</span>
-        <span class="pill">{ico('medal')}2025 경상남도지사 표창</span>
-        <span class="pill">{ico('users')}연간 1,100명 이상 방문</span>
-      </div>
-    </div>
-  </section>
-
-  <figure class="photo-band">
-    <img src="../assets/band-fields.jpg" width="1920" height="640" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경" loading="lazy" decoding="async">
-    <figcaption>경남 사천시 용현면 — 논과 밭 사이, 초록 지붕 아래 토마스농장이 있습니다.</figcaption>
-  </figure>
-
+{page_hero("farm-fields.jpg", "경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 텃밭", 1800, 1012, "농장소개", "ABOUT THOMAS FARM", "흙과 곤충, 사람을 잇는 농장", "사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.", [("award", "2023 농촌진흥청 최우수상"), ("medal", "2025 경상남도지사 표창"), ("users", "연간 1,100명 이상 방문")])}
 {quickbar([
     ("sprout", "대표", "석영미·송광희 대표부부 · 복지원예사·곤충산업전문가"),
     ("bug", "하는 일", "곤충·원예 교육, 생태전환교육, 치유농업"),
@@ -1326,19 +1354,7 @@ def build_programs():
     prog_html = "\n".join(blocks)
 
     body = f"""<main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-{breadcrumb('체험·프로그램')}
-      <p class="eyebrow">PROGRAMS</p>
-      <h1>사천 곤충·원예 체험 프로그램 5가지</h1>
-      <p class="lead">곤충을 만나고 흙을 만지고, 들과 논에서 마음을 쉬게 하는 다섯 가지 프로그램입니다. 유아부터 어르신까지, 학교·기관·장애인 단체까지 대상에 맞추어 2시간 과정으로 진행합니다.</p>
-      <div class="page-hero-meta">
-        <span class="pill">{ico('calendar')}사전 예약제</span>
-        <span class="pill">{ico('clock')}2시간 과정 · 5명 이상 단체</span>
-        <span class="pill">{ico('store')}스마트스토어 20,000~40,000원</span>
-      </div>
-    </div>
-  </section>
+{page_hero("education.jpg", "강의실에서 곤충과 식물, 프로그램 자료를 띄운 화면을 가리키며 교육하는 토마스농장 대표", 1600, 900, "체험·프로그램", "PROGRAMS", "사천 곤충·원예 체험 프로그램 5가지", "곤충을 만나고 흙을 만지고, 들과 논에서 마음을 쉬게 하는 다섯 가지 프로그램입니다. 유아부터 어르신까지, 학교·기관·장애인 단체까지 대상에 맞추어 2시간 과정으로 진행합니다.", [("calendar", "사전 예약제"), ("clock", "2시간 과정 · 5명 이상 단체"), ("store", "스마트스토어 20,000~40,000원")])}
 
 {quickbar([
     ("clock", "소요 시간", "2시간 과정 (생태틀밭은 협의)"),
@@ -1541,19 +1557,7 @@ def build_store():
     )
 
     body = f"""<main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-{breadcrumb('스토어·상품')}
-      <p class="eyebrow">STORE</p>
-      <h1>스마트스토어 — 체험 예약과 굼벵이 제품</h1>
-      <p class="lead">체험 프로그램은 네이버 스마트스토어에서 예약하고, 굼벵이환·굼벵이 건조·고소애환·천년초 같은 농장 먹거리는 바로 구매할 수 있습니다. 모든 상품의 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.</p>
-      <div class="page-hero-meta">
-        <span class="pill">{ico('store')}스마트스토어 kthomas</span>
-        <span class="pill">{ico('calendar')}체험 예약 4종</span>
-        <span class="pill">{ico('truck')}배송비 상품별 상이</span>
-      </div>
-    </div>
-  </section>
+{split_page_hero("detail-hwan-gift-set-1.jpg", "노란 선물 포장 세 통과 스틱환으로 구성한 토마스농장 굼벵이환 선물세트", 860, 587, "스토어·상품", "STORE", "스마트스토어 — 체험 예약과 굼벵이 제품", "체험 프로그램은 네이버 스마트스토어에서 예약하고, 굼벵이환·굼벵이 건조·고소애환·천년초 같은 농장 먹거리는 바로 구매할 수 있습니다. 모든 상품의 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.", [("store", "스마트스토어 kthomas"), ("calendar", "체험 예약 4종"), ("truck", "배송비 상품별 상이")], "깐깐한농부 꽃벵이환 2g×30포 선물세트 — 사천시농산물종합가공센터에서 만듭니다")}
 
 {quickbar([
     ("calendar", "체험 예약", "4종 · 20,000원~40,000원"),
@@ -2149,15 +2153,141 @@ DETAILS = {
 
 
 # 상세 페이지 사진 — 2026-12-04 네이버 스마트스토어 상세설명에서 확인해 선별한 실사
+# ---------------------------------------------------------------- 스토리·표 보강 (에디토리얼 본문)
+STORY = {
+    "healing-program": (
+        "A DAY AT THE FARM",
+        "정해진 순서보다, 그날의 컨디션에 맞춰",
+        [
+            "들이좋아 치유힐링은 같은 순서를 그대로 반복하지 않습니다. 앉아 있는 시간과 서 있는 시간, 걷는 시간을 번갈아 두면서 몸이 긴장을 풀도록 흐름을 짭니다. 시작은 가볍게 인사하고 몸을 푸는 시간, 가운데는 싱잉볼과 향, 곤충과 흙을 만지는 감각 활동, 마지막은 들과 논을 바라보며 조용히 걷는 시간으로 이어집니다.",
+            "진행은 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 맡습니다. 어르신 단체에서는 앉아서 할 수 있는 활동을 늘리고, 학교나 기관에서는 손으로 만드는 비중을 높이는 식으로 대상을 먼저 살핍니다. 같은 2시간이라도 단체마다 활동의 무게가 달라지는 이유입니다.",
+            "한 번으로 끝내지 않고 이어 가려는 단체를 위해 1회부터 다회기 연간 프로그램까지 기획합니다. 회차마다 계절이 바뀌고 그때 자라는 허브와 꽃, 만날 수 있는 곤충이 달라지므로 같은 농장에서도 매번 다른 장면을 만납니다.",
+        ],
+    ),
+    "eco-education-1": (
+        "WHAT CHILDREN TAKE HOME",
+        "상자를 채우고, 유충을 들이고, 집으로 가져갑니다",
+        [
+            "체험의 중심에는 직접 만든 사육상자가 있습니다. 참나무 발효톱밥을 손으로 채우고 먹이를 넣은 뒤, 그날 준비된 유충을 상자에 들입니다. 만든 상자는 그대로 집으로 가져가 곤충을 키우는 데 씁니다. 아이들은 먹이와 온도, 습도를 살피며 작은 생명을 돌보는 법을 몸으로 익힙니다.",
+            "상자 만들기만 하고 끝나지 않습니다. '토마스와 함께 떠나는 곤충여행'에서 곤충의 한살이와 사는 곳을 이야기로 풀고, '오감으로 만나는 곤충체험'에서 살아 있는 곤충을 눈으로 보고 손으로 만집니다. 유충에서 성충으로 자라는 시간을 미리 상상해 보는 셈입니다.",
+            "마지막은 생태농장을 걷는 시간입니다. 곤충생태사육장과 생태퇴비장을 둘러보고, 곤충을 찾아보고, 단에 물을 주고, 모래놀이와 토마스 기차로 잠시 쉬어 갑니다. 2시간 안에 만들기와 관찰, 바깥 활동이 자연스럽게 이어집니다.",
+        ],
+    ),
+    "eco-education-2": (
+        "SOIL FROM THE FARM",
+        "굼벵이가 남긴 흙에 나만의 식물을 심습니다",
+        [
+            "프로그램에서 쓰는 흙은 농장에서 기른 굼벵이의 분변토입니다. 참나무 발효톱밥을 먹고 자란 굼벵이가 남긴 흙이라, 아이들이 곤충과 흙이 어떻게 이어지는지 직접 보게 됩니다. 화분에 그 흙을 담고, 그날 준비된 식물을 심고, 이름표를 꽂아 '나만의 반려화분'으로 완성합니다.",
+            "심는 식물은 계절에 따라 달라집니다. 봄과 여름에는 자라는 잎과 꽃이 다르고, 그때 농장에 있는 식물 가운데 골라 심습니다. 만든 화분은 집으로 가져가 물을 주며 키웁니다. 식물을 돌보는 일은 곤충을 키우는 일과 닮아 있습니다.",
+            "이 프로그램은 2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회에서 최우수상을 받은 '굼벵이 분변토를 활용한 장미·허브 화분 만들기'를 바탕으로 합니다. 화분 만들기 뒤에는 곤충체험과 생태농장 탐방이 이어집니다.",
+        ],
+    ),
+    "eco-education-3": (
+        "A HOME FOR THE ADULT BEETLE",
+        "성충이 살 집을 직접 짓습니다",
+        [
+            "생태전환교육 3은 유충이 아니라 성충 사육상자를 만드는 프로그램입니다. 사육통에 발효톱밥과 흙을 채우고, 통나무와 먹이를 놓아 성충이 기어오르고 숨을 수 있는 공간을 만듭니다. 완성된 상자에 장수풍뎅이 또는 넓적사슴벌레 성충이 들어갑니다.",
+            "키트에는 사육통, 참나무 발효톱밥, 먹이, 곤충이 함께 준비됩니다. 만드는 곤충은 계절에 따라 정해지며, 그날 어떤 성충이 준비되는지는 방문 시점에 따라 달라집니다. 만든 상자는 집으로 가져가 성충을 키우는 데 씁니다.",
+            "유충 사육상자를 만드는 생태전환교육 1보다 재료와 구성이 많아 판매가가 40,000원입니다. 상품 안내의 설명에는 '2시간 1인 2만원'으로 적힌 부분이 있으나 실제 판매가는 40,000원이므로, 예약 전에 전화로 한 번 더 확인해 주세요.",
+        ],
+    ),
+    "hwan-gift-set": (
+        "FROM FARM TO PACKAGE",
+        "농장에서 기르고, 가공센터에서 환으로",
+        [
+            "꽃벵이환의 원료는 토마스농장이 직접 기릅니다. 흰점박이꽃무지 유충을 국내산 참나무 발효톱밥과 제철 과일을 먹여 키우고, 가공 전 4~5일 동안 절식 과정을 거칩니다. 먹이를 비우고 몸을 정돈한 뒤 원료로 넘깁니다.",
+            "가공은 사천시농산물종합가공센터에서 이뤄집니다. 상품 안내에는 무첨가 청정건조 공법으로 활력과 면역을 채우는 자연단백질환이라고 적혀 있습니다. 저온 건조 공정을 거쳐 2g 스틱 30포로 담고, 이 환 3통을 선물 포장으로 묶은 것이 이 상품입니다.",
+            "'깐깐한농부'는 사천시농업기술센터와 지역 농가가 함께 만든 지역 농산물 공동 브랜드입니다. 한 지역에서 기르고, 가공하고, 포장까지 마치는 셈이라 원료의 출처가 분명합니다. 집에서 드시기보다 부모님이나 지인께 전할 때 세 통 구성을 찾는 분이 많습니다.",
+        ],
+    ),
+    "hwan-1box": (
+        "START WITH ONE",
+        "선물세트와 같은 환, 한 통으로 시작합니다",
+        [
+            "굼벵이환 1통은 선물세트에 들어가는 것과 같은 꽃벵이환 2g 스틱 30포를 한 통만 담은 상품입니다. 처음 맛을 보고 결정하고 싶거나, 매일 챙겨 먹을 양만 필요한 분께 맞습니다. 원료와 만드는 과정, 포장 방식은 선물세트와 같습니다.",
+            "국내산 흰점박이꽃무지유충 95%에 국산 찹쌀풀 5%를 더해 만듭니다. 토마스농장이 참나무 발효톱밥과 제철 과일로 기른 원료를 사천시농산물종합가공센터에서 저온 건조 공정으로 가공합니다. 스틱형이라 한 포씩 뜯어 간편하게 챙길 수 있습니다.",
+            "섭취는 하루 1~2회, 1회 1포를 물과 함께 하는 것으로 안내되어 있습니다. 가루로 부숴 요거트나 주스에 타서 먹을 수도 있습니다. 처음 시작하는 분이라면 상품 정보 고시에 적힌 1일 1포부터 시작해 보세요.",
+        ],
+    ),
+    "dried-gunjaengi-100g": (
+        "ONE INGREDIENT",
+        "굼벵이 100%, 저온 순환 건조",
+        [
+            "굼벵이 건조 100g의 원재료는 국내산 굼벵이 100%입니다. 토마스농장이 참나무 발효톱밥과 제철 과일을 먹여 기르고, 가공 전 4일 동안 절식합니다. 먹이를 비운 뒤 씻어서 저온 순환 방식으로 건조합니다.",
+            "고온에서 오래 말리면 단백질과 미네랄이 손실되기 쉽습니다. 상품 안내에는 저온 순환 건조로 그 손실을 최소화한다고 적혀 있습니다. 그 결과 갓 잡은 새우보다 고소한 풍미와 바삭한 식감이 살아나고, 번데기와 비슷한 고소함을 찾는 분들이 다시 찾습니다.",
+            "33g씩 세 통으로 나누어 담아 보냅니다. 한 통을 열어 먹는 동안 나머지 두 통은 밀봉 상태로 두면 되어, 개봉 후 보관 부담이 적습니다. 리뷰에는 수술 후 회복을 위해 선물했다는 이야기와, 세 통으로 나뉘어 있어 위생적이라는 평이 있습니다.",
+        ],
+    ),
+}
+
+EXTRA_INTRO = {
+    "healing-program": "2시간 동안 싱잉볼과 향, 곤충과 흙, 들과 논을 오가며 몸의 긴장을 풀어 놓습니다. 하루의 일정과 인원만 알려 주시면 그에 맞춰 순서를 다시 짭니다. 네이버 스마트스토어에서 결제한 뒤 전화나 톡톡으로 날짜를 확정합니다.",
+    "eco-education-1": "체험은 매일 09:00~18:00 사전 예약제로 운영하며, 5명 이상 단체부터 예약할 수 있습니다. 만드는 곤충과 상자 구성은 계절에 따라 달라지므로, 방문 시기에 무엇을 만드는지 전화로 확인하시면 좋습니다.",
+    "eco-education-2": "유아부터 초등, 가족 단체까지 참여할 수 있고, 어르신 단체에서는 앉아서 하는 활동 위주로 조정합니다. 만든 화분은 그날 바로 가져가실 수 있으며, 흙이 묻을 수 있으니 편한 복장이 좋습니다.",
+    "eco-education-3": "성충 사육상자는 유충 상자보다 재료가 많아 만들 시간이 조금 더 걸립니다. 5명 이상 단체 예약을 받고 있으며, 아이들 나이와 인원을 알려 주시면 진행 방식을 함께 정합니다.",
+    "hwan-gift-set": "2g 스틱 30포를 세 통으로 묶어 선물 포장한 구성입니다. 무료배송이며 제주·도서지역은 4,000원이 추가됩니다. 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.",
+    "hwan-1box": "2g 스틱 30포 한 통으로, 하루 1포씩 계산하면 한 달 분량입니다. 무료배송이며 제주·도서지역은 4,000원이 추가됩니다.",
+    "dried-gunjaengi-100g": "33g씩 세 통, 모두 100g입니다. 믹서로 갈아 물이나 요거트, 죽에 넣거나 볶음밥·샐러드 같은 요리에 얹어 먹습니다. 1일 권장량은 1회 2~3g(티스푼 1)으로 안내되어 있습니다.",
+}
+
+TABLES = {
+    "hwan-gift-set": (
+        "꽃벵이환이 만들어지는 과정",
+        [
+            ("사육", "국내산 참나무 발효톱밥과 제철 과일을 먹여 토마스농장에서 기릅니다."),
+            ("절식", "가공 전 4~5일 동안 먹이를 주지 않고 절식합니다."),
+            ("건조·가공", "사천시농산물종합가공센터에서 저온 건조 공정으로 환을 만듭니다."),
+            ("담기", "2g 스틱 30포로 담아 한 통을 만듭니다."),
+            ("포장", "3통을 선물 포장으로 묶고, 전용 지퍼백과 에어캡으로 완충해 보냅니다."),
+        ],
+    ),
+    "hwan-1box": (
+        "꽃벵이환이 만들어지는 과정",
+        [
+            ("사육", "국내산 참나무 발효톱밥과 제철 과일을 먹여 토마스농장에서 기릅니다."),
+            ("절식", "가공 전 4~5일 동안 먹이를 주지 않고 절식합니다."),
+            ("건조·가공", "사천시농산물종합가공센터에서 저온 건조 공정으로 환을 만듭니다."),
+            ("담기", "2g 스틱 30포를 한 통에 담습니다."),
+            ("포장", "전용 지퍼백에 밀봉하고 에어캡으로 완충해 보냅니다."),
+        ],
+    ),
+    "dried-gunjaengi-100g": (
+        "건조 굼벵이가 만들어지는 과정",
+        [
+            ("사육", "국내산 참나무 발효톱밥과 제철 과일을 먹여 토마스농장에서 기릅니다."),
+            ("절식", "가공 전 4일 동안 먹이를 주지 않고 절식합니다."),
+            ("세척", "절식을 마친 굼벵이를 씻어 물기를 정리합니다."),
+            ("건조", "저온 순환 방식으로 천천히 말려 단백질과 미네랄 손실을 줄입니다."),
+            ("포장", "33g씩 세 통에 나누어 담고, 통마다 지퍼백으로 밀봉해 보냅니다."),
+        ],
+    ),
+}
+
+for _d in DETAILS.values():
+    _slug = _d["slug"]
+    if _slug in STORY:
+        _d["story"] = STORY[_slug]
+    if _slug in EXTRA_INTRO:
+        _d["intro"] = (_d["intro"][0], list(_d["intro"][1]) + [EXTRA_INTRO[_slug]])
+    if _slug in TABLES:
+        _d["table"] = TABLES[_slug]
+
+
 PHOTOS = {
     "healing-program": {
         "spec_line": "2시간 · 5명 이상 단체 · 1인 40,000원",
         "gallery": [
             ("detail-healing-program-1.jpg", 860, 860, "식탁 위에 가지런히 놓인 싱잉볼 — 들이좋아 치유힐링 프로그램의 싱잉볼테라피", "싱잉볼의 울림에 몸을 맡기는 싱잉볼테라피"),
             ("detail-healing-program-2.jpg", 860, 860, "손등 위에 굼벵이를 올려 놓고 호흡하는 곤충치유 체험", "곤충을 손 위에 올려 보고 감각을 깨우는 곤충치유"),
-            ("detail-healing-program-3.jpg", 860, 645, "강의실에서 들이좋아 치유힐링 프로그램 이야기를 듣는 어르신들", "대상과 계절에 맞춰 골라 진행하는 2시간 프로그램"),
+            ("detail-healing-program-7.jpg", 860, 587, "아이들이 탁자에 둘러앉아 싱잉볼을 울려 보는 원예·음악 치유 수업", "대상에 맞춰 싱잉볼을 직접 울려 보는 시간"),
+            ("detail-healing-program-6.jpg", 860, 860, "노란 벼가 익은 논을 바라보며 풍경에 매달린 풍경을 올려다보는 아이들", "논과 들을 바라보며 잠시 멈추는 들멍·어싱"),
+            ("detail-healing-program-9.jpg", 860, 567, "허브밭에서 허브를 직접 따 보는 원예체험 참가자", "허브를 따고 만지는 원예체험 — 계절에 따라 달라집니다"),
         ],
         "body": [
+            ("detail-healing-program-3.jpg", 860, 645, "강의실에서 들이좋아 치유힐링 프로그램 이야기를 듣는 어르신들", "프로그램은 인사와 안내로 시작해 몸과 마음을 천천히 풉니다"),
+            ("detail-healing-program-8.jpg", 860, 644, "나무토막 위에서 장수풍뎅이를 손으로 만져 보는 아이들", "곤충을 직접 만지며 감각을 깨우는 곤충치유"),
+        ],
+        "extras": [
             ("detail-healing-program-4.jpg", 860, 387, "싱잉볼을 앞에 두고 촬영한 들이좋아 치유힐링 프로그램 참가자들", "복지·요양 단체와 함께하는 치유힐링"),
             ("detail-healing-program-5.jpg", 860, 387, "논과 들을 따라 놓인 산책로를 걷는 들멍·어싱 시간", "들멍·논멍으로 천천히 걷는 생태농장 누리기"),
         ],
@@ -2166,12 +2296,18 @@ PHOTOS = {
         "spec_line": "2시간 · 5명 이상 단체 · 1인 20,000원",
         "gallery": [
             ("detail-eco-education-1-1.jpg", 860, 774, "아이들이 참나무 발효톱밥을 채워 곤충 유충 사육상자를 만드는 생태전환교육 1", "발효톱밥과 먹이를 채우는 유충 사육상자 만들기"),
-            ("detail-eco-education-1-2.jpg", 860, 645, "유충 사육상자 안에서 장수풍뎅이 유충을 확인하는 모습", "장수풍뎅이·넓적사슴벌레 유충을 집으로 가져갑니다"),
-            ("detail-eco-education-1-3.jpg", 860, 645, "생태퇴비장 앞에서 곤충과 흙을 살펴보는 생태농장 탐방", "곤충생태사육장과 생태퇴비장을 둘러보는 탐방"),
+            ("detail-eco-education-1-6.jpg", 860, 644, "나무토막 위의 장수풍뎅이를 손끝으로 살며시 만져 보는 오감 곤충체험", "살아 있는 곤충을 손으로 만지는 오감 곤충체험"),
+            ("detail-eco-education-1-9.jpg", 860, 483, "손바닥 위에 장수풍뎅이 유충을 올려 보고 관찰하는 모습", "유충의 몸 구조와 움직임을 눈으로 확인합니다"),
+            ("detail-eco-education-1-7.jpg", 860, 483, "모래놀이터에서 삽과 모래틀을 가지고 노는 아이들", "체험 뒤 모래놀이로 한 번 더 놀아 봅니다"),
+            ("detail-eco-education-1-5.jpg", 860, 644, "토마스 기차를 타고 농장을 도는 아이들", "토마스 기차를 타고 농장을 한 바퀴"),
         ],
         "body": [
-            ("detail-eco-education-1-4.jpg", 860, 860, "텃밭에 물을 주는 아이들의 단에 물주기 체험", "단에 물주기와 곤충채집, 모래놀이까지 이어집니다"),
-            ("detail-eco-education-1-5.jpg", 860, 644, "토마스 기차를 타고 농장을 도는 아이들", "체험 뒤에는 토마스 기차를 타고 잠시 쉬어 갑니다"),
+            ("detail-eco-education-1-2.jpg", 860, 645, "유충 사육상자 안에서 장수풍뎅이 유충을 확인하는 모습", "채운 사육상자에 유충을 들이고 집으로 가져갑니다"),
+            ("detail-eco-education-1-4.jpg", 860, 860, "텃밭에 물을 주는 아이들의 단에 물주기 체험", "단에 물주기 — 작은 손으로 직접 돌봅니다"),
+        ],
+        "extras": [
+            ("detail-eco-education-1-3.jpg", 860, 645, "생태퇴비장 앞에서 곤충과 흙을 살펴보는 생태농장 탐방", "곤충생태사육장과 생태퇴비장을 둘러보는 탐방"),
+            ("detail-eco-education-1-8.jpg", 860, 492, "꽃밭 사이 길을 걸으며 식물을 살펴보는 아이들", "꽃과 풀이 자라는 길을 따라 걷는 생태농장"),
         ],
     },
     "eco-education-2": {
@@ -2179,11 +2315,17 @@ PHOTOS = {
         "gallery": [
             ("detail-eco-education-2-1.jpg", 860, 860, "굼벵이 분변토로 만든 반려화분에 이름표를 꽂은 허브 화분", "굼벵이 분변토에 심은 나만의 반려화분"),
             ("detail-eco-education-2-2.jpg", 860, 645, "강의실에서 굼벵이 분변토 반려화분을 만드는 원예체험 수업", "2023년 농촌진흥청 경진대회 최우수상 프로그램"),
-            ("detail-eco-education-2-3.jpg", 860, 483, "야외 생태곤충사육장을 탐방하는 아이들과 학부모", "야외 생태곤충사육장 탐방"),
+            ("detail-eco-education-2-6.jpg", 860, 483, "손바닥에 굼벵이 유충을 올려 보는 아이", "분변토를 만드는 굼벵이를 손으로 먼저 만나 봅니다"),
+            ("detail-eco-education-2-9.jpg", 860, 483, "덩굴 그늘 아래 나무 의자에 앉아 쉬는 아이들", "그늘에서 잠시 쉬어 가는 농막 시간"),
+            ("detail-eco-education-2-8.jpg", 860, 644, "토마스농장 기차 앞에서 손을 흔드는 아이들과 선생님", "토마스 기차를 타고 농장을 도는 시간"),
         ],
         "body": [
-            ("detail-eco-education-2-4.jpg", 860, 483, "모래놀이로 흙과 친해지는 생태농장 즐기기", "모래놀이와 농막 즐기기로 이어지는 시간"),
+            ("detail-eco-education-2-3.jpg", 860, 483, "야외 생태곤충사육장을 탐방하는 아이들과 학부모", "야외 생태곤충사육장 탐방"),
             ("detail-eco-education-2-5.jpg", 860, 483, "체험 농장 사이 길을 걷는 아이들", "심는 식물은 계절에 따라 달라집니다"),
+        ],
+        "extras": [
+            ("detail-eco-education-2-4.jpg", 860, 483, "모래놀이로 흙과 친해지는 생태농장 즐기기", "모래놀이와 농막 즐기기로 이어지는 시간"),
+            ("detail-eco-education-2-7.jpg", 860, 484, "하우스와 텃밭이 이어진 토마스농장의 야외 공간", "하우스와 텃밭, 꽃밭이 이어진 생태농장"),
         ],
     },
     "eco-education-3": {
@@ -2192,10 +2334,16 @@ PHOTOS = {
             ("detail-eco-education-3-1.jpg", 860, 860, "장수풍뎅이 성충 사육상자 완성품 — 통나무와 흙, 곤충이 들어 있다", "성충이 살 사육상자를 직접 꾸며 완성합니다"),
             ("detail-eco-education-3-2.jpg", 860, 860, "성충 사육상자 만들기 키트 구성 — 사육통, 발효톱밥, 먹이, 장수풍뎅이", "사육통과 발효톱밥, 먹이가 함께 준비됩니다"),
             ("detail-eco-education-3-3.jpg", 699, 699, "장갑을 끼고 사육상자에 발효톱밥을 채우는 성충 사육상자 만들기", "계절에 따라 장수풍뎅이·넓적사슴벌레로 만듭니다"),
+            ("detail-eco-education-3-6.jpg", 860, 483, "노란 티셔츠를 입은 아이들이 손에 곤충을 올려 보이며 웃고 있다", "만든 상자에 들어갈 곤충을 손으로 만져 봅니다"),
+            ("detail-eco-education-3-7.jpg", 860, 644, "토마스농장 기차 앞에서 아이들과 함께 사진을 찍는 시간", "체험을 마치고 기차 앞에서 한 장"),
         ],
         "body": [
             ("detail-eco-education-3-4.jpg", 860, 483, "생태농장 길을 따라 걸으며 곤충을 관찰하는 아이들", "생태농장 탐방에서 곤충을 찾아봅니다"),
             ("detail-eco-education-3-5.jpg", 860, 645, "강의실에서 곤충 한살이를 배우는 생태전환교육 3 수업", "알에서 성충까지 한살이를 이야기로 풀어 봅니다"),
+        ],
+        "extras": [
+            ("detail-eco-education-3-8.jpg", 860, 645, "생태퇴비장 앞에서 설명을 듣는 아이들과 학부모", "생태퇴비장에서 흙이 되는 과정을 봅니다"),
+            ("detail-eco-education-3-9.jpg", 860, 644, "나무토막 위에서 장수풍뎅이를 관찰하는 손길", "성충의 집게와 다리를 가까이에서 관찰합니다"),
         ],
     },
     "hwan-gift-set": {
@@ -2204,10 +2352,16 @@ PHOTOS = {
             ("detail-hwan-gift-set-1.jpg", 860, 587, "굼벵이환 선물세트 2g×30포 3통 구성 — 노란 박스 세 통과 스틱환, 토마스농장", "2g×30포 3통을 선물 포장으로 묶은 세트"),
             ("detail-hwan-gift-set-2.jpg", 860, 860, "국산 꽃벵이환 알갱이를 담은 사발", "국내산 꽃벵이 95%로 만든 환 알갱이"),
             ("detail-hwan-gift-set-3.jpg", 860, 687, "사천시농산물종합가공센터 앞에서 굼벵이환 제품을 든 토마스농장 대표 부부", "사천시농산물종합가공센터에서 만드는 '깐깐한농부'"),
+            ("detail-hwan-gift-set-6.jpg", 860, 860, "노란 꽃벵이환 스틱 두 포와 물잔을 나무 상 위에 놓은 모습", "한 포씩 뜯어 먹는 2g 스틱 포장"),
+            ("detail-hwan-gift-set-7.jpg", 860, 456, "선물세트 상자와 물병, 유리잔, 환 사발을 차려 놓은 식탁", "물과 함께 하루 1~2회, 1회 1포"),
         ],
         "body": [
-            ("detail-hwan-gift-set-4.jpg", 860, 484, "참나무 발효톱밥 사육장에서 굼벵이를 기르는 토마스농장 농장주", "참나무 발효톱밥과 제철 과일로 기르는 국산 꽃벵이"),
+            ("detail-hwan-gift-set-4.jpg", 860, 484, "참나무 발효톱밥 사육장에서 굼벵이를 기르는 토마스농장 농장주", "참나무 발효톱밥과 제철 과일로 기르는 국내산 꽃벵이"),
+            ("detail-hwan-gift-set-8.jpg", 860, 484, "나무 국자로 꽃벵이환을 떠 올린 사발과 스틱 두 포", "국내산 흰점박이꽃무지유충 95%에 국산 찹쌀풀 5%"),
+        ],
+        "extras": [
             ("detail-hwan-gift-set-5.jpg", 860, 706, "위생복을 입고 굼벵이환 제품을 확인하는 가공센터 작업자", "저온 건조 후 3통을 지퍼백에 개별 밀봉해 보냅니다"),
+            ("detail-hwan-gift-set-9.jpg", 860, 483, "택배 상자를 열어 본 굼벵이환 선물세트 — 에어캡 완충 포장", "에어캡으로 완충해 안전하게 보냅니다"),
         ],
     },
     "hwan-1box": {
@@ -2215,11 +2369,17 @@ PHOTOS = {
         "gallery": [
             ("detail-hwan-1box-1.jpg", 860, 494, "굼벵이환 1통 2g×30포 구성 — 노란 박스와 스틱환, 토마스농장", "2g×30포 한 통, 처음 시작하기 좋은 구성"),
             ("detail-hwan-1box-2.jpg", 860, 860, "굼벵이환 스틱 2g 포장 두 개", "한 포씩 뜯어 먹는 2g 스틱 포장"),
+            ("detail-hwan-1box-6.jpg", 860, 860, "나무 국자로 꽃벵이환 알갱이를 떠 올린 사발", "국내산 꽃벵이 95%로 만든 환 알갱이"),
             ("detail-hwan-1box-3.jpg", 860, 573, "굼벵이환 1통과 찻잔을 함께 놓은 제품 사진", "물과 함께 하루 1~2회, 1회 1포"),
+            ("detail-hwan-1box-7.jpg", 860, 687, "사천시농산물종합가공센터 앞에서 제품을 든 토마스농장 대표 부부", "사천시농산물종합가공센터에서 만드는 '깐깐한농부'"),
         ],
         "body": [
             ("detail-hwan-1box-4.jpg", 860, 484, "사발에 담긴 꽃벵이환 알갱이와 제품 스틱", "국내산 흰점박이꽃무지유충 95%에 찹쌀풀 5%"),
-            ("detail-hwan-1box-5.jpg", 860, 484, "참나무 발효톱밥 사육장에서 굼벵이를 기르는 토마스농장", "원료가 되는 꽃벵이는 토마스농장이 직접 기릅니다"),
+            ("detail-hwan-1box-8.jpg", 860, 860, "토마스농장 표지판 앞에서 손에 곤충을 올려 보인 대표 부부", "원료가 되는 꽃벵이는 토마스농장이 직접 기릅니다"),
+        ],
+        "extras": [
+            ("detail-hwan-1box-5.jpg", 860, 484, "참나무 발효톱밥 사육장에서 굼벵이를 기르는 토마스농장", "참나무 발효톱밥으로 기르는 국산 꽃벵이"),
+            ("detail-hwan-1box-9.jpg", 860, 483, "테이프로 밀봉한 택배 상자", "개별 밀봉 후 완충 포장해 출고합니다"),
         ],
     },
     "dried-gunjaengi-100g": {
@@ -2228,10 +2388,16 @@ PHOTOS = {
             ("detail-dried-gunjaengi-100g-1.jpg", 860, 776, "건조 굼벵이를 담은 그릇과 '토마스 굼벵이' 병을 나무 도마에 놓은 모습", "굼벵이 100%를 저온 순환 건조한 '토마스 굼벵이'"),
             ("detail-dried-gunjaengi-100g-2.jpg", 860, 860, "갈아 놓은 굼벵이 가루와 건조 굼벵이, 제품 병", "믹서로 갈아 물·요거트·죽에 넣어 먹을 수 있습니다"),
             ("detail-dried-gunjaengi-100g-3.jpg", 649, 404, "바삭하게 건조된 국산 굼벵이 알맹이", "새우보다 고소한 풍미와 바삭한 식감"),
+            ("detail-dried-gunjaengi-100g-6.jpg", 860, 449, "들판을 배경으로 손바닥에 올린 '토마스 굼벵이' 병", "들에서 자란 먹이로 기른 국산 굼벵이"),
+            ("detail-dried-gunjaengi-100g-7.jpg", 766, 359, "같은 라벨의 '토마스 굼벵이' 병 세 통", "33g씩 세 통으로 나누어 담았습니다"),
         ],
         "body": [
             ("detail-dried-gunjaengi-100g-4.jpg", 773, 516, "위생복을 입고 건조 굼벵이를 살피는 토마스농장 대표 부부", "출고 전 중량과 상태를 한 번 더 검수합니다"),
-            ("detail-dried-gunjaengi-100g-5.jpg", 860, 483, "사육 선반에서 굼벵이 사육통을 살피는 모습", "가공 전 4일 절식하고 씻어서 건조합니다"),
+            ("detail-dried-gunjaengi-100g-8.jpg", 860, 449, "쟁반에 담긴 건조 굼벵이와 제품 병", "가공 전 4일 절식하고 씻어서 건조합니다"),
+        ],
+        "extras": [
+            ("detail-dried-gunjaengi-100g-5.jpg", 860, 483, "사육 선반에서 굼벵이 사육통을 살피는 모습", "참나무 발효톱밥과 제철 과일로 기릅니다"),
+            ("detail-dried-gunjaengi-100g-9.jpg", 773, 366, "건조기 앞에서 건조 중인 굼벵이를 살피는 대표", "저온 순환 건조로 단백질과 미네랄 손실을 줄입니다"),
         ],
     },
 }
@@ -2355,6 +2521,45 @@ def build_product_page(p):
     body_fig_intro = body_figs[0] if body_figs else ""
     body_fig_steps = body_figs[1] if len(body_figs) > 1 else ""
 
+    extras_items = "\n".join(
+        f'          <figure><img src="../../assets/{img}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
+        for img, w, h, alt, cap in photos.get("extras", [])
+    )
+    extras_html = f'      <div class="pd-photos">\n{extras_items}\n      </div>' if extras_items else ""
+
+    story_kicker, story_h2, story_paras = d["story"]
+    story_para_html = "\n".join(f'          <p>{t}</p>' for t in story_paras)
+    story_html = f"""  <section class="section section--cream">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">{story_kicker}</p>
+        <h2>{story_h2}</h2>
+        <div class="prose" style="margin-top:20px;">
+{story_para_html}
+        </div>
+      </div>
+{body_fig_steps}
+    </div>
+  </section>"""
+
+    steps_kicker = d.get("steps_kicker") or ("HOW IT GOES" if is_prog else "HOW TO TAKE")
+    table_html = ""
+    if d.get("table"):
+        t_cap, t_rows = d["table"]
+        t_body = "\n".join(
+            f'              <tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in t_rows
+        )
+        table_html = f"""      <div class="section-head" style="margin-top:48px;">
+        <h2>{t_cap}</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="spec">
+          <tbody>
+{t_body}
+          </tbody>
+        </table>
+      </div>"""
+
     body = f"""<main id="main">
   <section class="pd-hero">
     <div class="wrap">
@@ -2407,7 +2612,15 @@ def build_product_page(p):
 {intro_html}
       </div>
 {body_fig_intro}
-      <div class="section-head" style="margin-top:46px;">
+    </div>
+  </section>
+
+{story_html}
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{steps_kicker}</p>
         <h2>{steps_h2}</h2>
         <p>{steps_sub}</p>
       </div>
@@ -2418,7 +2631,8 @@ def build_product_page(p):
         {ico('info')}
         <span>{steps_note}</span>
       </div>
-{body_fig_steps}
+{table_html}
+{extras_html}
     </div>
   </section>
 
@@ -2553,19 +2767,7 @@ def build_contact():
     path = "/contact/"
 
     body = f"""<main id="main">
-  <section class="page-hero">
-    <div class="wrap">
-{breadcrumb('오시는 길')}
-      <p class="eyebrow">CONTACT &amp; DIRECTIONS</p>
-      <h1>사천 용현, 토마스농장으로 오시는 길</h1>
-      <p class="lead">경상남도 사천시 용현면 통양1길 221-67. 체험과 치유 프로그램은 사전 예약제로 운영되니, 방문 전에 날짜와 인원을 알려 주세요.</p>
-      <div class="page-hero-meta">
-        <span class="pill">{ico('clock')}{HOURS}</span>
-        <span class="pill">{ico('phone')}{TEL} · {TEL2}</span>
-        <span class="pill">{ico('pin')}경남 사천시 용현면</span>
-      </div>
-    </div>
-  </section>
+{page_hero("farm-strip.jpg", "논과 밭 사이 길을 따라 하우스와 교육 건물이 이어진 토마스농장 항공 사진", 1800, 1012, "오시는 길", "CONTACT &amp; DIRECTIONS", "사천 용현, 토마스농장으로 오시는 길", "경상남도 사천시 용현면 통양1길 221-67. 체험과 치유 프로그램은 사전 예약제로 운영되니, 방문 전에 날짜와 인원을 알려 주세요.", [("clock", HOURS), ("phone", TEL + " · " + TEL2), ("pin", "경남 사천시 용현면")])}
 
 {quickbar([
     ("pin", "주소", "경남 사천시 용현면 통양1길 221-67"),
