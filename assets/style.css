@@ -579,6 +579,12 @@ ol {
   font-weight: 800;
 }
 
+/* 짙은 배경 섹션에서는 제목이 배경색과 같아지지 않도록 명시 */
+.section--forest .section-head h2,
+.section--forest .section-title {
+  color: #fdf8ee;
+}
+
 .section-head p {
   margin-top: 14px;
   color: var(--muted);
