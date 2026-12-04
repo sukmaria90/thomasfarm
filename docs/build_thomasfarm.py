@@ -18,8 +18,10 @@ TEL = "010-4234-5145"
 TEL_LINK = "tel:01042345145"
 TEL2 = "010-3465-5145"
 TEL2_LINK = "tel:01034655145"
-EMAIL = "sukmaria@naver.com"
-EMAIL2 = "sukmaria@hanmail.net"
+EMAIL = "sukmaria@hanmail.net"
+EMAIL2 = "songtoma88@gmail.com"
+EMAIL_NAME = "석영미"
+EMAIL2_NAME = "송광희"
 ADDR = "경상남도 사천시 용현면 통양1길 221-67"
 HOURS = "매일 09:00 ~ 18:00"
 LAT = 35.036923
@@ -390,7 +392,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=6">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=7">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -419,9 +421,8 @@ def header(prefix, active):
     nav_items = "\n".join(items)
     return f"""<header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="{prefix}index.html" aria-label="토마스농장 홈으로">
-      <span class="brand-mark" aria-hidden="true">{ico('sprout')}</span>
-      <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">사천 곤충·원예 교육치유농장</span></span>
+    <a class="brand brand-logo-link" href="{prefix}index.html" aria-label="토마스농장 홈으로">
+      <img class="brand-logo" src="{prefix}assets/logo-transparent.png" alt="토마스농장" width="440" height="195" fetchpriority="high">
     </a>
     <nav class="nav main-nav" id="primary-nav" aria-label="주요 메뉴">
       <ul>
@@ -442,9 +443,8 @@ def footer(prefix):
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand-wrap">
-        <a class="brand" href="{prefix}index.html" aria-label="토마스농장 홈으로">
-          <span class="brand-mark" aria-hidden="true">{ico('sprout')}</span>
-          <span class="brand-text"><span class="brand-name">토마스농장</span><span class="brand-sub">Thomas Farm · Sacheon</span></span>
+        <a class="brand brand-logo-link footer-logo-link" href="{prefix}index.html" aria-label="토마스농장 홈으로">
+          <img class="footer-logo" src="{prefix}assets/logo-white.png" alt="토마스농장" width="440" height="195" loading="lazy">
         </a>
         <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
         <a class="btn btn-gold btn-sm footer-store" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
@@ -463,7 +463,7 @@ def footer(prefix):
       </nav>
     </div>
     <div class="biz">
-      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span><a href="mailto:{EMAIL}">{EMAIL}</a></span>
+      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:{EMAIL2}">{EMAIL2}</a></span>
     </div>
     <p class="copy">© 2026 토마스농장. All rights reserved.</p>
   </div>
@@ -520,15 +520,12 @@ def breadcrumb(label):
     </ol>"""
 
 
-def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, prefix="../"):
-    """메뉴별 와이드 히어로 배너 — 사진을 바꾸려면 img 이름만 교체하면 됩니다."""
+def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, caption="", prefix="../"):
+    """메뉴 히어로 — 텍스트(흰 배경)와 와이드 사진을 분리해 겹치지 않게 배치."""
     pill_html = "\n        ".join(f'<span class="pill">{ico(i)}{t}</span>' for i, t in pills)
+    cap_html = f"\n    <figcaption>{caption}</figcaption>" if caption else ""
     return f"""  <!-- 히어로 사진 교체: 아래 img의 src·width·height만 바꾸면 됩니다 (권장 16:9, 1800×1012) -->
   <section class="page-hero">
-    <div class="page-hero-media">
-      <img src="{prefix}assets/{img}" width="{width}" height="{height}" alt="{alt}" fetchpriority="high" decoding="async">
-    </div>
-    <div class="page-hero-scrim" aria-hidden="true"></div>
     <div class="wrap page-hero-in">
 {breadcrumb(crumb)}
       <p class="eyebrow">{kicker}</p>
@@ -538,6 +535,9 @@ def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, prefix
         {pill_html}
       </div>
     </div>
+    <figure class="page-hero-band">
+      <img src="{prefix}assets/{img}" width="{width}" height="{height}" alt="{alt}" fetchpriority="high" decoding="async">{cap_html}
+    </figure>
   </section>"""
 
 
@@ -584,7 +584,23 @@ ORG = {
     "description": "경남 사천시 용현면에서 곤충·원예 교육과 치유 프로그램을 운영하는 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 직접 운영합니다.",
     "url": SITE + "/",
     "telephone": ["+82-10-4234-5145", "+82-10-3465-5145"],
-    "email": "sukmaria@naver.com",
+    "email": EMAIL,
+    "contactPoint": [
+        {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "name": EMAIL_NAME,
+            "email": EMAIL,
+            "telephone": "+82-10-4234-5145",
+        },
+        {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "name": EMAIL2_NAME,
+            "email": EMAIL2,
+            "telephone": "+82-10-3465-5145",
+        },
+    ],
     "image": [SITE + "/assets/og-image.jpg", SITE + "/assets/hero-farm.jpg"],
     "logo": SITE + "/assets/og-image.jpg",
     "address": {
@@ -912,7 +928,8 @@ def program_card(p, prefix=""):
           <div class="pcard-body">
             <h3><a href="{prefix}programs/index.html#{p['id']}">{p['title']}</a></h3>
             <p>{p['answer']}</p>
-            <p class="pcard-meta">{ico('clock')}{p['time']} · {p['target']} · <strong>{p['price']}</strong></p>
+            <p class="pcard-meta">{ico('clock')}{p['time']} · {p['target']}</p>
+            <p class="pcard-price"><strong>{p['price']}</strong></p>
             {award}
             <div class="pcard-foot">
               <span class="pcard-num">{p['num']}</span>
@@ -942,15 +959,11 @@ def build_home():
 
     body = f"""<main id="main">
   <section class="hero">
-    <div class="hero-media">
-      <img src="assets/farm-aerial-wide.jpg" width="1800" height="1012" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 교육 건물" fetchpriority="high" decoding="async">
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="hero-kicker">경남 사천 · 곤충·원예 교육·치유농장</p>
-        <h1>사천에서 곤충을 만나고,<br><span class="accent">마음 쉬어 가는 하루</span></h1>
-        <p class="hero-lead">토마스농장은 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장입니다. 살아 있는 곤충을 만지고, 굼벵이 분변토로 화분을 만들고, 들과 논에서 쉬어 가는 2시간 프로그램을 사전 예약제로 운영합니다.</p>
+        <h1>흙과 곤충, 사람을 잇는 농장</h1>
+        <p class="hero-lead">남해바다가 시작되는 사천만과 항공우주청이 있는 사천 용현의 작은농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
           <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
@@ -963,6 +976,10 @@ def build_home():
       </div>
       <div class="hero-stamp"><span>2023</span><strong>농촌진흥청</strong>최우수상</div>
     </div>
+    <figure class="hero-band">
+      <img src="assets/farm-aerial-wide.jpg" width="1800" height="1012" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 교육 건물" fetchpriority="high" decoding="async">
+      <figcaption>경남 사천시 용현면 통양1길 — 논과 밭 사이, 초록 지붕 아래 토마스농장</figcaption>
+    </figure>
   </section>
 
 {quickbar([
@@ -1138,7 +1155,7 @@ def build_about():
     cred_html = "\n".join(f"          <li>{c}</li>" for c in creds)
 
     body = f"""<main id="main">
-{page_hero("farm-fields.jpg", "경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 텃밭", 1800, 1012, "농장소개", "ABOUT THOMAS FARM", "흙과 곤충, 사람을 잇는 농장", "사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.", [("award", "2023 농촌진흥청 최우수상"), ("medal", "2025 경상남도지사 표창"), ("users", "연간 1,100명 이상 방문")])}
+{page_hero("farm-fields.jpg", "경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 텃밭", 1800, 1012, "농장소개", "ABOUT THOMAS FARM", "흙과 곤충, 사람을 잇는 농장", "사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.", [("award", "2023 농촌진흥청 최우수상"), ("medal", "2025 경상남도지사 표창"), ("users", "연간 1,100명 이상 방문")], caption="경남 사천시 용현면 — 논과 밭 사이, 초록 지붕 아래 토마스농장이 있습니다")}
 {quickbar([
     ("sprout", "대표", "석영미·송광희 대표부부 · 복지원예사·곤충산업전문가"),
     ("bug", "하는 일", "곤충·원예 교육, 생태전환교육, 치유농업"),
@@ -1354,7 +1371,7 @@ def build_programs():
     prog_html = "\n".join(blocks)
 
     body = f"""<main id="main">
-{page_hero("education.jpg", "강의실에서 곤충과 식물, 프로그램 자료를 띄운 화면을 가리키며 교육하는 토마스농장 대표", 1600, 900, "체험·프로그램", "PROGRAMS", "사천 곤충·원예 체험 프로그램 5가지", "곤충을 만나고 흙을 만지고, 들과 논에서 마음을 쉬게 하는 다섯 가지 프로그램입니다. 유아부터 어르신까지, 학교·기관·장애인 단체까지 대상에 맞추어 2시간 과정으로 진행합니다.", [("calendar", "사전 예약제"), ("clock", "2시간 과정 · 5명 이상 단체"), ("store", "스마트스토어 20,000~40,000원")])}
+{page_hero("hero-programs.jpg", "하늘과 텃밭이 넓게 펼쳐진 토마스농장 전경 — 비닐하우스와 교육 건물, 채소밭", 1800, 1012, "체험·프로그램", "PROGRAMS", "사천 곤충·원예 체험 프로그램 5가지", "곤충을 만나고 흙을 만지고, 들과 논에서 마음을 쉬게 하는 다섯 가지 프로그램입니다. 유아부터 어르신까지, 학교·기관·장애인 단체까지 대상에 맞추어 2시간 과정으로 진행합니다.", [("calendar", "사전 예약제"), ("clock", "2시간 과정 · 5명 이상 단체"), ("store", "스마트스토어 20,000~40,000원")], caption="하늘과 텃밭이 넓게 펼쳐진 체험 공간 — 그 사이에서 프로그램이 열립니다")}
 
 {quickbar([
     ("clock", "소요 시간", "2시간 과정 (생태틀밭은 협의)"),
@@ -2763,11 +2780,11 @@ def build_product_page(p):
 # ================================================================ CONTACT
 def build_contact():
     title = "토마스농장 오시는 길·예약 문의 | 사천 용현 통양1길 221-67"
-    desc = "토마스농장 오시는 길과 예약 문의. 주소 경상남도 사천시 용현면 통양1길 221-67, 운영시간 매일 09:00~18:00(사전 예약제), 전화 010-4234-5145·010-3465-5145, 이메일 sukmaria@naver.com. 네이버지도·카카오맵 길찾기와 자주 묻는 질문."
+    desc = "토마스농장 오시는 길과 예약 문의. 주소 경상남도 사천시 용현면 통양1길 221-67, 운영시간 매일 09:00~18:00(사전 예약제), 전화 010-4234-5145·010-3465-5145, 이메일 sukmaria@hanmail.net·songtoma88@gmail.com. 네이버지도·카카오맵 길찾기와 자주 묻는 질문."
     path = "/contact/"
 
     body = f"""<main id="main">
-{page_hero("farm-strip.jpg", "논과 밭 사이 길을 따라 하우스와 교육 건물이 이어진 토마스농장 항공 사진", 1800, 1012, "오시는 길", "CONTACT &amp; DIRECTIONS", "사천 용현, 토마스농장으로 오시는 길", "경상남도 사천시 용현면 통양1길 221-67. 체험과 치유 프로그램은 사전 예약제로 운영되니, 방문 전에 날짜와 인원을 알려 주세요.", [("clock", HOURS), ("phone", TEL + " · " + TEL2), ("pin", "경남 사천시 용현면")])}
+{page_hero("farm-strip.jpg", "논과 밭 사이 길을 따라 하우스와 교육 건물이 이어진 토마스농장 항공 사진", 1800, 1012, "오시는 길", "CONTACT &amp; DIRECTIONS", "사천 용현, 토마스농장으로 오시는 길", "경상남도 사천시 용현면 통양1길 221-67. 체험과 치유 프로그램은 사전 예약제로 운영되니, 방문 전에 날짜와 인원을 알려 주세요.", [("clock", HOURS), ("phone", TEL + " · " + TEL2), ("pin", "경남 사천시 용현면")], caption="논과 밭 사이 길을 따라 농장으로 들어옵니다")}
 
 {quickbar([
     ("pin", "주소", "경남 사천시 용현면 통양1길 221-67"),
@@ -2806,7 +2823,7 @@ def build_contact():
             <span class="ico" aria-hidden="true">{ico('mail')}</span>
             <div>
               <span class="dt">이메일</span>
-              <span class="dd"><a href="mailto:{EMAIL}">{EMAIL}</a><span class="sub">보조: {EMAIL2}</span></span>
+              <span class="dd"><a href="mailto:{EMAIL}">{EMAIL}</a> <span class="who">{EMAIL_NAME}</span><span class="sub">보조: <a href="mailto:{EMAIL2}">{EMAIL2}</a> <span class="who">{EMAIL2_NAME}</span></span></span>
             </div>
           </li>
           <li>
