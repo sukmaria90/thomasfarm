@@ -221,6 +221,7 @@ PRODUCTS = [
         "desc": "대상자에 맞춰 1회부터 다회기 연간 프로그램까지 기획하는 맞춤형 치유힐링입니다.",
         "price": 40000, "rating": None, "reviews": None,
         "meta": "2시간 · 장애인·성인·어르신 단체 · 5명 이상 예약",
+        "mcat": "체험 프로그램", "mmeta": "2시간 · 5명 이상 단체 예약",
         "badge": "체험 예약", "sold": False, "cta": "스마트스토어에서 예약하기",
         "official": "들이좋아 치유힐링 프로그램(싱잉볼테라피, 곤충치유, 원예체험, 생태농장누리기 등)2시간",
     },
@@ -231,6 +232,7 @@ PRODUCTS = [
         "desc": "장수풍뎅이·넓적사슴벌레 유충 사육상자를 만들고 곤충을 만지고 생태농장을 둘러봅니다.",
         "price": 20000, "rating": "5", "reviews": "1",
         "meta": "2시간 · 1인 20,000원 · 5명 이상 단체 예약",
+        "mcat": "체험 프로그램", "mmeta": "2시간 · 5명 이상 단체 예약",
         "badge": None, "sold": False, "cta": "스마트스토어에서 예약하기",
         "official": "생태전환교육1(곤충유충사육상자만들기+곤충체험+생태농장 탐방)2시간",
     },
@@ -241,6 +243,7 @@ PRODUCTS = [
         "desc": "굼벵이 분변토로 나만의 반려화분을 만들고, 곤충체험과 생태농장 탐방을 함께 합니다.",
         "price": 20000, "rating": None, "reviews": None,
         "meta": "2시간 · 1인 20,000원 · 5명 이상 단체 예약",
+        "mcat": "체험 프로그램", "mmeta": "2시간 · 5명 이상 단체 예약",
         "badge": None, "sold": False, "cta": "스마트스토어에서 예약하기",
         "official": "생태전환교육2(원예체험+곤충체험+생태농장 탐방)2시간",
     },
@@ -251,6 +254,7 @@ PRODUCTS = [
         "desc": "곤충 성충 사육상자를 만들고 곤충체험과 생태농장 탐방을 함께 합니다.",
         "price": 40000, "rating": None, "reviews": None,
         "meta": "2시간 · 5명 이상 단체 예약 · 날짜와 프로그램은 전화 문의",
+        "mcat": "체험 프로그램", "mmeta": "2시간 · 5명 이상 단체 예약",
         "badge": None, "sold": False, "cta": "스마트스토어에서 예약하기",
         "official": "생태전환교육3(곤충성충 사육상자만들기+곤충체험+생태농장 탐방)2시간",
     },
@@ -261,6 +265,7 @@ PRODUCTS = [
         "desc": "국산 꽃벵이로 만든 고단백 건강환 선물세트입니다. 무첨가 청정건조 공법으로 만들었습니다.",
         "price": 120000, "was": 150000, "disc": "20", "rating": "4.93", "reviews": "14",
         "meta": "2g × 30포 × 3통 선물세트",
+        "mcat": "굼벵이환", "mmeta": "2g×30포 3통 선물세트",
         "badge": "선물세트", "sold": False, "cta": "스마트스토어에서 구매하기",
         "official": "굼벵이환 선물세트(2gx30포 3통) 국산 꽃벵이환 고단백 건강환 깐깐한농부",
     },
@@ -271,6 +276,7 @@ PRODUCTS = [
         "desc": "국산 꽃벵이로 만든 프리미엄 건강환입니다. 활력과 면역을 채우는 자연단백질환입니다.",
         "price": 50000, "rating": None, "reviews": None,
         "meta": "2g × 30포 1통",
+        "mcat": "굼벵이환", "mmeta": "2g×30포 1통",
         "badge": None, "sold": False, "cta": "스마트스토어에서 구매하기",
         "official": "굼벵이환 고단백 자연단백질 국산 꽃벵이환 2gx30포 1통 건강환 깐깐한농부",
     },
@@ -281,6 +287,7 @@ PRODUCTS = [
         "desc": "굼벵이 100% 원물만 사용해 저온 순환 건조했습니다. 환·파우더로 모두 활용할 수 있습니다.",
         "price": 50000, "rating": "5", "reviews": "11",
         "meta": "33g × 3통(100g) · 상품 설명에 무료배송 안내",
+        "mcat": "굼벵이 건조", "mmeta": "33g×3통 · 100g",
         "badge": "베스트", "sold": False, "cta": "스마트스토어에서 구매하기",
         "official": "굼벵이 건조 100g(33g×3통) 국산 자연단백질 부모님 선물 건강 영양 간식 토마스농장",
     },
@@ -291,6 +298,7 @@ PRODUCTS = [
         "desc": "첨가물 없이 국내에서 사육한 고소애(갈색거저리 유충)만으로 만든 건강 간식입니다.",
         "price": 63000, "rating": None, "reviews": None,
         "meta": "90포 · HACCP 인증",
+        "mcat": "고소애환", "mmeta": "2g×30포×3통 · HACCP",
         "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
         "official": "국내산 고소애환 90포 (2g×30포×3통) [HACCP 인증] 유산균 플러스",
     },
@@ -301,6 +309,7 @@ PRODUCTS = [
         "desc": "조영손박사 굼벵이환 100포입니다. 귀농생태마을 상품입니다.",
         "price": 129000, "rating": "5", "reviews": "7",
         "meta": "100포",
+        "mcat": "굼벵이환", "mmeta": "100포",
         "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
         "official": "조영손박사 굼벵이환 100포 [귀농생태마을]",
     },
@@ -311,6 +320,7 @@ PRODUCTS = [
         "desc": "돌자매천년초 생 줄기 5kg입니다. 가족이 텃밭에서 직접 기르기 시작한 천년초입니다.",
         "price": 70000, "was": 90000, "disc": "22", "rating": "5", "reviews": "1",
         "meta": "5kg · 가시 제거 안함",
+        "mcat": "천년초", "mmeta": "5kg · 산지직송",
         "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
         "official": "돌자매천년초 생 줄기 5kg(가시 제거 안함)",
     },
@@ -321,6 +331,7 @@ PRODUCTS = [
         "desc": "건강을 담은 단백쌀국수 8개입입니다. 배송비 3,000원이 있습니다.",
         "price": 24000, "rating": "4", "reviews": "1",
         "meta": "8개입 · 배송비 3,000원",
+        "mcat": "단백쌀국수", "mmeta": "8개입 · 배송비 3,000원",
         "badge": None, "sold": True, "cta": "스마트스토어에서 보기",
         "official": "건강을 담은 단백쌀국수 8개입 [귀농생태마을]",
     },
@@ -408,7 +419,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=8">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=9">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -918,13 +929,13 @@ def product_card(p, prefix="", compact=False):
             <img src="{prefix}assets/{p['img']}" width="640" height="640" alt="{p['name']} — {p['spec']}" loading="lazy" decoding="async">
           </a>
           <div class="product-body">
-            <div class="product-tagrow">{badge_html}<p class="product-cat">{p['spec']}</p></div>
+            <div class="product-tagrow">{badge_html}<p class="product-cat"><span class="cat-long">{p['spec']}</span><span class="cat-short">{p.get('mcat') or p['spec']}</span></p></div>
             <h3 class="product-title"><a {title_link}>{p['name']}</a></h3>
             <p class="product-desc">{p['desc']}</p>
             {rating_html}
             <div class="product-foot">
               {price_html}
-              <p class="product-meta">{p['meta']}</p>
+              <p class="product-meta"><span class="meta-long">{p['meta']}</span><span class="meta-short">{p.get('mmeta') or p['meta']}</span></p>
               {foot_actions}
             </div>
           </div>
