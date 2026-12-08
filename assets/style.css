@@ -208,18 +208,6 @@ strong {
   transform: translateY(-1px);
 }
 
-.btn-on-dark {
-  background: transparent;
-  color: var(--cream);
-  border-color: rgba(244, 241, 233, 0.4);
-}
-
-.btn-on-dark:hover {
-  background: var(--cream);
-  color: var(--ink);
-  border-color: var(--cream);
-}
-
 .btn-sm {
   padding: 11px 18px;
   font-size: 0.95rem;
@@ -879,26 +867,28 @@ strong {
   border-bottom: 1px solid rgba(181, 103, 52, 0.1);
 }
 
+/* 예약 안내 밴드 — 위(미색)·아래(흰색)와 이어지는 밝은 세이지
+   (2026-12-08: 다크 그린 밴드에서 밝은 톤으로 교체. .section--forest는 캐시된 HTML 호환용) */
+.section--sage,
 .section--forest {
-  background: linear-gradient(180deg, #2b4030 0%, #22331f 100%);
-  color: rgba(238, 241, 231, 0.82);
+  background: linear-gradient(180deg, #eff4e8 0%, #e4ecda 100%);
+  color: var(--ink-soft);
 }
 
-.section--forest h2,
-.section--forest h3 {
-  color: var(--cream);
-}
-
+.section--sage .eyebrow,
 .section--forest .eyebrow {
-  color: var(--gold-soft);
+  color: var(--gold);
 }
 
+.section--sage .eyebrow::before,
 .section--forest .eyebrow::before {
-  background: var(--gold-soft);
+  background: var(--gold);
+  opacity: 0.75;
 }
 
+.section--sage .section-head p,
 .section--forest .section-head p {
-  color: rgba(244, 241, 233, 0.72);
+  color: var(--muted);
 }
 
 .section--tight {
@@ -1859,23 +1849,25 @@ tr.is-sold th a {
   gap: 48px;
   align-items: center;
   padding: 52px 52px;
-  background: linear-gradient(135deg, #22301f 0%, #2f4630 100%);
+  background: linear-gradient(135deg, #fdfaf2 0%, #f3ead8 100%);
+  border: 1px solid rgba(164, 86, 31, 0.14);
   border-radius: 20px;
-  box-shadow: 0 18px 44px rgba(26, 38, 26, 0.22);
-  color: rgba(238, 241, 231, 0.82);
+  box-shadow: 0 12px 32px rgba(58, 74, 52, 0.1);
+  color: var(--ink-soft);
 }
 
 .cta-band .eyebrow {
-  color: var(--gold-soft);
+  color: var(--gold);
 }
 
 .cta-band .eyebrow::before {
-  background: var(--gold-soft);
+  background: var(--gold);
+  opacity: 0.75;
 }
 
 .cta-copy h2 {
   margin-top: 16px;
-  color: var(--cream);
+  color: var(--ink);
   font-size: clamp(1.5rem, 2.6vw, 2.05rem);
 }
 
@@ -1883,7 +1875,7 @@ tr.is-sold th a {
   margin-top: 16px;
   font-size: 1.02rem;
   line-height: 1.8;
-  color: rgba(244, 241, 233, 0.72);
+  color: var(--muted);
 }
 
 .cta-actions {
@@ -1892,24 +1884,15 @@ tr.is-sold th a {
   gap: 8px;
 }
 
-.cta-band .btn-ghost,
-.section--forest .btn-ghost {
-  background: rgba(238, 241, 231, 0.06);
-  color: var(--cream);
-  border-color: rgba(238, 241, 231, 0.42);
-}
-
-.cta-band .btn-ghost:hover {
-  background: var(--cream);
-  color: var(--ink);
-  border-color: var(--cream);
+.cta-band .btn-ghost {
+  background: rgba(255, 255, 255, 0.82);
 }
 
 .cta-side .cta-note {
   margin-top: 18px;
   font-size: 0.92rem;
   letter-spacing: 0.02em;
-  color: rgba(244, 241, 233, 0.55);
+  color: var(--muted);
 }
 
 /* ---------- about ---------- */
@@ -2096,7 +2079,7 @@ tr.is-sold th a {
 .steps li {
   position: relative;
   padding-top: 34px;
-  border-top: 1px solid rgba(244, 241, 233, 0.24);
+  border-top: 1px solid var(--line-strong);
   counter-increment: step;
 }
 
@@ -2108,7 +2091,7 @@ tr.is-sold th a {
   font-family: var(--serif);
   font-size: 0.94rem;
   letter-spacing: 0.14em;
-  color: var(--gold-soft);
+  color: var(--gold);
 }
 
 .steps h3 {
@@ -2120,7 +2103,7 @@ tr.is-sold th a {
   margin-top: 10px;
   font-size: 1.02rem;
   line-height: 1.78;
-  color: rgba(244, 241, 233, 0.7);
+  color: var(--ink-soft);
 }
 
 /* ---------- audience ---------- */
@@ -2809,8 +2792,9 @@ tr.is-sold th a {
 .site-footer {
   margin-top: 0;
   padding: 54px 0 28px;
-  background: var(--ink);
-  color: rgba(244, 241, 233, 0.66);
+  /* 2026-12-08: 거의 검정(#1f2a20)에서 한결 연한 올리브로 조정 (흰 로고·크림 글씨 대비 유지) */
+  background: #3b4e3d;
+  color: rgba(244, 241, 233, 0.78);
 }
 
 .footer-top {
@@ -2831,7 +2815,7 @@ tr.is-sold th a {
 }
 
 .site-footer .brand-sub {
-  color: rgba(244, 241, 233, 0.45);
+  color: rgba(244, 241, 233, 0.7);
 }
 
 .footer-tag {
@@ -2839,7 +2823,7 @@ tr.is-sold th a {
   max-width: 480px;
   font-size: 0.96rem;
   line-height: 1.8;
-  color: rgba(244, 241, 233, 0.6);
+  color: rgba(244, 241, 233, 0.78);
 }
 
 .footer-store {
@@ -2864,7 +2848,7 @@ tr.is-sold th a {
 .footer-links a {
   padding: 8px 0;
   font-size: 0.96rem;
-  color: rgba(244, 241, 233, 0.72);
+  color: rgba(244, 241, 233, 0.85);
   border-bottom: 1px solid transparent;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -2881,7 +2865,7 @@ tr.is-sold th a {
   padding: 26px 0;
   font-size: 0.9rem;
   line-height: 1.8;
-  color: rgba(244, 241, 233, 0.5);
+  color: rgba(244, 241, 233, 0.72);
 }
 
 .biz .sep {
@@ -2895,7 +2879,7 @@ tr.is-sold th a {
 .copy {
   font-size: 0.86rem;
   letter-spacing: 0.06em;
-  color: rgba(244, 241, 233, 0.38);
+  color: rgba(244, 241, 233, 0.62);
 }
 
 /* ---------- mobile cta ---------- */
