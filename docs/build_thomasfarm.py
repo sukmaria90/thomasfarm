@@ -59,13 +59,46 @@ OSM_EMBED = (
     "?bbox=128.0555%2C35.0324%2C128.0675%2C35.0414&layer=mapnik&marker=35.036923%2C128.061509"
 )
 
+# 내부 링크는 index.html을 쓰지 않고 폴더 경로로 통일한다(canonical·sitemap의 대표 URL과 일치).
+#   루트 페이지(prefix="")  → "about/", "programs/" …  / 홈은 "./"
+#   하위 페이지(prefix="../") → "../about/", "../programs/" … / 홈은 "../"
 NAV = [
-    ("홈", "index.html", "home"),
-    ("농장소개", "about/index.html", "about"),
-    ("체험·프로그램", "programs/index.html", "programs"),
-    ("스토어·상품", "store/index.html", "store"),
-    ("오시는 길", "contact/index.html", "contact"),
+    ("홈", "", "home"),
+    ("농장소개", "about/", "about"),
+    ("체험·프로그램", "programs/", "programs"),
+    ("스토어·상품", "store/", "store"),
+    ("오시는 길", "contact/", "contact"),
 ]
+
+
+# AEO: 온라인 예약 인원 기준과 치유힐링 가격 기준 — 모든 안내에서 같은 문장으로 쓴다.
+GROUP_NOTE = (
+    "온라인(스마트스토어) 예약은 5명 이상 단체 기준이며, "
+    "개인·소규모(2~4명) 방문은 전화(010-4234-5145·010-3465-5145) 또는 "
+    "네이버 톡톡으로 문의해 주세요."
+)
+HEALING_PRICE_NOTE = (
+    "스마트스토어 정규 2시간 상품(들이좋아 치유힐링)은 1인 40,000원이며, "
+    "기관·단체 맞춤형 프로그램은 인원과 구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내합니다."
+)
+
+# GEO: 수상·실적 검증 출처
+SRC_FNNEWS = "https://www.fnnews.com/news/202311201128377831"
+SRC_NEWSRO = "https://www.newsro.kr/articles/1474442"
+SRC_SACHEON = "https://www.sacheon.go.kr/agriculture/4000gaza/04451.web"
+
+
+def ext_link(href, text, cls=""):
+    """새 창으로 여는 외부 출처 링크."""
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="{href}" target="_blank" rel="noopener">{text}</a>'
+
+
+def nav_href(prefix, path):
+    """내부 폴더 링크 — index.html 없이 prefix와 폴더 경로만 합친다."""
+    if not path:
+        return prefix or "./"
+    return prefix + path
 
 # ---------------------------------------------------------------- icons
 I = {
@@ -444,11 +477,11 @@ def header(prefix, active):
     items = []
     for label, href, key in NAV:
         cur = ' aria-current="page"' if key == active else ""
-        items.append(f'        <li><a href="{prefix}{href}"{cur}>{label}</a></li>')
+        items.append(f'        <li><a href="{nav_href(prefix, href)}"{cur}>{label}</a></li>')
     nav_items = "\n".join(items)
     return f"""<header class="site-header">
   <div class="wrap header-in">
-    <a class="brand brand-logo-link" href="{prefix}index.html" aria-label="토마스농장 홈으로">
+    <a class="brand brand-logo-link" href="{nav_href(prefix, '')}" aria-label="토마스농장 홈으로">
       <img class="brand-logo" src="{prefix}assets/logo-transparent.png" alt="토마스농장" width="440" height="195" fetchpriority="high">
     </a>
     <nav class="nav main-nav" id="primary-nav" aria-label="주요 메뉴">
@@ -470,18 +503,18 @@ def footer(prefix):
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand-wrap">
-        <a class="brand brand-logo-link footer-logo-link" href="{prefix}index.html" aria-label="토마스농장 홈으로">
+        <a class="brand brand-logo-link footer-logo-link" href="{nav_href(prefix, '')}" aria-label="토마스농장 홈으로">
           <img class="footer-logo" src="{prefix}assets/logo-white.png" alt="토마스농장" width="440" height="195" loading="lazy">
         </a>
         <p class="footer-tag">경남 사천의 곤충·원예 교육·치유농장. 복지원예사·곤충산업전문가인 석영미·송광희 대표부부가 함께 운영하며, 곤충 한 마리와 흙 한 줌에서 시작하는 배움과 쉼을 나눕니다.</p>
         <a class="btn btn-gold btn-sm footer-store" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
       </div>
       <nav class="footer-links" aria-label="바로가기">
-        <a href="{prefix}index.html">홈</a>
-        <a href="{prefix}about/index.html">농장소개</a>
-        <a href="{prefix}programs/index.html">체험·프로그램</a>
-        <a href="{prefix}store/index.html">스토어·상품</a>
-        <a href="{prefix}contact/index.html">오시는 길</a>
+        <a href="{nav_href(prefix, '')}">홈</a>
+        <a href="{nav_href(prefix, 'about/')}">농장소개</a>
+        <a href="{nav_href(prefix, 'programs/')}">체험·프로그램</a>
+        <a href="{nav_href(prefix, 'store/')}">스토어·상품</a>
+        <a href="{nav_href(prefix, 'contact/')}">오시는 길</a>
         <a href="{STORE}" target="_blank" rel="noopener">스마트스토어</a>
         <a href="{BLOG}" target="_blank" rel="noopener">블로그</a>
         <a href="{IG}" target="_blank" rel="noopener">인스타그램</a>
@@ -540,9 +573,9 @@ def footer(prefix):
 """
 
 
-def breadcrumb(label):
+def breadcrumb(label, prefix="../"):
     return f"""    <ol class="breadcrumb">
-      <li><a href="../index.html">홈</a></li>
+      <li><a href="{nav_href(prefix, '')}">홈</a></li>
       <li aria-current="page">{label}</li>
     </ol>"""
 
@@ -554,7 +587,7 @@ def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, captio
     return f"""  <!-- 히어로 사진 교체: 아래 img의 src·width·height만 바꾸면 됩니다 (권장 16:9, 1800×1012) -->
   <section class="page-hero">
     <div class="wrap page-hero-in">
-{breadcrumb(crumb)}
+{breadcrumb(crumb, prefix)}
       <p class="eyebrow">{kicker}</p>
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
@@ -580,7 +613,7 @@ def split_page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, 
   <section class="page-hero page-hero--split">
     <div class="wrap page-hero-split">
       <div class="page-hero-copy">
-{breadcrumb(crumb)}
+{breadcrumb(crumb, prefix)}
         <p class="eyebrow">{kicker}</p>
         <h1>{title}</h1>
         <p class="lead">{lead}</p>
@@ -734,11 +767,11 @@ FAQ_HOME = [
     ),
     (
         "체험은 어떻게 예약하나요?",
-        "네이버 스마트스토어(smartstore.naver.com/kthomas)에서 체험 상품을 예약하거나 전화 010-4234-5145·010-3465-5145, 네이버 톡톡으로 문의하시면 됩니다. 날짜와 인원, 대상(학교·기관·가족 등)을 알려 주세요.",
+        "네이버 스마트스토어(smartstore.naver.com/kthomas)에서 체험 상품을 예약하거나 전화 010-4234-5145·010-3465-5145, 네이버 톡톡으로 문의하시면 됩니다. 온라인(스마트스토어) 예약은 5명 이상 단체 기준이며, 개인·소규모(2~4명) 방문은 전화(010-4234-5145·010-3465-5145) 또는 네이버 톡톡으로 문의해 주세요. 날짜와 인원, 대상(학교·기관·가족 등)을 알려 주세요.",
     ),
     (
         "체험 가격은 얼마인가요?",
-        "스마트스토어 판매가 기준으로 생태전환교육1·2(2시간)는 1인 20,000원, 생태전환교육3(성충 사육상자)과 들이좋아 치유힐링 2시간은 40,000원입니다. 단체·맞춤 프로그램은 인원과 내용에 따라 달라지므로 전화로 문의해 주세요.",
+        "스마트스토어 판매가 기준으로 생태전환교육1·2(2시간)는 1인 20,000원, 생태전환교육3(성충 사육상자)과 들이좋아 치유힐링 2시간은 40,000원입니다. 스마트스토어 정규 2시간 상품(들이좋아 치유힐링)은 1인 40,000원이며, 기관·단체 맞춤형 프로그램은 인원과 구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내합니다.",
     ),
     (
         "유치원·학교 단체도 참여할 수 있나요?",
@@ -761,7 +794,7 @@ FAQ_PROGRAMS = [
     ),
     (
         "최소 예약 인원이 있나요?",
-        "스마트스토어 체험 상품은 5명 이상 단체 예약을 기준으로 안내하고 있습니다. 개인·소규모 방문은 전화나 네이버 톡톡으로 일정을 확인해 주세요.",
+        "온라인(스마트스토어) 예약은 5명 이상 단체 기준이며, 개인·소규모(2~4명) 방문은 전화(010-4234-5145·010-3465-5145) 또는 네이버 톡톡으로 문의해 주세요.",
     ),
     (
         "아이도 참여할 수 있나요?",
@@ -769,7 +802,7 @@ FAQ_PROGRAMS = [
     ),
     (
         "체험 비용은 얼마인가요?",
-        "생태전환교육1·2(2시간)는 1인 20,000원, 생태전환교육3(성충 사육상자)과 들이좋아 치유힐링 2시간은 40,000원입니다. 치유힐링은 프로그램 내용에 따라 1인 3~5만원으로 안내되며, 자세한 금액은 전화로 확인해 주세요.",
+        "생태전환교육1·2(2시간)는 1인 20,000원, 생태전환교육3(성충 사육상자)은 1인 40,000원입니다. 스마트스토어 정규 2시간 상품(들이좋아 치유힐링)은 1인 40,000원이며, 기관·단체 맞춤형 프로그램은 인원과 구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내합니다.",
     ),
     (
         "프로그램 내용이 바뀔 수 있나요?",
@@ -834,6 +867,7 @@ CTA = f"""<section class="section section--tight">
           <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
         </div>
         <p class="cta-note">{HOURS} · 사전 예약제 · 5명 이상 단체 예약</p>
+        <p class="cta-note cta-note--group">{GROUP_NOTE}</p>
       </div>
     </div>
   </div>
@@ -891,7 +925,7 @@ def product_card(p, prefix="", compact=False):
     if p.get("rating"):
         rating_html = (
             f'<p class="product-rating"><span class="star">&#9733; {p["rating"]}</span>'
-            f'<span>리뷰 {p["reviews"]}</span></p>'
+            f'<span>리뷰 {p["reviews"]} · 네이버 스마트스토어 기준</span></p>'
         )
     else:
         rating_html = '<p class="product-rating product-rating--none" aria-hidden="true">&nbsp;</p>'
@@ -962,12 +996,12 @@ def program_card(p, prefix=""):
         cta = p["cta"]
         link_attr = ""
     return f"""        <article class="pcard" id="{p['id']}">
-          <a class="pcard-media" href="{prefix}programs/index.html#{p['id']}" aria-label="{p['title']} 자세히 보기">
+          <a class="pcard-media" href="{prefix}programs/#{p['id']}" aria-label="{p['title']} 자세히 보기">
             <img src="{prefix}assets/{p['img']}" width="640" height="480" alt="{p['alt']}" loading="lazy" decoding="async">
           </a>
           <div class="pcard-body">
             <span class="pcard-cat">{p['cat']}</span>
-            <h3><a href="{prefix}programs/index.html#{p['id']}">{p['title']}</a></h3>
+            <h3><a href="{prefix}programs/#{p['id']}">{p['title']}</a></h3>
             <p>{p['answer']}</p>
             <p class="pcard-meta">{ico('clock')}{p['time']} · {p['target']}</p>
             <p class="pcard-price"><strong>{p['price']}</strong></p>
@@ -991,7 +1025,7 @@ def build_home():
 
     price_rows = "".join(
         f"""            <tr>
-              <th scope="row"><a href="programs/index.html#{p['id']}">{p['title']}</a></th>
+              <th scope="row"><a href="programs/#{p['id']}">{p['title']}</a></th>
               <td>{p['time']}</td>
               <td>{p['price']}</td>
             </tr>"""
@@ -1015,7 +1049,7 @@ def build_home():
     <div class="wrap hero-in hero-in--tail">
       <div class="hero-actions">
         <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
-        <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
+        <a class="btn btn-ghost" href="programs/">{ico('bug')}프로그램 5가지 보기</a>
       </div>
       <ul class="hero-facts">
         <li>{ico('pin')}경남 사천시 용현면 통양1길 221-67</li>
@@ -1044,12 +1078,15 @@ def build_home():
       </div>
       <div class="trust-item">
         <strong>연간 1,100명 이상 방문</strong>
-        <span>학교·기관·장애인 단체가 함께하는 농장</span>
+        <span>2025년 12월 사천시 보도자료 기준 · 학교·기관·장애인 단체가 함께하는 농장</span>
       </div>
       <div class="trust-item">
         <strong>복지원예사 · 곤충산업전문가</strong>
         <span>석영미·송광희 대표부부가 직접 운영합니다</span>
       </div>
+    </div>
+    <div class="wrap">
+      <p class="table-note">출처: 2023 농촌진흥청 최우수상 — {ext_link(SRC_FNNEWS, "파이낸셜뉴스 2023-11-20 보도")} · 2025 경상남도지사 표창·연간 1,100명 이상 방문 — {ext_link(SRC_NEWSRO, "뉴스로 2025-12-08 보도(사천시 보도자료)")} · 농장 소개 — {ext_link(SRC_SACHEON, "사천시 공식 농촌교육농장 안내")}</p>
     </div>
   </section>
 
@@ -1064,7 +1101,7 @@ def build_home():
 {programs}
       </div>
       <div class="btn-row">
-        <a class="btn btn-ghost" href="programs/index.html">체험 프로그램 자세히 보기 {ico('arrow')}</a>
+        <a class="btn btn-ghost" href="programs/">체험 프로그램 자세히 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
@@ -1075,7 +1112,7 @@ def build_home():
         <div class="section-head">
           <p class="eyebrow">PRICE &amp; BOOKING</p>
           <h2>체험 가격과 예약 방법</h2>
-          <p>스마트스토어에 등록된 체험 상품 기준입니다. 2시간 과정이며, 5명 이상 단체 예약을 받습니다.</p>
+          <p>스마트스토어에 등록된 체험 상품 기준입니다. 2시간 과정이며, 5명 이상 단체 예약을 받습니다. 개인·소규모(2~4명) 방문은 전화나 네이버 톡톡으로 문의해 주세요.</p>
         </div>
         <div class="table-wrap">
           <table class="spec">
@@ -1088,7 +1125,8 @@ def build_home():
             </tbody>
           </table>
         </div>
-        <p class="table-note">가격은 2026년 12월 3일 네이버 스마트스토어 확인값입니다. 단체·맞춤 프로그램은 인원과 내용에 따라 달라지므로 전화로 문의해 주세요.</p>
+        <p class="table-note">가격은 2026년 12월 3일 네이버 스마트스토어 확인값입니다. {HEALING_PRICE_NOTE}</p>
+        <p class="table-note">{GROUP_NOTE}</p>
       </div>
       <aside class="reserve-card">
         <span class="reserve-icon" aria-hidden="true">{ico('store')}</span>
@@ -1110,7 +1148,7 @@ def build_home():
       </div>
       {featured}
       <div class="btn-row">
-        <a class="btn btn-primary" href="store/index.html">상품 11종 전체 보기 {ico('arrow')}</a>
+        <a class="btn btn-primary" href="store/">상품 11종 전체 보기 {ico('arrow')}</a>
         <a class="btn btn-ghost" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 바로가기</a>
       </div>
     </div>
@@ -1125,7 +1163,7 @@ def build_home():
         <p>이 프로그램은 2023년 농촌진흥청 ‘농촌교육농장 교육프로그램 중앙경진대회’에서 최우수상을 받았습니다. 2025년에는 치유농업 활성화 유공으로 경상남도지사 표창을 받았습니다.</p>
         <p>복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 농장을 가꾸고 프로그램을 기획하며, 학교·기관·장애인 단체와 함께해 왔습니다.</p>
         <div class="btn-row">
-          <a class="btn btn-ghost" href="about/index.html">농장과 대표 이야기 {ico('arrow')}</a>
+          <a class="btn btn-ghost" href="about/">농장과 대표 이야기 {ico('arrow')}</a>
         </div>
       </div>
       <figure class="split-figure">
@@ -1142,7 +1180,7 @@ def build_home():
         <h2>토마스농장 대표부부,<br>석영미 · 송광희</h2>
         <p>복지원예사·곤충산업전문가인 두 사람이 농장을 가꾸고, 프로그램을 기획하고, 현장에서 직접 진행합니다. 학교·기관·장애인 단체와 함께해 온 경험을 바탕으로 대상에 맞춰 활동을 고릅니다.</p>
         <div class="btn-row">
-          <a class="btn btn-ghost" href="about/index.html">농장소개 자세히 보기 {ico('arrow')}</a>
+          <a class="btn btn-ghost" href="about/">농장소개 자세히 보기 {ico('arrow')}</a>
         </div>
       </div>
       <div>
@@ -1195,7 +1233,7 @@ def build_home():
       </div>
 {faq_html(FAQ_HOME)}
       <div class="btn-row">
-        <a class="btn btn-ghost" href="contact/index.html">오시는 길·문의 보기 {ico('arrow')}</a>
+        <a class="btn btn-ghost" href="contact/">오시는 길·문의 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
@@ -1277,16 +1315,19 @@ def build_about():
             <span class="year">2023</span>
             <h3>농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상</h3>
             <p>‘굼벵이 분변토를 활용한 장미·허브 화분 만들기’ 프로그램으로 최우수상을 받았습니다. 식용곤충의 부산물을 활용한 생태전환 교육으로 높은 평가를 받았습니다.</p>
+            <p class="table-note">보도: {ext_link(SRC_FNNEWS, "파이낸셜뉴스 2023년 11월 20일")}</p>
           </li>
           <li>
             <span class="year">2025</span>
             <h3>경상남도 농촌자원사업 종합평가회 — 경상남도지사 표창</h3>
             <p>치유농업 활성화 유공으로 경상남도지사 표창을 수상했습니다. 곤충 테마 농장 운영과 다양한 체험 프로그램, 장애인 단체·학교와의 협업이 공로로 인정받았습니다.</p>
+            <p class="table-note">보도: {ext_link(SRC_NEWSRO, "뉴스로 2025년 12월 8일 보도(사천시 보도자료)")}</p>
           </li>
           <li>
             <span class="year">TODAY</span>
             <h3>연간 1,100명 이상이 찾아오는 교육·치유농장</h3>
             <p>매일 09:00~18:00 사전 예약제로 운영하며, 곤충체험·원예체험·치유 프로그램을 이어 가고 있습니다.</p>
+            <p class="table-note">연간 1,100명 이상 방문은 {ext_link(SRC_NEWSRO, "2025년 12월 사천시 보도자료")} 기준입니다.</p>
           </li>
         </ol>
         <div class="grid" style="gap:20px;">
@@ -1296,6 +1337,7 @@ def build_about():
               <span class="award-year">2023 · 농촌진흥청</span>
               <h3>농촌교육농장 교육프로그램 중앙경진대회 최우수상</h3>
               <p>굼벵이 분변토를 활용한 장미·허브 화분 만들기</p>
+              <p class="table-note">보도: {ext_link(SRC_FNNEWS, "파이낸셜뉴스")}</p>
             </div>
           </div>
           <div class="award-card">
@@ -1303,12 +1345,13 @@ def build_about():
             <div>
               <span class="award-year">2025 · 경상남도</span>
               <h3>농촌자원사업 종합평가회 경상남도지사 표창</h3>
-              <p>치유농업 활성화 유공 · 연간 1,100명 이상 방문</p>
+              <p>치유농업 활성화 유공 · 연간 1,100명 이상 방문 (2025년 12월 사천시 보도자료 기준)</p>
+              <p class="table-note">보도: {ext_link(SRC_NEWSRO, "뉴스로")}</p>
             </div>
           </div>
           <div class="note">
             {ico('info')}
-            <span>토마스농장의 수상과 활동은 사천시와 지역 언론을 통해 소개되었습니다. 방문 전 최신 운영 일정은 전화나 네이버 톡톡으로 확인해 주세요.</span>
+            <span>토마스농장의 수상과 활동은 사천시와 지역 언론을 통해 소개되었습니다. {ext_link(SRC_SACHEON, "사천시 공식 농촌교육농장 소개")}에서도 확인할 수 있습니다. 방문 전 최신 운영 일정은 전화나 네이버 톡톡으로 확인해 주세요.</span>
           </div>
         </div>
       </div>
@@ -1345,7 +1388,7 @@ def build_about():
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="../programs/index.html">체험·치유 프로그램 보기 {ico('arrow')}</a>
+        <a class="btn btn-primary" href="../programs/">체험·치유 프로그램 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
@@ -1439,7 +1482,7 @@ def build_programs():
 
 {quickbar([
     ("clock", "소요 시간", "2시간 과정 (생태틀밭은 협의)"),
-    ("users", "예약 인원", "5명 이상 단체 예약 · 개인은 전화 문의"),
+    ("users", "예약 인원", "5명 이상 단체 · 개인·2~4명은 전화·톡톡 문의"),
     ("won", "판매가", "1인 20,000원 · 40,000원"),
     ("store", "예약", "네이버 스마트스토어 kthomas"),
 ])}
@@ -1463,7 +1506,8 @@ def build_programs():
           </tbody>
         </table>
       </div>
-      <p class="table-note">가격은 2026년 12월 3일 네이버 스마트스토어 확인값입니다. 들이좋아 치유힐링은 프로그램 내용에 따라 1인 3~5만원으로 안내되며, 자세한 금액은 전화로 확인해 주세요.</p>
+      <p class="table-note">가격은 2026년 12월 3일 네이버 스마트스토어 확인값입니다. {HEALING_PRICE_NOTE}</p>
+      <p class="table-note">{GROUP_NOTE}</p>
     </div>
   </section>
 
@@ -1477,7 +1521,7 @@ def build_programs():
 {prog_html}
       <div class="note" style="margin-top:32px;">
         {ico('info')}
-        <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화 010-4234-5145·010-3465-5145로 확인하시거나 네이버 톡톡으로 문의해 주세요.</span>
+        <span>프로그램의 세부 내용과 일정은 농장 사정과 계절에 따라 조정될 수 있습니다. 방문 전 전화 010-4234-5145·010-3465-5145로 확인하시거나 네이버 톡톡으로 문의해 주세요. 기관·단체의 다회기 프로그램은 <a href="#institution">기관대상 다회기 치유농업 안내</a>에서 대상·회차·활동·상담 절차를 확인하실 수 있습니다.</span>
       </div>
     </div>
   </section>
@@ -1545,6 +1589,52 @@ def build_programs():
         {ico('info')}
         <span>{INSTITUTION_TEXT} {INSTITUTION_NOTE} 기관명과 인원, 희망 시기를 알려 주시면 상담해 드립니다.</span>
       </div>
+      <div class="btn-row" style="margin-top:22px;">
+        <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}기관 맞춤 상담 톡톡</a>
+        <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="institution">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FOR ORGANIZATIONS</p>
+        <h2>기관대상 다회기 치유농업 프로그램</h2>
+        <p>발달장애인·복지·요양·어르신·학교 기관이 참여자를 대상으로 1회부터 연간 다회기까지 운영하는 맞춤형 치유농업 프로그램입니다. 기관 담당자가 대상·회차·활동·상담 절차를 한눈에 보고 판단하실 수 있도록 정리했습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="spec">
+          <caption class="sr-only">기관대상 다회기 치유농업 프로그램의 대상, 회차, 활동 예시, 비용, 상담 절차</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">내용</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">대상</th>
+              <td>발달장애인·복지·요양·어르신·학교 기관 단체 — 참여자의 상태와 목적에 맞춰 활동과 난이도를 조정합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">회차</th>
+              <td>1회 체험부터 연간 다회기까지 · 회차와 간격(주 1회·월 1회 등)은 기관 일정에 맞춰 협의합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">활동 예시</th>
+              <td>들멍·논멍·어싱(맨발 걷기) · 싱잉볼테라피 · 원예치유(허브 화분·꽃다발) · 곤충치유 — 계절과 대상에 맞춰 고릅니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">비용</th>
+              <td>스마트스토어 정규 2시간 상품 기준 1인 40,000원 · 기관 맞춤형은 인원·구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">상담 절차</th>
+              <td>① 전화·네이버 톡톡 문의 → ② 대상·목적 상담 → ③ 회차·일정·비용 확정</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">{GROUP_NOTE}</p>
       <div class="btn-row" style="margin-top:22px;">
         <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}기관 맞춤 상담 톡톡</a>
         <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
@@ -1652,7 +1742,7 @@ def build_store():
       <div class="section-head">
         <p class="eyebrow">EXPERIENCE</p>
         <h2>체험 예약 상품 4종</h2>
-        <p>2시간 과정이며 5명 이상 단체 예약을 받습니다. 결제 후 날짜와 프로그램을 전화로 알려 주세요.</p>
+        <p>2시간 과정이며 5명 이상 단체 예약을 받습니다. 결제 후 날짜와 프로그램을 전화로 알려 주세요. {GROUP_NOTE}</p>
       </div>
       {product_grid(program_items, "../")}
     </div>
@@ -1679,13 +1769,13 @@ def build_store():
       <div class="section-head">
         <p class="eyebrow">ALL PRODUCTS</p>
         <h2>상품 11종 한눈에 보기</h2>
-        <p>2026년 12월 3일 네이버 스마트스토어에서 확인한 가격과 상태입니다.</p>
+        <p>2026년 12월 3일 네이버 스마트스토어에서 확인한 가격과 상태입니다. 평점과 리뷰는 네이버 스마트스토어에 등록된 값입니다.</p>
       </div>
       <div class="table-wrap">
         <table class="spec spec--wide">
           <caption class="sr-only">토마스농장 스마트스토어 상품 11종의 구성, 가격, 평점, 판매 상태</caption>
           <thead>
-            <tr><th scope="col">상품</th><th scope="col">구성</th><th scope="col">가격</th><th scope="col">평점·리뷰</th><th scope="col">상태</th></tr>
+            <tr><th scope="col">상품</th><th scope="col">구성</th><th scope="col">가격</th><th scope="col">평점·리뷰 (네이버 스마트스토어)</th><th scope="col">상태</th></tr>
           </thead>
           <tbody>
 {all_rows}
@@ -1694,7 +1784,7 @@ def build_store():
       </div>
       <div class="note" style="margin-top:24px;">
         {ico('info')}
-        <span>가격·재고·배송비는 판매자가 조정할 수 있습니다. 결제 전 스마트스토어 상품 페이지의 최종 금액을 확인해 주세요. 체험 상품의 세부 내용은 전화 010-4234-5145·010-3465-5145로 문의해 주세요.</span>
+        <span>가격·재고·배송비는 판매자가 조정할 수 있습니다. 결제 전 스마트스토어 상품 페이지의 최종 금액을 확인해 주세요. 평점과 리뷰는 네이버 스마트스토어 기준입니다. 체험 상품의 세부 내용은 전화 010-4234-5145·010-3465-5145로 문의해 주세요.</span>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 전체 상품 보기</a>
@@ -1748,12 +1838,9 @@ def build_store():
             },
         }
         if p.get("rating"):
-            d["aggregateRating"] = {
-                "@type": "AggregateRating",
-                "ratingValue": p["rating"],
-                "reviewCount": p["reviews"],
-                "bestRating": "5",
-            }
+            # Google 리뷰 스니펫 정책: 외부(스마트스토어) 평점을 페이지 평가로 표시하는
+            # AggregateRating 구조화 데이터는 넣지 않는다. 평점·리뷰는 본문과 표에 출처와 함께만 표기.
+            pass
         product_ld.append(d)
 
     itemlist = {
@@ -1785,7 +1872,7 @@ DETAILS = {
         "slug": "healing-program",
         "title": "들이좋아 치유힐링 2시간 예약 | 사천 토마스농장 치유농업 프로그램",
         "desc": "경남 사천 토마스농장 들이좋아 치유힐링 2시간. 싱잉볼테라피·아로마테라피·곤충치유·원예체험·생태농장 누리기로 구성한 단체 프로그램입니다. 장애인·성인·어르신 단체가 참여하며, 1인 40,000원, 5명 이상 예약, 네이버 스마트스토어에서 예약 후 전화로 일정 확정.",
-        "answer": "들이좋아 치유힐링은 싱잉볼테라피·곤충치유·원예체험·생태농장 누리기를 한 자리에 담은 2시간 단체 프로그램입니다. 장애인·성인·어르신 단체를 대상으로 하며, 1인 40,000원이고 5명 이상부터 예약할 수 있습니다. 참여하는 분들에 맞춰 1회부터 다회기 연간 프로그램까지 기획합니다.",
+        "answer": "들이좋아 치유힐링은 싱잉볼테라피·곤충치유·원예체험·생태농장 누리기를 한 자리에 담은 2시간 단체 프로그램입니다. 장애인·성인·어르신 단체를 대상으로 하며, 스마트스토어 정규 2시간 상품은 1인 40,000원이고 5명 이상부터 예약할 수 있습니다. 기관·단체 맞춤형 프로그램은 인원과 구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내하며, 1회부터 다회기 연간 프로그램까지 기획합니다.",
         "facts": [("clock", "2시간"), ("users", "5명 이상 단체"), ("won", "1인 40,000원"), ("pin", "경남 사천 용현")],
         "points": [
             "싱잉볼테라피와 아로마테라피로 굳은 몸과 마음을 풀어놓습니다.",
@@ -1795,8 +1882,10 @@ DETAILS = {
         "spec": [
             ("프로그램", "들이좋아 치유힐링 2시간 (대상 맞춤형)"),
             ("소요 시간", "2시간"),
-            ("인원·가격", "5명 이상 단체 · 1인 40,000원"),
+            ("인원·가격", "5명 이상 단체 · 1인 40,000원 (스마트스토어 정규 2시간 상품)"),
             ("대상", "장애인·성인·어르신 단체"),
+            ("맞춤형 프로그램", "기관·단체 맞춤형은 인원과 구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내"),
+            ("회차", "1회부터 연간 다회기까지 · 회차·간격은 기관 일정에 맞춰 협의"),
             ("장소", ADDR),
             ("운영 시간", HOURS + " · 사전 예약제"),
             ("예약 방법", "네이버 스마트스토어에서 결제한 뒤 전화로 날짜·프로그램 확정"),
@@ -1834,14 +1923,16 @@ DETAILS = {
                 "한 번으로 끝내지 않고 다회기로 이어가려는 단체",
             ]),
             ("info", "예약·이용 안내", [
-                "5명 이상 단체부터 예약할 수 있습니다.",
+                "온라인(스마트스토어) 예약은 5명 이상 단체 기준입니다.",
+                "개인·소규모(2~4명) 방문은 전화(010-4234-5145·010-3465-5145)나 네이버 톡톡으로 문의해 주세요.",
                 "날짜와 프로그램은 전화로 한 번 더 문의해 주세요.",
                 "스마트스토어에서 결제한 뒤 전화·톡톡으로 일정을 확정합니다.",
                 "운영 시간은 매일 09:00~18:00, 사전 예약제입니다.",
             ]),
         ],
         "faq": [
-            ("몇 명부터 예약할 수 있나요?", "5명 이상 단체부터 예약할 수 있습니다. 1인 40,000원이며, 인원과 프로그램 구성에 따라 달라질 수 있으니 전화 010-4234-5145·010-3465-5145로 상담해 주세요."),
+            ("몇 명부터 예약할 수 있나요?", "온라인(스마트스토어) 예약은 5명 이상 단체 기준이며, 스마트스토어 정규 2시간 상품은 1인 40,000원입니다. 개인·소규모(2~4명) 방문은 전화(010-4234-5145·010-3465-5145) 또는 네이버 톡톡으로 문의해 주세요."),
+            ("기관·단체 맞춤 프로그램 비용은 얼마인가요?", "스마트스토어 정규 2시간 상품(들이좋아 치유힐링)은 1인 40,000원이며, 기관·단체 맞춤형 프로그램은 인원과 구성에 따라 1인 30,000~50,000원 범위로 상담 후 안내합니다."),
             ("누가 참여하는 프로그램인가요?", "장애인·성인·어르신 단체가 참여합니다. 복지관·요양·장애인 단체의 다회기 프로그램으로도 운영하며, 참여하는 분들의 상태와 목적에 맞춰 활동과 난이도를 조정합니다."),
             ("프로그램 내용을 우리 단체에 맞출 수 있나요?", "네. 상품 안내에도 대상자에 맞춰 1회부터 다회기 연간 프로그램까지 맞춤으로 기획한다고 적혀 있습니다. 원하는 주제와 시간을 알려 주시면 그에 맞춰 구성합니다."),
             ("예약은 어떻게 하나요?", "네이버 스마트스토어에서 상품을 결제한 뒤, 원하는 날짜와 인원, 프로그램을 전화나 네이버 톡톡으로 알려 주시면 일정을 확정합니다."),
@@ -1853,7 +1944,7 @@ DETAILS = {
         "title": "생태전환교육 1 · 곤충 유충 사육상자 만들기 2시간 | 사천 토마스농장",
         "desc": "경남 사천 토마스농장 생태전환교육 1(2시간). 곤충 유충 사육상자 만들기 + 곤충체험 + 생태농장 탐방. 장수풍뎅이·넓적사슴벌레 유충 사육상자를 직접 만들어 가져갑니다. 1인 20,000원, 5명 이상 단체 예약.",
         "answer": "생태전환교육 1은 곤충 유충 사육상자를 직접 만들고, 곤충을 오감으로 만지고, 생태농장을 둘러보는 2시간 체험입니다. 1인 20,000원이며 5명 이상 단체부터 예약할 수 있습니다.",
-        "facts": [("clock", "2시간"), ("users", "5명 이상 단체"), ("won", "1인 20,000원"), ("medal", "평점 5.0 · 리뷰 1")],
+        "facts": [("clock", "2시간"), ("users", "5명 이상 단체"), ("won", "1인 20,000원"), ("medal", "평점 5.0 · 리뷰 1 · 네이버 스마트스토어")],
         "points": [
             "장수풍뎅이·넓적사슴벌레 유충 사육상자를 직접 만듭니다.",
             "살아 있는 곤충을 보고 만지는 오감 체험입니다.",
@@ -1870,7 +1961,7 @@ DETAILS = {
             ("운영 시간", HOURS + " · 사전 예약제"),
             ("예약 방법", "네이버 스마트스토어에서 결제한 뒤 전화로 날짜·프로그램 확정"),
             ("진행", "토마스와 앤 (복지원예사·곤충산업전문가)"),
-            ("평점", "5.0 · 리뷰 1건 (스마트스토어 기준)"),
+            ("평점", "5.0 · 리뷰 1건 (네이버 스마트스토어 기준)"),
             ("기준", "2026년 12월 4일 네이버 스마트스토어 상품 안내 기준"),
         ],
         "intro": (
@@ -2044,7 +2135,7 @@ DETAILS = {
         "title": "굼벵이환 선물세트 2g×30포×3통 | 국산 꽃벵이환 120,000원 | 토마스농장",
         "desc": "토마스농장 굼벵이환 선물세트(2g×30포×3통). 국내산 흰점박이꽃무지유충 95%와 국내산 찹쌀풀 5%로 만든 고단백 건강환입니다. 150,000원에서 20% 할인한 120,000원, 무료배송, 평점 4.93·리뷰 14. 네이버 스마트스토어에서 구매.",
         "answer": "굼벵이환 선물세트는 국내산 흰점박이꽃무지유충 95%와 국내산 찹쌀풀 5%로 만든 2g 스틱환 30포를 3통으로 묶은 상품입니다. 150,000원에서 20% 할인한 120,000원이며 무료배송입니다.",
-        "facts": [("store", "2g×30포×3통"), ("won", "120,000원 (20% 할인)"), ("truck", "무료배송"), ("award", "평점 4.93 · 리뷰 14")],
+        "facts": [("store", "2g×30포×3통"), ("won", "120,000원 (20% 할인)"), ("truck", "무료배송"), ("award", "평점 4.93 · 리뷰 14 · 네이버 스마트스토어")],
         "points": [
             "국내산 흰점박이꽃무지유충 95%·국내산 찹쌀풀 5%로 만든 환입니다.",
             "1일 1~2회, 1회 1포(2g)를 물과 함께 먹습니다.",
@@ -2062,7 +2153,7 @@ DETAILS = {
             ("보관 방법", "직사광선을 피해 서늘한 곳, 개봉 후 밀폐 보관"),
             ("가격", "150,000원 → 120,000원 (20% 할인)"),
             ("배송", "무료배송 (제주·도서지역 4,000원 추가) · 무료 교환·반품(최초 1회)"),
-            ("평점", "4.93 · 리뷰 14건 (스마트스토어 기준)"),
+            ("평점", "4.93 · 리뷰 14건 (네이버 스마트스토어 기준)"),
             ("기준", "2026년 12월 4일 네이버 스마트스토어 상품 정보 기준"),
         ],
         "intro": (
@@ -2126,7 +2217,7 @@ DETAILS = {
             ("보관 방법", "직사광선을 피해 서늘한 곳, 개봉 후 밀폐 보관"),
             ("가격", "50,000원"),
             ("배송", "무료배송 (제주·도서지역 4,000원 추가) · 무료 교환·반품(최초 1회)"),
-            ("평점", "아직 등록된 리뷰가 없습니다 (스마트스토어 기준)"),
+            ("평점", "아직 등록된 리뷰가 없습니다 (네이버 스마트스토어 기준)"),
             ("기준", "2026년 12월 4일 네이버 스마트스토어 상품 정보 기준"),
         ],
         "intro": (
@@ -2172,7 +2263,7 @@ DETAILS = {
         "title": "굼벵이 건조 100g (33g×3통) | 국산 굼벵이 100% 저온 건조 | 토마스농장",
         "desc": "토마스농장 굼벵이 건조 100g(33g×3통). 국내산 굼벵이 100%를 저온 순환 건조한 자연단백질 간식입니다. 50,000원, 무료배송, 평점 5.0·리뷰 11. 갈아서 물·요거트·주스에 타거나 요리에 넣어 드세요.",
         "answer": "굼벵이 건조 100g은 국내산 굼벵이 100%를 저온 순환 건조한 33g 3통 구성입니다. 50,000원, 무료배송이며 갈아서 물·요거트·주스에 타거나 볶음밥·죽 같은 요리에 넣어 먹습니다.",
-        "facts": [("store", "33g×3통 (100g)"), ("won", "50,000원"), ("truck", "무료배송"), ("award", "평점 5.0 · 리뷰 11")],
+        "facts": [("store", "33g×3통 (100g)"), ("won", "50,000원"), ("truck", "무료배송"), ("award", "평점 5.0 · 리뷰 11 · 네이버 스마트스토어")],
         "points": [
             "국내산 굼벵이 100%만 사용했습니다.",
             "저온 순환 건조로 고소하고 바삭한 식감을 살렸습니다.",
@@ -2190,7 +2281,7 @@ DETAILS = {
             ("보관 방법", "실온 보관 · 개봉 후 밀폐용기에 담아 냉장 또는 냉동"),
             ("가격", "50,000원"),
             ("배송", "무료배송 (제주·도서지역 4,000원 추가) · 무료 교환·반품(최초 1회)"),
-            ("평점", "5.0 · 리뷰 11건 (스마트스토어 기준)"),
+            ("평점", "5.0 · 리뷰 11건 (네이버 스마트스토어 기준)"),
             ("기준", "2026년 12월 4일 네이버 스마트스토어 상품 정보 기준"),
         ],
         "intro": (
@@ -2270,7 +2361,7 @@ STORY = {
         [
             "생태전환교육 3은 유충이 아니라 성충 사육상자를 만드는 프로그램입니다. 사육통에 발효톱밥과 흙을 채우고, 통나무와 먹이를 놓아 성충이 기어오르고 숨을 수 있는 공간을 만듭니다. 완성된 상자에 장수풍뎅이 또는 넓적사슴벌레 성충이 들어갑니다.",
             "키트에는 사육통, 참나무 발효톱밥, 먹이, 곤충이 함께 준비됩니다. 만드는 곤충은 계절에 따라 정해지며, 그날 어떤 성충이 준비되는지는 방문 시점에 따라 달라집니다. 만든 상자는 집으로 가져가 성충을 키우는 데 씁니다.",
-            "유충 사육상자를 만드는 생태전환교육 1보다 재료와 구성이 많아 판매가가 40,000원입니다. 상품 안내의 설명에는 '2시간 1인 2만원'으로 적힌 부분이 있으나 실제 판매가는 40,000원이므로, 예약 전에 전화로 한 번 더 확인해 주세요.",
+            "유충 사육상자를 만드는 생태전환교육 1보다 재료와 구성이 많아 판매가가 40,000원입니다. 스마트스토어 판매가도 1인 40,000원으로 안내되어 있습니다.",
         ],
     ),
     "hwan-gift-set": (
@@ -2502,8 +2593,8 @@ def price_block(p, big=False):
 
 def product_breadcrumb(name):
     return f"""      <ol class="breadcrumb">
-        <li><a href="../../index.html">홈</a></li>
-        <li><a href="../index.html">스토어·상품</a></li>
+        <li><a href="../../">홈</a></li>
+        <li><a href="../">스토어·상품</a></li>
         <li aria-current="page">{name}</li>
       </ol>"""
 
@@ -2566,7 +2657,7 @@ def build_product_page(p):
     if p.get("rating"):
         rating_html = (
             f'          <p class="pd-rating"><span class="star">&#9733; {p["rating"]}</span>'
-            f'<span>리뷰 {p["reviews"]}건 · 스마트스토어 기준</span></p>'
+            f'<span>리뷰 {p["reviews"]}건 · 네이버 스마트스토어 기준</span></p>'
         )
 
     badge = ""
@@ -2778,7 +2869,7 @@ def build_product_page(p):
       </div>
       <div class="pd-related">
 {related_html}
-        <a href="../index.html">{ico('store')}스토어·상품 전체 보기</a>
+        <a href="../">{ico('store')}스토어·상품 전체 보기</a>
       </div>
     </div>
   </section>
@@ -2815,12 +2906,9 @@ def build_product_page(p):
             {"@type": "PropertyValue", "name": "장소", "value": ADDR},
         ]
     if p.get("rating"):
-        product_ld["aggregateRating"] = {
-            "@type": "AggregateRating",
-            "ratingValue": p["rating"],
-            "reviewCount": p["reviews"],
-            "bestRating": "5",
-        }
+        # Google 리뷰 스니펫 정책: 스마트스토어 평점을 페이지 자체 평가로 주장하는
+        # AggregateRating은 구조화 데이터에 넣지 않는다(본문에 출처와 함께만 표기).
+        pass
 
     webp = webpage(path, d["title"], d["desc"], "assets/" + p["img"])
     webp["breadcrumb"] = {"@id": SITE + path + "#breadcrumb"}
@@ -2957,7 +3045,7 @@ def build_contact():
         <a class="btn btn-primary" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡으로 단체 문의</a>
         <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
         <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
-        <a class="btn btn-ghost" href="../programs/index.html">프로그램·가격 보기 {ico('arrow')}</a>
+        <a class="btn btn-ghost" href="../programs/">프로그램·가격 보기 {ico('arrow')}</a>
       </div>
     </div>
   </section>
@@ -2999,7 +3087,7 @@ FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 PRODUCT_URLS = "".join(
     f"""  <url>
     <loc>{SITE}/store/{DETAILS[p["id"]]["slug"]}/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3012,31 +3100,31 @@ SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>{site}/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>{site}/programs/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>{site}/store/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>{site}/about/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>{site}/contact/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
