@@ -2666,6 +2666,7 @@ def build_product_page(p):
 
     cta_lead = "체험을 예약하시려면" if is_prog else "구매하시려면"
     cta_unit = "결제 후 전화로 날짜와 프로그램을 확정합니다." if is_prog else "가격·재고·배송비는 스마트스토어 상품 페이지가 기준입니다."
+    cta_group_note = f'\n          <p class="cta-note">{GROUP_NOTE}</p>' if is_prog else ""
 
     photos = PHOTOS[slug]
     slides = "\n".join(
@@ -2860,7 +2861,7 @@ def build_product_page(p):
             <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
             <a class="btn btn-ghost" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}톡톡 문의</a>
           </div>
-          <p class="cta-note">{HOURS} · 사전 예약제</p>
+          <p class="cta-note">{HOURS} · 사전 예약제</p>{cta_group_note}
         </div>
       </div>
       <div class="section-head" style="margin-top:44px;">
