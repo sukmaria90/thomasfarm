@@ -1837,10 +1837,8 @@ def build_store():
                 "seller": {"@id": SITE + "/#organization"},
             },
         }
-        if p.get("rating"):
-            # Google 리뷰 스니펫 정책: 외부(스마트스토어) 평점을 페이지 평가로 표시하는
-            # AggregateRating 구조화 데이터는 넣지 않는다. 평점·리뷰는 본문과 표에 출처와 함께만 표기.
-            pass
+        # Google 리뷰 스니펫 정책: 외부(스마트스토어) 평점을 페이지 자체 평가처럼 주장하는
+        # AggregateRating 구조화 데이터는 넣지 않는다. 평점·리뷰는 본문과 표에 출처와 함께만 표기.
         product_ld.append(d)
 
     itemlist = {
@@ -2906,10 +2904,8 @@ def build_product_page(p):
             {"@type": "PropertyValue", "name": "최소 인원", "value": "5명 이상 단체"},
             {"@type": "PropertyValue", "name": "장소", "value": ADDR},
         ]
-    if p.get("rating"):
-        # Google 리뷰 스니펫 정책: 스마트스토어 평점을 페이지 자체 평가로 주장하는
-        # AggregateRating은 구조화 데이터에 넣지 않는다(본문에 출처와 함께만 표기).
-        pass
+    # Google 리뷰 스니펫 정책: 스마트스토어 평점을 페이지 자체 평가로 주장하는
+    # AggregateRating은 구조화 데이터에 넣지 않는다(본문에 출처와 함께만 표기).
 
     webp = webpage(path, d["title"], d["desc"], "assets/" + p["img"])
     webp["breadcrumb"] = {"@id": SITE + path + "#breadcrumb"}
