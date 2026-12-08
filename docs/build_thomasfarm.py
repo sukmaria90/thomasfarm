@@ -419,7 +419,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=9">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -548,7 +548,7 @@ def breadcrumb(label):
 
 
 def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, caption="", prefix="../"):
-    """메뉴 히어로 — 텍스트(흰 배경)와 와이드 사진을 분리해 겹치지 않게 배치."""
+    """메뉴 히어로 — 제목·소개 글 바로 밑에 와이드 사진, 배지(pills)는 사진 아래."""
     pill_html = "\n        ".join(f'<span class="pill">{ico(i)}{t}</span>' for i, t in pills)
     cap_html = f"\n    <figcaption>{caption}</figcaption>" if caption else ""
     return f"""  <!-- 히어로 사진 교체: 아래 img의 src·width·height만 바꾸면 됩니다 (권장 16:9, 1800×1012) -->
@@ -558,18 +558,23 @@ def page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, captio
       <p class="eyebrow">{kicker}</p>
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
-      <div class="page-hero-meta">
-        {pill_html}
-      </div>
     </div>
     <figure class="page-hero-band">
       <img src="{prefix}assets/{img}" width="{width}" height="{height}" alt="{alt}" fetchpriority="high" decoding="async">{cap_html}
     </figure>
+    <div class="wrap page-hero-in page-hero-in--tail">
+      <div class="page-hero-meta">
+        {pill_html}
+      </div>
+    </div>
   </section>"""
 
 
 def split_page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, figcap, prefix="../"):
-    """스토어 히어로 — 텍스트 패널 + 제품 사진 (제품 사진 해상도를 살리는 분할형)"""
+    """스토어 히어로 — 제목·소개 글 바로 밑에 사진(데스크톱은 오른쪽 단, 모바일은 글 밑), 배지는 사진 아래.
+
+    데스크톱: 2단 그리드(왼쪽 글+배지 / 오른쪽 사진). 모바일: 글 → 사진 → 배지 순서.
+    """
     pill_html = "\n        ".join(f'<span class="pill">{ico(i)}{t}</span>' for i, t in pills)
     return f"""  <!-- 히어로 사진 교체: 아래 img의 src만 바꾸면 됩니다. 제품 모음 가로 사진(1600×1000 내외)을 권장합니다 -->
   <section class="page-hero page-hero--split">
@@ -579,14 +584,14 @@ def split_page_hero(img, alt, width, height, crumb, kicker, title, lead, pills, 
         <p class="eyebrow">{kicker}</p>
         <h1>{title}</h1>
         <p class="lead">{lead}</p>
-        <div class="page-hero-meta">
-        {pill_html}
-        </div>
       </div>
       <figure class="page-hero-figure">
         <img src="{prefix}assets/{img}" width="{width}" height="{height}" alt="{alt}" fetchpriority="high" decoding="async">
         <figcaption>{figcap}</figcaption>
       </figure>
+      <div class="page-hero-meta">
+        {pill_html}
+      </div>
     </div>
   </section>"""
 
@@ -1000,15 +1005,6 @@ def build_home():
         <p class="hero-kicker">경남 사천 · 곤충·원예 교육·치유농장</p>
         <h1>흙과 곤충, 사람을 잇는 농장</h1>
         <p class="hero-lead">남해바다가 시작되는 사천만과 항공우주청이 있는 사천 용현의 작은농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
-          <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
-        </div>
-        <ul class="hero-facts">
-          <li>{ico('pin')}경남 사천시 용현면 통양1길 221-67</li>
-          <li>{ico('clock')}{HOURS} · 사전 예약제</li>
-          <li>{ico('phone')}<a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></li>
-        </ul>
       </div>
       <div class="hero-stamp"><span>2023</span><strong>농촌진흥청</strong>최우수상</div>
     </div>
@@ -1016,6 +1012,17 @@ def build_home():
       <img src="assets/hero-thomas-farm-sign.jpg" width="1672" height="941" alt="나무 울타리에 걸린 '토마스농장 THOMAS FARM' 목제 현판 — 너머로 금빛 들판과 산이 펼쳐집니다" fetchpriority="high" decoding="async">
       <figcaption>경남 사천시 용현면 통양1길 — 들판을 마주한 토마스농장 현판</figcaption>
     </figure>
+    <div class="wrap hero-in hero-in--tail">
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어에서 체험 예약</a>
+        <a class="btn btn-ghost" href="programs/index.html">{ico('bug')}프로그램 5가지 보기</a>
+      </div>
+      <ul class="hero-facts">
+        <li>{ico('pin')}경남 사천시 용현면 통양1길 221-67</li>
+        <li>{ico('clock')}{HOURS} · 사전 예약제</li>
+        <li>{ico('phone')}<a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></li>
+      </ul>
+    </div>
   </section>
 
 {quickbar([
