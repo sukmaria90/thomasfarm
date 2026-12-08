@@ -1013,8 +1013,8 @@ def build_home():
       <div class="hero-stamp"><span>2023</span><strong>농촌진흥청</strong>최우수상</div>
     </div>
     <figure class="hero-band">
-      <img src="assets/farm-aerial-wide.jpg" width="1800" height="1012" alt="경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 교육 건물" fetchpriority="high" decoding="async">
-      <figcaption>경남 사천시 용현면 통양1길 — 논과 밭 사이, 초록 지붕 아래 토마스농장</figcaption>
+      <img src="assets/hero-thomas-farm-sign.jpg" width="1672" height="941" alt="나무 울타리에 걸린 '토마스농장 THOMAS FARM' 목제 현판 — 너머로 금빛 들판과 산이 펼쳐집니다" fetchpriority="high" decoding="async">
+      <figcaption>경남 사천시 용현면 통양1길 — 들판을 마주한 토마스농장 현판</figcaption>
     </figure>
   </section>
 
@@ -1172,6 +1172,10 @@ def build_home():
           <figcaption><strong>농장 전경</strong><span>비닐하우스와 텃밭이 이어진 토마스농장</span></figcaption>
         </figure>
       </div>
+      <figure class="photo-band" style="margin-top:32px;">
+        <img src="assets/farm-aerial-wide.jpg" width="1800" height="1012" alt="드론으로 내려다본 토마스농장 — 초록 지붕 하우스와 검은 비닐하우스, 텃밭이 논 한가운데에 모여 있습니다" loading="lazy" decoding="async">
+        <figcaption>논 한가운데 모인 하우스와 텃밭 — 사천 용현 토마스농장의 하루가 시작되는 자리</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1206,7 +1210,7 @@ def build_about():
     cred_html = "\n".join(f"          <li>{c}</li>" for c in creds)
 
     body = f"""<main id="main">
-{page_hero("farm-fields.jpg", "경남 사천시 용현면 논과 밭 사이에 자리한 토마스농장 전경 — 초록 지붕 하우스와 텃밭", 1800, 1012, "농장소개", "ABOUT THOMAS FARM", "흙과 곤충, 사람을 잇는 농장", "사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.", [("award", "2023 농촌진흥청 최우수상"), ("medal", "2025 경상남도지사 표창"), ("users", "연간 1,100명 이상 방문")], caption="경남 사천시 용현면 — 논과 밭 사이, 초록 지붕 아래 토마스농장이 있습니다")}
+{page_hero("about-hero-couple.jpg", "나무 벽에 곤충 그림이 붙은 농장 마당, '곤충탐험대·토마스농장' 기차 앞에 선 석영미·송광희 대표부부", 1800, 1200, "농장소개", "ABOUT THOMAS FARM", "흙과 곤충, 사람을 잇는 농장", "사천 용현의 작은 농장에서 곤충을 가르치고, 흙을 만지고, 마음을 쉬게 합니다. 복지원예사이자 곤충산업전문가인 석영미·송광희 대표부부가 직접 운영하는 교육·치유농장 토마스농장입니다.", [("award", "2023 농촌진흥청 최우수상"), ("medal", "2025 경상남도지사 표창"), ("users", "연간 1,100명 이상 방문")], caption="곤충탐험대 기차 앞에서 — 석영미·송광희 대표부부가 손님을 맞이합니다")}
 {quickbar([
     ("sprout", "대표", "석영미·송광희 대표부부 · 복지원예사·곤충산업전문가"),
     ("bug", "하는 일", "곤충·원예 교육, 생태전환교육, 치유농업"),
@@ -1627,7 +1631,7 @@ def build_store():
     )
 
     body = f"""<main id="main">
-{split_page_hero("detail-hwan-gift-set-1.jpg", "노란 선물 포장 세 통과 스틱환으로 구성한 토마스농장 굼벵이환 선물세트", 860, 587, "스토어·상품", "STORE", "스마트스토어 — 체험 예약과 굼벵이 제품", "체험 프로그램은 네이버 스마트스토어에서 예약하고, 굼벵이환·굼벵이 건조·고소애환·천년초 같은 농장 먹거리는 바로 구매할 수 있습니다. 모든 상품의 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.", [("store", "스마트스토어 kthomas"), ("calendar", "체험 예약 4종"), ("truck", "배송비 상품별 상이")], "깐깐한농부 꽃벵이환 2g×30포 선물세트 — 사천시농산물종합가공센터에서 만듭니다")}
+{split_page_hero("store-hero-hwan-beach.jpg", "바닷가 모래사장에 차려 놓은 깐깐한농부 꽃벵이환 — 180g 선물 상자와 2g×30포 세 통, 스틱 포장과 환 알갱이", 1242, 848, "스토어·상품", "STORE", "스마트스토어 — 체험 예약과 굼벵이 제품", "체험 프로그램은 네이버 스마트스토어에서 예약하고, 굼벵이환·굼벵이 건조·고소애환·천년초 같은 농장 먹거리는 바로 구매할 수 있습니다. 모든 상품의 가격과 재고는 스마트스토어 상품 페이지가 기준입니다.", [("store", "스마트스토어 kthomas"), ("calendar", "체험 예약 4종"), ("truck", "배송비 상품별 상이")], "깐깐한농부 꽃벵이환 180g 선물세트(2g×30포 3통) — 사천시농산물종합가공센터에서 만듭니다")}
 
 {quickbar([
     ("calendar", "체험 예약", "4종 · 20,000원~40,000원"),
@@ -2367,6 +2371,7 @@ PHOTOS = {
         "spec_line": "2시간 · 5명 이상 단체 · 1인 20,000원",
         "gallery": [
             ("detail-eco-education-1-1.jpg", 860, 774, "아이들이 참나무 발효톱밥을 채워 곤충 유충 사육상자를 만드는 생태전환교육 1", "발효톱밥과 먹이를 채우는 유충 사육상자 만들기"),
+            ("detail-eco-education-1-10.jpg", 860, 571, "참나무 발효톱밥 속에서 살아 움직이는 흰점박이꽃무지 유충(꽃벵이) 실물 클로즈업", "상자에 들이는 유충은 참나무 발효톱밥 속에서 이렇게 살아 있습니다"),
             ("detail-eco-education-1-6.jpg", 860, 644, "나무토막 위의 장수풍뎅이를 손끝으로 살며시 만져 보는 오감 곤충체험", "살아 있는 곤충을 손으로 만지는 오감 곤충체험"),
             ("detail-eco-education-1-9.jpg", 860, 483, "손바닥 위에 장수풍뎅이 유충을 올려 보고 관찰하는 모습", "유충의 몸 구조와 움직임을 눈으로 확인합니다"),
             ("detail-eco-education-1-7.jpg", 860, 483, "모래놀이터에서 삽과 모래틀을 가지고 노는 아이들", "체험 뒤 모래놀이로 한 번 더 놀아 봅니다"),
