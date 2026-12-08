@@ -452,7 +452,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=10">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=11">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -1526,7 +1526,7 @@ def build_programs():
     </div>
   </section>
 
-  <section class="section section--forest">
+  <section class="section section--sage">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">HOW TO RESERVE</p>
@@ -1549,9 +1549,9 @@ def build_programs():
       </ol>
       <div class="btn-row" style="margin-top:34px;">
         <a class="btn btn-gold" href="{STORE}" target="_blank" rel="noopener">{ico('store')}스마트스토어 체험 상품</a>
-        <a class="btn btn-ghost btn-on-dark" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
-        <a class="btn btn-ghost btn-on-dark" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
-        <a class="btn btn-ghost btn-on-dark" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
+        <a class="btn btn-ghost" href="{TALK}" target="_blank" rel="noopener">{ico('chat')}네이버 톡톡 문의</a>
+        <a class="btn btn-ghost" href="{TEL_LINK}">{ico('phone')}{TEL}</a>
+        <a class="btn btn-ghost" href="{TEL2_LINK}">{ico('phone')}{TEL2}</a>
       </div>
     </div>
   </section>
