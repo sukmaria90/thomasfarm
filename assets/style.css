@@ -3513,3 +3513,67 @@ tr.is-sold th a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Official Channel Quick Links ---------- */
+.channel-strip {
+  background: var(--tone-offwhite);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 20px 0;
+}
+.channel-strip--footer {
+  background: var(--tone-sage);
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+  padding: 26px 0;
+}
+.channel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.channel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 12px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(28, 36, 26, 0.05);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.channel-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--olive);
+}
+.channel-btn svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .channel-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .channel-btn--wide {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .channel-strip {
+    padding: 16px 0;
+  }
+  .channel-btn {
+    padding: 12px 10px;
+    font-size: 0.9rem;
+  }
+}
+
