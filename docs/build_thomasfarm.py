@@ -452,7 +452,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=11">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=12">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -498,8 +498,28 @@ def header(prefix, active):
 """
 
 
+def channel_strip(variant="top"):
+    cls = "channel-strip channel-strip--footer" if variant == "footer" else "channel-strip"
+    yt_ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5.5 3-5.5 3V9z" fill="#fff"/></svg>'
+    ig_ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F58529"/><stop offset="0.5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#igG)" stroke-width="2.2"/><circle cx="12" cy="12" r="4" fill="none" stroke="url(#igG)" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#DD2A7B"/></svg>'
+    blog_ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#03C75A"/><text x="12" y="15.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" font-family="sans-serif">blog</text></svg>'
+    store_ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#03C75A"/><path d="M7.5 10.5L12 7l4.5 3.5V17h-9v-6.5z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M10.5 17v-3.5h3V17" fill="none" stroke="#fff" stroke-width="1.6"/></svg>'
+    talk_ico = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11.5" r="8.5" fill="#FEE500"/><path d="M8.5 17.5l-1.5 3 3.5-1.5" fill="#FEE500"/><text x="12" y="14" text-anchor="middle" font-size="6.8" font-weight="800" fill="#191919" font-family="sans-serif">TALK</text></svg>'
+    return f"""<section class="{cls}" aria-label="토마스농장 공식 채널 바로가기">
+  <div class="wrap channel-grid">
+    <a class="channel-btn" href="{YT}" target="_blank" rel="noopener">{yt_ico}<span>유튜브 바로가기</span></a>
+    <a class="channel-btn" href="{IG}" target="_blank" rel="noopener">{ig_ico}<span>인스타그램 바로가기</span></a>
+    <a class="channel-btn" href="{BLOG}" target="_blank" rel="noopener">{blog_ico}<span>블로그 바로가기</span></a>
+    <a class="channel-btn" href="{STORE}" target="_blank" rel="noopener">{store_ico}<span>스마트스토어 바로가기</span></a>
+    <a class="channel-btn channel-btn--wide" href="{TALK}" target="_blank" rel="noopener">{talk_ico}<span>톡톡 문의 바로가기</span></a>
+  </div>
+</section>"""
+
+
 def footer(prefix):
-    return f"""<footer class="site-footer">
+    return f"""{channel_strip("footer")}
+
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand-wrap">
@@ -1060,6 +1080,8 @@ def build_home():
       </ul>
     </div>
   </section>
+
+{channel_strip("top")}
 
 {quickbar([
     ("pin", "위치", "경남 사천시 용현면 통양1길 221-67"),
