@@ -633,6 +633,7 @@ def breadcrumb_ld(label, path):
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        "@id": SITE + path + "#breadcrumb",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": label, "item": SITE + path},
@@ -706,6 +707,7 @@ ORG = {
     "award": [
         "2023년 농촌진흥청 농촌교육농장 교육프로그램 중앙경진대회 최우수상 (굼벵이 분변토 활용 장미·허브 화분 만들기)",
         "2025년 경상남도 농촌자원사업 종합평가회 치유농업 활성화 유공 경상남도지사 표창",
+        "교육부 진로체험 인증기관",
     ],
     "knowsAbout": ["곤충체험", "원예치유", "곤충치유", "생태전환교육", "생물다양성", "치유농업", "굼벵이"],
     "sameAs": [BLOG, IG, YT, FB, LITTLY, STORE, TALK],
@@ -1351,7 +1353,7 @@ def build_about():
           </div>
           <div class="note">
             {ico('info')}
-            <span>토마스농장의 수상과 활동은 사천시와 지역 언론을 통해 소개되었습니다. {ext_link(SRC_SACHEON, "사천시 공식 농촌교육농장 소개")}에서도 확인할 수 있습니다. 방문 전 최신 운영 일정은 전화나 네이버 톡톡으로 확인해 주세요.</span>
+            <span>토마스농장은 <strong>교육부 진로체험 인증기관</strong>으로 지정되어 있으며, 2025년 『디지털농업』 4월호 표지(치유농업 속으로)와 OBS 〈나는 대표입니다〉에도 소개되었습니다. {ext_link(SRC_SACHEON, "사천시 공식 농촌교육농장 안내")} 및 {ext_link(BLOG, "공식 네이버 블로그")}에서도 활동 소식을 확인할 수 있습니다.</span>
           </div>
         </div>
       </div>
@@ -2158,7 +2160,7 @@ DETAILS = {
             "사천에서 키우고, 사천에서 가공한 꽃벵이환",
             [
                 "깐깐한농부는 사천시농업기술센터와 지역 농가가 함께 만든 지역 농산물 공동 브랜드입니다. 토마스농장은 이 브랜드의 꽃벵이(흰점박이꽃무지 유충)를 직접 사육해 원료로 보냅니다.",
-                "원료는 국내산 참나무 발효톱밥과 제철 과일을 먹여 키우고, 가공 전 4~5일 동안 절식 과정을 거칩니다. 사천시농산물종합가공센터에서 저온 건조 공정으로 환을 만듭니다. 상품 안내에는 무첨가 청정건조 공법으로 활력과 면역을 채우는 자연단백질환이라고 적혀 있습니다.",
+                "원료는 국내산 참나무 발효톱밥과 제철 과일을 먹여 키우고, 가공 전 4~5일 동안 절식 과정을 거칩니다. 사천시농산물종합가공센터에서 저온 건조 공정으로 환을 만듭니다. 상품 안내에는 무첨가 청정건조 공법으로 활력과 면역을 채우는 자연단백질환(100g당 단백질 55g · 1일 영양성분 기준치 100%)이라고 적혀 있으며, 네이버 스마트스토어와 사천시 공식 쇼핑몰 ‘사천몰’에서도 만나볼 수 있습니다.",
             ],
         ),
         "steps": (
@@ -2222,7 +2224,7 @@ DETAILS = {
             "먼저 한 통으로 시작해 보는 꽃벵이환",
             [
                 "선물세트가 3통 구성이라면, 1통 상품은 같은 꽃벵이환 2g×30포를 한 통만 담은 구성입니다. 처음 맛을 보고 결정하고 싶을 때 부담이 적습니다.",
-                "원료와 만드는 과정은 선물세트와 같습니다. 국내산 흰점박이꽃무지유충 95%에 국내산 찹쌀풀 5%를 더해, 사천시농산물종합가공센터에서 저온 건조 공정으로 만듭니다.",
+                "원료와 만드는 과정은 선물세트와 같습니다. 국내산 흰점박이꽃무지유충 95%에 국내산 찹쌀풀 5%를 더해 사천시농산물종합가공센터에서 저온 건조 공정으로 만들며, 100g당 단백질 55g(1일 영양성분 기준치 100%)이 담긴 고단백 환으로 네이버 스마트스토어와 사천시 공식 쇼핑몰 ‘사천몰’에서 구매할 수 있습니다.",
             ],
         ),
         "steps": (
@@ -2601,6 +2603,7 @@ def product_breadcrumb_ld(name, path):
     return {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
+        "@id": SITE + path + "#breadcrumb",
         "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "스토어·상품", "item": SITE + "/store/"},
@@ -2876,6 +2879,38 @@ def build_product_page(p):
 
     body += "\n" + CAROUSEL_JS
 
+    offer_ld = {
+        "@type": "Offer",
+        "@id": SITE + path + "#offer",
+        "url": url,
+        "price": p["price"],
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": {"@id": SITE + "/#organization"},
+    }
+    if not is_prog:
+        offer_ld["shippingDetails"] = {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+                "@type": "MonetaryAmount",
+                "value": 0,
+                "currency": "KRW",
+            },
+            "shippingDestination": {
+                "@type": "DefinedRegion",
+                "addressCountry": "KR",
+            },
+        }
+        offer_ld["hasMerchantReturnPolicy"] = {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "KR",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn",
+        }
+
     product_ld = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -2887,16 +2922,7 @@ def build_product_page(p):
         "url": SITE + path,
         "brand": {"@type": "Brand", "name": "토마스농장"},
         "category": "체험 프로그램" if is_prog else "식품 > 건강식품",
-        "offers": {
-            "@type": "Offer",
-            "@id": SITE + path + "#offer",
-            "url": url,
-            "price": p["price"],
-            "priceCurrency": "KRW",
-            "availability": "https://schema.org/InStock",
-            "itemCondition": "https://schema.org/NewCondition",
-            "seller": {"@id": SITE + "/#organization"},
-        },
+        "offers": offer_ld,
     }
     if is_prog:
         product_ld["additionalProperty"] = [
