@@ -452,7 +452,7 @@ def head(title, desc, path, ld_blocks, og_image="assets/og-image.jpg", depth=0):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="{prefix}assets/style.css?v=12">
+  <link rel="stylesheet" href="{prefix}assets/style.css?v=13">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="토마스농장">
   <meta property="og:locale" content="ko_KR">
@@ -543,7 +543,8 @@ def footer(prefix):
       </nav>
     </div>
     <div class="biz">
-      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:{EMAIL2}">{EMAIL2}</a></span><span class="sep">·</span><span>통신판매업신고 제2020-경남사천-0135호</span>
+      <div class="biz-line"><span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span></div>
+      <div class="biz-line"><span>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:{EMAIL2}">{EMAIL2}</a></span><span class="sep">·</span><span>통신판매업신고 제2020-경남사천-0135호</span></div>
     </div>
     <p class="copy">© 2026 토마스농장. All rights reserved.</p>
   </div>
