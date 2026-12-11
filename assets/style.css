@@ -2860,12 +2860,18 @@ tr.is-sold th a {
 
 .biz {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 8px;
+  flex-direction: column;
+  gap: 4px;
   padding: 26px 0;
   font-size: 0.9rem;
   line-height: 1.8;
   color: rgba(244, 241, 233, 0.72);
+}
+
+.biz-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
 }
 
 .biz .sep {
