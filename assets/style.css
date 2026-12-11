@@ -2882,6 +2882,17 @@ tr.is-sold th a {
   border-bottom: 1px solid rgba(244, 241, 233, 0.25);
 }
 
+/* 2026-12-11: 모바일에서 '통신판매업신고' 앞 구분점(·) 제거 + 왼쪽 끝 정렬
+   (760px 이하에서 둘째 줄이 접혀 구분점이 줄 맨 앞에 남던 문제) */
+@media (max-width: 760px) {
+  .biz-line:last-child .sep {
+    display: none;
+  }
+  .biz-line:last-child > span:last-child {
+    flex-basis: 100%;
+  }
+}
+
 .copy {
   font-size: 0.86rem;
   letter-spacing: 0.06em;
