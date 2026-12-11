@@ -543,7 +543,7 @@ def footer(prefix):
       </nav>
     </div>
     <div class="biz">
-      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:{EMAIL2}">{EMAIL2}</a></span>
+      <span>토마스농장</span><span class="sep">·</span><span>대표 석영미·송광희</span><span class="sep">·</span><span>{ADDR}</span><span class="sep">·</span><span>전화 <a href="{TEL_LINK}">{TEL}</a> · <a href="{TEL2_LINK}">{TEL2}</a></span><span class="sep">·</span><span>{HOURS} · 사전 예약제</span><span class="sep">·</span><span>이메일 <a href="mailto:{EMAIL}">{EMAIL}</a> · <a href="mailto:{EMAIL2}">{EMAIL2}</a></span><span class="sep">·</span><span>통신판매업신고 제2020-경남사천-0135호</span>
     </div>
     <p class="copy">© 2026 토마스농장. All rights reserved.</p>
   </div>
